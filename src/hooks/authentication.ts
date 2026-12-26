@@ -1,15 +1,7 @@
-import {
-	deleteAccount,
-	loginWithEmail,
-	loginWithGithub,
-	loginWithGoogle,
-	loginWithTwitter,
-	logout,
-	resetPassword,
-	signUpWithEmail,
-} from 'api/authentication';
+import { deleteAccount, loginWithEmail, loginWithGithub, loginWithGoogle, logout, resetPassword, signUpWithEmail } from 'api/authentication';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { getAuthErrorMessage } from '@utils/authErrors';
 import { useRouter } from 'next/router';
 import { useToasts } from '@components/Toasts';
 
@@ -18,7 +10,7 @@ const useAuthMutation = <Variables = void>(mutationFn: (variables: Variables) =>
 	const { addToast } = useToasts();
 	return useMutation({
 		mutationFn,
-		onError: (error: Error) => addToast(error.message, { appearance: `error` }),
+		onError: (error: Error) => addToast(getAuthErrorMessage(error), { appearance: `error` }),
 		onSuccess: () => {
 			onSuccess?.();
 			addToast(successMessage, { appearance: `success` });
@@ -29,7 +21,6 @@ const useAuthMutation = <Variables = void>(mutationFn: (variables: Variables) =>
 export const useEmailSignup = () => useAuthMutation(signUpWithEmail, `Logged in.`);
 export const useEmailLogin = () => useAuthMutation(loginWithEmail, `Logged in.`);
 export const useGithubLogin = () => useAuthMutation(loginWithGithub, `Logged in.`);
-export const useTwitterLogin = () => useAuthMutation(loginWithTwitter, `Logged in.`);
 export const useGoogleLogin = () => useAuthMutation(loginWithGoogle, `Logged in.`);
 export const useResetPassword = () => useAuthMutation(resetPassword, `Email sent!`);
 

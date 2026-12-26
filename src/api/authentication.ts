@@ -2,7 +2,6 @@ import {
 	AuthProvider,
 	GithubAuthProvider,
 	GoogleAuthProvider,
-	TwitterAuthProvider,
 	createUserWithEmailAndPassword,
 	getAdditionalUserInfo,
 	sendPasswordResetEmail,
@@ -34,7 +33,6 @@ const loginWithProvider = async (provider: AuthProvider) => {
 };
 
 export const loginWithGithub = () => loginWithProvider(new GithubAuthProvider());
-export const loginWithTwitter = () => loginWithProvider(new TwitterAuthProvider());
 export const loginWithGoogle = () => loginWithProvider(new GoogleAuthProvider());
 
 export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email);
