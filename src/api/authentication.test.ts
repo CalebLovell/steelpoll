@@ -33,7 +33,6 @@ beforeEach(() => {
 	db.profiles = {};
 	db.isDown = false;
 	user.displayName = null;
-	vi.spyOn(console, `error`).mockImplementation(() => undefined);
 });
 
 it(`saves a profile when someone signs up`, async () => {
