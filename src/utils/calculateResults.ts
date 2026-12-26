@@ -39,69 +39,6 @@ export const calculateFPTPResults = (fptpVotes: { choiceId: number }[], choices:
 	}
 };
 
-interface PointsHolder {
-	choice: number;
-	points: number;
-}
-
-// Only used for ranked choice polls created before SteelPoll switched to instant runoff, so that their winners don't change
-export const calculateBordaResults = (rankedChoiceVotes: { choiceId: number; order: number }[][]) => {
-	if (rankedChoiceVotes) {
-		const allVotesArray: PointsHolder[][] = [];
-		rankedChoiceVotes.forEach(vote => {
-			const totalPoints = vote?.length;
-			const voteArray: PointsHolder[] = [];
-			if (totalPoints) {
-				vote?.forEach(choice => {
-					const points = totalPoints - choice?.order;
-					const pointsVote = { choice: choice?.choiceId, points: points };
-					voteArray.push(pointsVote);
-				});
-			}
-			allVotesArray.push(voteArray);
-		});
-
-		const formatVotes = () => {
-			const data = allVotesArray.flat();
-			const formattedData: PointsHolder[] = [];
-			data.forEach(x => {
-				const choiceObjExists = formattedData.some(element => element[`choice`] === x.choice);
-				if (choiceObjExists) {
-					const foundItem = formattedData.find(element => element.choice === x.choice);
-					if (foundItem) foundItem.points += x.points;
-				} else {
-					formattedData.push(x);
-				}
-			});
-
-			let sum = 0;
-			for (let i = 1; i <= rankedChoiceVotes[0]?.length; i++) {
-				sum += i;
-			}
-
-			const totalPoints = rankedChoiceVotes?.length * sum;
-			const percentsArray = formattedData.map(x => {
-				return { choiceId: x.choice, value: x.points / totalPoints };
-			});
-			return percentsArray;
-		};
-
-		const formattedPercentVotes = formatVotes();
-
-		const calculateWinners = () => {
-			const highestVal = formattedPercentVotes.reduce((max, x) => (x.value > max ? x.value : max), formattedPercentVotes[0].value);
-			const winners = formattedPercentVotes.filter(x => x.value === highestVal);
-			return winners;
-		};
-
-		const winners = calculateWinners().map(x => x.choiceId);
-
-		return { votes: formattedPercentVotes, winners };
-	} else {
-		return { votes: [], winners: [] };
-	}
-};
-
 type STARBallot = { choiceId: number; value: number }[];
 type RankedBallot = { choiceId: number; order: number }[];
 type ScoreOnBallot<Ballot> = (ballot: Ballot, choiceId: number) => number;
