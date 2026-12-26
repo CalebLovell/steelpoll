@@ -1,9 +1,9 @@
 import * as React from 'react';
 
-import { calculateBordaResults, calculateFPTPResults, calculateInstantRunoffResults, calculateSTARResults } from '@utils/calculateResults';
+import { calculateFPTPResults, calculateInstantRunoffResults, calculateSTARResults } from '@utils/calculateResults';
 import { createVote, getResults } from 'api/votes';
 
-import { INSTANT_RUNOFF, Poll } from '@utils/pollTypes';
+import { Poll } from '@utils/pollTypes';
 import { CreateVoteRequest } from '@utils/voteTypes';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { useMutation } from '@tanstack/react-query';
@@ -58,10 +58,7 @@ export const useResults = (pollId: string, poll: Poll | null | undefined) => {
 
 		// Need to cast because .filter doesn't return correct types array
 		const rankedChoiceVotes = votes?.map(x => x.rankedChoice).filter(x => !!x);
-		const isInstantRunoff = poll?.votingSystems.some(x => x.slug === INSTANT_RUNOFF);
-		const calculateRankedChoice = () =>
-			isInstantRunoff ? calculateInstantRunoffResults(rankedChoiceVotes, poll?.choices ?? []) : calculateBordaResults(rankedChoiceVotes);
-		const rankedChoiceResults = rankedChoiceVotes?.length > 0 ? calculateRankedChoice() : null;
+		const rankedChoiceResults = rankedChoiceVotes?.length > 0 ? calculateInstantRunoffResults(rankedChoiceVotes, poll?.choices ?? []) : null;
 
 		// Need to cast because .filter doesn't return correct types array
 		const STARVotes = votes?.map(x => x.STAR).filter(x => !!x);

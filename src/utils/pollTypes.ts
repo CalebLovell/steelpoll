@@ -1,8 +1,7 @@
-// Ranked choice polls use the slug of the method that counts them. Both are voted on in the same way
-export const BORDA = `ranked-choice`;
 export const INSTANT_RUNOFF = `instant-runoff`;
 
-export const isRankedChoice = (slug: string) => slug === BORDA || slug === INSTANT_RUNOFF;
+// Older polls were saved as `ranked-choice`, from when they used a Borda count. All of them now use instant runoff
+export const isRankedChoice = (slug: string) => slug === INSTANT_RUNOFF || slug === `ranked-choice`;
 
 export interface Choice {
 	id: number;

@@ -1,4 +1,4 @@
-import { calculateBordaResults, calculateFPTPResults, calculateInstantRunoffResults, calculateSTARResults } from './calculateResults';
+import { calculateFPTPResults, calculateInstantRunoffResults, calculateSTARResults } from './calculateResults';
 import { describe, expect, it } from 'vitest';
 
 const [A, B, C] = [0, 1, 2];
@@ -25,25 +25,6 @@ describe(`first past the post`, () => {
 
 	it(`reports every winner of a tie`, () => {
 		expect(vote(A, B).winners).toEqual([A, B]);
-	});
-});
-
-describe(`Borda count (older ranked choice polls)`, () => {
-	const vote = (...ballots: number[][]) => calculateBordaResults(ballots.map(b => b.map((choiceId, order) => ({ choiceId, order }))));
-
-	it(`gives more points to higher rankings`, () => {
-		const { votes, winners } = vote([A, B, C]);
-		expect(winners).toEqual([A]);
-		expect(shares(votes)).toEqual({ [A]: 3 / 6, [B]: 2 / 6, [C]: 1 / 6 });
-	});
-
-	it(`can prefer a broadly liked choice over the one with the most first places`, () => {
-		// A has 3 of 5 first places but is last for everyone else: A 11 points, B 12, C 7
-		expect(vote([A, B, C], [A, B, C], [A, B, C], [B, C, A], [B, C, A]).winners).toEqual([B]);
-	});
-
-	it(`reports every winner of a tie`, () => {
-		expect(vote([A, B], [B, A]).winners).toEqual([A, B]);
 	});
 });
 
@@ -82,10 +63,9 @@ describe(`ranked choice (instant runoff)`, () => {
 		]);
 	});
 
-	it(`can pick a different winner than the Borda count`, () => {
-		const ballots = [...repeat(3, [A, B, C]), ...repeat(2, [B, C, A])];
-		expect(vote(...ballots).winners).toEqual([A]);
-		expect(calculateBordaResults(ballots.map(b => b.map((choiceId, order) => ({ choiceId, order })))).winners).toEqual([B]);
+	it(`counts first choices rather than points`, () => {
+		// Points for each rank, which older polls used, would pick B
+		expect(vote(...repeat(3, [A, B, C]), ...repeat(2, [B, C, A])).winners).toEqual([A]);
 	});
 
 	it(`breaks a tie for last place by the previous round`, () => {

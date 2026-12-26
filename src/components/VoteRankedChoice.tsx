@@ -6,7 +6,7 @@ import { DragDropContext, Draggable, DropResult, Droppable } from '@hello-pangea
 import CopyToClipboard from 'react-copy-to-clipboard';
 import Link from 'next/link';
 import { MenuIcon } from '@heroicons/react/outline';
-import { INSTANT_RUNOFF, Poll } from '@utils/pollTypes';
+import { Poll } from '@utils/pollTypes';
 import { useRouter } from 'next/router';
 
 export const VoteRankedChoice = ({ poll, rankedChoice, setRankedChoice }: { poll: Poll | undefined; rankedChoice; setRankedChoice }) => {
@@ -14,8 +14,6 @@ export const VoteRankedChoice = ({ poll, rankedChoice, setRankedChoice }: { poll
 	const router = useRouter();
 	// @ts-ignore
 	const { pollId }: { pollId: string } = router.query;
-
-	const isInstantRunoff = poll?.votingSystems.some(x => x.slug === INSTANT_RUNOFF);
 
 	const reorder = (result: DropResult) => {
 		if (!result.destination) return;
@@ -33,9 +31,7 @@ export const VoteRankedChoice = ({ poll, rankedChoice, setRankedChoice }: { poll
 			<p className='mb-2 text-lg font-medium text-center text-brand-primary sm:text-2xl'>Ranked Choice Voting</p>
 			<p className='mb-4 font-normal text-center text-md text-brand-secondary'>
 				Rank each of the available choices from 1 to {poll?.choices.length}, with your favorite first.{` `}
-				{isInstantRunoff
-					? `The choice with the fewest votes is eliminated and its votes move to each voter's next choice, until one choice has more than half!`
-					: `All the votes will be tallied and assigned a weighted score. The highest score will be the consensus winner!`}
+				The choice with the fewest votes is eliminated and its votes move to each voter&apos;s next choice, until one choice has more than half!
 			</p>
 			<DragDropContext onDragEnd={reorder}>
 				<Droppable droppableId='ranked'>
