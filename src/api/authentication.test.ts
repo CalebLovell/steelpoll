@@ -29,7 +29,11 @@ vi.mock(`firebase/firestore`, () => ({
 
 const signup = { name: `Ada`, email: `ada@example.com`, password: `secret`, comment: `` };
 
+const plausible = vi.fn();
+
 beforeEach(() => {
+	plausible.mockClear();
+	vi.stubGlobal(`window`, { plausible });
 	db.profiles = {};
 	db.isDown = false;
 	user.displayName = null;
@@ -65,6 +69,7 @@ it(`still lets people sign up when the bot check never answers`, async () => {
 it(`saves a profile when someone signs up`, async () => {
 	await signUpWithEmail(signup);
 	expect(db.profiles.u).toMatchObject({ name: `Ada`, email: `ada@example.com`, providerId: `password` });
+	expect(plausible.mock.calls).toEqual([[`Account Created`]]);
 });
 
 it(`adds the missing profile, with its name, the next time they log in after an interrupted sign up`, async () => {
@@ -80,6 +85,7 @@ it(`leaves an existing profile alone`, async () => {
 	await loginWithEmail(signup);
 	await loginWithGoogle();
 	expect(db.profiles.u).toEqual({ name: `Original` });
+	expect(plausible).not.toHaveBeenCalled();
 });
 
 it(`still logs in when the missing profile can't be saved`, async () => {
