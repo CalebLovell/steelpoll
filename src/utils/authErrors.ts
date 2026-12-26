@@ -14,6 +14,8 @@ const messages: Record<string, string> = {
 messages[`auth/wrong-password`] = messages[`auth/invalid-credential`];
 messages[`auth/user-not-found`] = messages[`auth/invalid-credential`];
 
+export const isKnownAuthError = (code: string) => code in messages;
+
 // Firebase's own messages only contain a code, such as "Firebase: Error (auth/invalid-credential)."
 export const getAuthErrorMessage = (error: Error & { code?: string }) => {
 	if (!error.code?.startsWith(`auth/`)) return error.message;

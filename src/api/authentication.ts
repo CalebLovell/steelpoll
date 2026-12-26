@@ -11,6 +11,7 @@ import {
 } from 'firebase/auth';
 import { LoginRequest, SignupRequest } from '@utils/userTypes';
 
+import { ExpectedError } from '@utils/sentry';
 import { auth } from '@utils/firebaseClient';
 import { createUser } from './user';
 
@@ -44,7 +45,8 @@ export const deleteAccount = async () => {
 	const res = await fetch(`/api/account/delete`, { method: `POST`, headers: { Authorization: `Bearer ${token}` } });
 	if (!res.ok) {
 		const body = await res.json().catch(() => null);
-		throw new Error(body?.error ?? `Something went wrong, and your account may not be fully deleted. Please try again.`);
+		// The server reports its own failures
+		throw new ExpectedError(body?.error ?? `Something went wrong, and your account may not be fully deleted. Please try again.`);
 	}
 	await signOut(auth);
 };

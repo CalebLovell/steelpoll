@@ -16,6 +16,10 @@ const PrivacyPage = () => {
 						SteelPoll opts out of Google fingerprinting and uses no tracking cookies to collect data.
 					</p>
 					<p className='text-md text-brand-secondary'>
+						Visits are counted anonymously with Plausible. If something breaks, a report of the error is sent to Sentry so that I can fix it. It
+						says what went wrong and on which page and browser, but not who you are.
+					</p>
+					<p className='text-md text-brand-secondary'>
 						The only data that is associated to you in any way is all viewable from the account screen. From there, you can also delete your
 						account at any time. Your account and your polls, including their votes, will be gone forever! Votes you cast on other people&apos;s
 						polls will still be counted, but will no longer be linked to you.

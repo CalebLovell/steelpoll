@@ -12,6 +12,7 @@ import { VoteSTAR } from '@components/VoteSTAR';
 import { VoteTitleSection } from '@components/VoteTitleSection';
 import { PollPageProps, getPollPageProps } from '@utils/serverData';
 import { newVoteRequestSchema } from '@utils/dataSchemas';
+import { reportError } from '@utils/sentry';
 import { useCreateVote } from '@hooks/votes';
 import { usePageIsLoading } from '@hooks/usePageIsLoading';
 import { usePoll } from '@hooks/polls';
@@ -70,7 +71,8 @@ const PollPage: React.FC<PollPageProps> = props => {
 					case `value`:
 						return addToast(`Please make sure all your STAR choices have values between 1 and 5.`, { appearance: `error` });
 					default:
-						console.log(error.message);
+						// Not the error itself, whose message contains what the person typed
+						reportError(new Error(`Unexpected validation error: ${error.key}`));
 						return addToast(`An unexpected error has been logged. Please try again later.`, { appearance: `error` });
 				}
 			}

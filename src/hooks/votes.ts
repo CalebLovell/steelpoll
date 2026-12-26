@@ -5,6 +5,7 @@ import { createVote, getResults } from 'api/votes';
 
 import { Poll } from '@utils/pollTypes';
 import { CreateVoteRequest } from '@utils/voteTypes';
+import { reportError } from '@utils/sentry';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/router';
@@ -47,8 +48,10 @@ export const useResults = (pollId: string, poll: Poll | null | undefined) => {
 	const hasAnyVotes = checkHasAnyVotes();
 
 	React.useEffect(() => {
-		if (error !== undefined)
+		if (error !== undefined) {
+			reportError(error);
 			toasts.addToast(`Something went wrong trying to display this poll's results. Please try again later!`, { appearance: `error` });
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [error]);
 

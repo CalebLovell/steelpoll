@@ -7,12 +7,11 @@ import { AuthProvider } from '@components/AuthProvider';
 import { GlobalProvider } from '@components/GlobalProvider';
 import { ThemeProvider } from 'next-themes';
 import { ToastProvider } from '@components/Toasts';
-
-const logError = (error: Error) => console.log(error.message);
+import { reportError } from '@utils/sentry';
 
 const queryClient = new QueryClient({
-	queryCache: new QueryCache({ onError: logError }),
-	mutationCache: new MutationCache({ onError: logError }),
+	queryCache: new QueryCache({ onError: reportError }),
+	mutationCache: new MutationCache({ onError: reportError }),
 	defaultOptions: {
 		queries: {
 			staleTime: 1000 * 60 * 60 * 8,

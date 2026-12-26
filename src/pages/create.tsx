@@ -7,6 +7,7 @@ import { INSTANT_RUNOFF } from '@utils/pollTypes';
 import { LoadingSpinner } from '@components/LoadingSpinner';
 import { PageWrapper } from '@components/PageWrapper';
 import { newPollRequestSchema } from '@utils/dataSchemas';
+import { reportError } from '@utils/sentry';
 import { useCreatePoll } from '@hooks/polls';
 import { usePageIsLoading } from '@hooks/usePageIsLoading';
 import { useToasts } from '@components/Toasts';
@@ -82,7 +83,8 @@ const CreatePage = () => {
 					case `votingSystems`:
 						return addToast(`Please choose at least one type of voting system.`, { appearance: `error` });
 					default:
-						console.log(error.message);
+						// Not the error itself, whose message contains what the person typed
+						reportError(new Error(`Unexpected validation error: ${error.key}`));
 						return addToast(`An unexpected error has been logged. Please try again later.`, { appearance: `error` });
 				}
 			}
