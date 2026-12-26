@@ -4,6 +4,7 @@ import { calculateFPTPResults, calculateInstantRunoffResults, calculateSTARResul
 import { createVote, getResults } from 'api/votes';
 
 import { Poll } from '@utils/pollTypes';
+import { rememberVoteInThisBrowser } from '@utils/votedPolls';
 import { CreateVoteRequest } from '@utils/voteTypes';
 import { reportError } from '@utils/sentry';
 import { useCollection } from 'react-firebase-hooks/firestore';
@@ -22,6 +23,7 @@ export const useCreateVote = () => {
 			});
 		},
 		onSuccess: (_, vars) => {
+			rememberVoteInThisBrowser(vars.pollId);
 			router.push(`/poll/${vars.pollId}/results`);
 			toasts.addToast(`You voted successfully!`, { appearance: `success` });
 		},
