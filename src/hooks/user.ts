@@ -1,4 +1,5 @@
 import { CreateUserRequest, User } from '@utils/userTypes';
+import { assertRecentLogin } from 'api/authentication';
 import { createUser, deleteUser, getUser } from 'api/user';
 import { useMutation, useQuery } from 'react-query';
 
@@ -28,12 +29,18 @@ export const useCreateUser = () => {
 export const useDeleteUserFromDatabase = () => {
 	const toasts = useToasts();
 	const { mutate: deleteAuthUser } = useDeleteAuthUser();
-	return useMutation((user: AuthUser) => deleteUser(user), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
+	return useMutation(
+		async (user: AuthUser) => {
+			await assertRecentLogin();
+			return deleteUser(user);
 		},
-		onSuccess: () => {
-			deleteAuthUser();
-		},
-	});
+		{
+			onError: (error: Error) => {
+				toasts.addToast(error.message, { appearance: `error` });
+			},
+			onSuccess: () => {
+				deleteAuthUser();
+			},
+		}
+	);
 };

@@ -33,7 +33,7 @@ export const useResults = (pollId: string, choices: Choice[] | undefined) => {
 	const toasts = useToasts();
 	const votes = value?.docs.map(x => x.data());
 	const checkHasAnyVotes = () => {
-		if (loading) {
+		if (loading || error) {
 			return true;
 		} else {
 			if (Array.isArray(votes) && votes.length > 0) {
@@ -61,7 +61,6 @@ export const useResults = (pollId: string, choices: Choice[] | undefined) => {
 
 		// Need to cast because .filter doesn't return correct types array
 		const STARVotes = votes?.map(x => x.STAR).filter(x => !!x);
-		// console.log(STARVotes);
 		const STARResults = STARVotes?.length > 0 ? calculateSTARResults(STARVotes) : null;
 
 		return { hasAnyVotes, data: votes, votesCast: votes.length, isLoading: loading, error, fptpResults, rankedChoiceResults, STARResults };

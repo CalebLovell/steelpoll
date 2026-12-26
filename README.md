@@ -21,6 +21,7 @@ To install and test this repo out locally:
 1. Clone the repo locally
 2. Run `yarn install` to install the project's dependencies
 3. Run `yarn dev` to start the site in the dev mode of Next.js
+4. Run `yarn test` to run the tests
 
 ## License
 

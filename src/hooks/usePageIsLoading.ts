@@ -7,16 +7,18 @@ export const usePageIsLoading = () => {
 	const router = useRouter();
 
 	React.useEffect(() => {
-		router.events.on(`routeChangeStart`, () => setPageIsLoading(true));
-		router.events.on(`routeChangeComplete`, () => setPageIsLoading(false));
-		router.events.on(`routeChangeError`, () => setPageIsLoading(false));
+		const onStart = () => setPageIsLoading(true);
+		const onEnd = () => setPageIsLoading(false);
 
-		// If the component is unmounted, unsubscribe
-		// from the event with the `off` method:
+		router.events.on(`routeChangeStart`, onStart);
+		router.events.on(`routeChangeComplete`, onEnd);
+		router.events.on(`routeChangeError`, onEnd);
+
+		// `off` only removes the exact function that was passed to `on`
 		return () => {
-			router.events.off(`routeChangeStart`, () => setPageIsLoading(false));
-			router.events.off(`routeChangeComplete`, () => setPageIsLoading(false));
-			router.events.off(`routeChangeError`, () => setPageIsLoading(false));
+			router.events.off(`routeChangeStart`, onStart);
+			router.events.off(`routeChangeComplete`, onEnd);
+			router.events.off(`routeChangeError`, onEnd);
 		};
 	}, [router.events]);
 

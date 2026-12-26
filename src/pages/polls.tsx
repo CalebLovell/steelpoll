@@ -3,7 +3,7 @@ import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 import { PageWrapper } from '@components/PageWrapper';
 import { Poll } from '@utils/pollTypes';
 import { Polls } from '@components/Polls';
-import { getPolls } from 'api/polls';
+import { getRecentPublicPolls } from '@utils/serverData';
 
 const PollsPage: React.FC<{ polls: Poll[] }> = ({ polls }) => {
 	const authUser = useAuthUser();
@@ -26,16 +26,11 @@ const PollsPage: React.FC<{ polls: Poll[] }> = ({ polls }) => {
 };
 
 export const getStaticProps = async () => {
-	const polls = await getPolls();
-	const sortedPolls = polls.sort((a, b) => {
-		const dateA = new Date(a.createdAt).getTime();
-		const dateB = new Date(b.createdAt).getTime();
-		return dateA < dateB ? 1 : -1;
-	});
+	const polls = await getRecentPublicPolls();
 
 	return {
 		props: {
-			polls: sortedPolls,
+			polls,
 		},
 		revalidate: 60 * 10, // 10 minutes
 	};

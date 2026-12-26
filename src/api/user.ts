@@ -5,9 +5,6 @@ import firebase from '@utils/firebaseClient';
 
 const firestore = firebase.firestore();
 
-const createdAt = new Date().toISOString();
-const updatedAt = new Date().toISOString();
-
 export const getUser = async (userId: string | null | undefined) => {
 	const collectionRef = firestore.collection(`users`);
 	if (userId) {
@@ -23,12 +20,13 @@ export const getUser = async (userId: string | null | undefined) => {
 export const createUser = async (user: CreateUserRequest) => {
 	const usersCollectionRef = firestore.collection(`users`);
 	const userDocumentRef = usersCollectionRef.doc(user?.uid);
+	const now = new Date().toISOString();
 	const res = await userDocumentRef.set({
 		name: user?.name,
 		email: user?.email,
 		providerId: user?.providerId,
-		createdAt,
-		updatedAt,
+		createdAt: now,
+		updatedAt: now,
 	});
 	return res;
 };
