@@ -2,34 +2,40 @@ import {
 	AuthProvider,
 	GithubAuthProvider,
 	GoogleAuthProvider,
+	User,
 	createUserWithEmailAndPassword,
-	getAdditionalUserInfo,
 	sendPasswordResetEmail,
 	signInWithEmailAndPassword,
 	signInWithPopup,
 	signOut,
+	updateProfile,
 } from 'firebase/auth';
 import { LoginRequest, SignupRequest } from '@utils/userTypes';
 
 import { auth } from '@utils/firebaseClient';
-import { createUser } from './user';
+import { ensureUser } from './user';
+
+const ensureProfile = ({ uid, displayName, email, providerData }: User) =>
+	ensureUser({ uid, name: displayName, email, providerId: providerData[0]?.providerId ?? null });
+
+// The person is already logged in by this point, so a problem with their profile shouldn't look like a failed login
+const repairProfile = (user: User) => ensureProfile(user).catch(error => console.error(`Could not save the missing profile`, error));
 
 export const signUpWithEmail = async ({ name, email, password }: SignupRequest) => {
 	const { user } = await createUserWithEmailAndPassword(auth, email, password);
-	await createUser({ uid: user.uid, name, email, providerId: `password` });
+	// Also kept on the login itself, so the name isn't lost if saving the profile fails
+	await updateProfile(user, { displayName: name });
+	await ensureProfile(user);
 };
 
 export const loginWithEmail = async ({ email, password }: LoginRequest) => {
-	await signInWithEmailAndPassword(auth, email, password);
+	const { user } = await signInWithEmailAndPassword(auth, email, password);
+	await repairProfile(user);
 };
 
 const loginWithProvider = async (provider: AuthProvider) => {
-	const credential = await signInWithPopup(auth, provider);
-	const info = getAdditionalUserInfo(credential);
-	if (info?.isNewUser) {
-		const { uid, displayName, email } = credential.user;
-		await createUser({ uid, name: displayName, email, providerId: info.providerId });
-	}
+	const { user } = await signInWithPopup(auth, provider);
+	await repairProfile(user);
 };
 
 export const loginWithGithub = () => loginWithProvider(new GithubAuthProvider());

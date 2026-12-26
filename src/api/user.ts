@@ -8,6 +8,14 @@ export const getUser = async (userId: string) => {
 	return snapshot.exists() ? (snapshot.data() as User) : null;
 };
 
+/**
+ * A login and its profile are saved separately, so a sign up that is interrupted leaves a login with no profile.
+ * This adds the missing profile.
+ */
+export const ensureUser = async (user: CreateUserRequest) => {
+	if (!(await getUser(user.uid))) await createUser(user);
+};
+
 export const createUser = async ({ uid, name, email, providerId }: CreateUserRequest) => {
 	const now = new Date().toISOString();
 	await setDoc(doc(firestore, `users`, uid), { name, email, providerId, createdAt: now, updatedAt: now });
