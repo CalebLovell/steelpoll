@@ -1,3 +1,5 @@
+import { ExpectedError } from '@utils/sentry';
+
 export const SIGNUP_CHECK_PATH = `/api/account/signup-check`;
 
 const TIMEOUT_MS = 8000;
@@ -17,7 +19,7 @@ export const assertNotBot = async (trap: string) => {
 	);
 	const timeout = new Promise<null>(resolve => setTimeout(() => resolve(null), TIMEOUT_MS));
 	if ((await Promise.race([check, timeout])) === 403) {
-		throw new Error(
+		throw new ExpectedError(
 			`This looked like an automated sign up, so we stopped it. If you're a real person, please continue with GitHub or Google instead.`
 		);
 	}

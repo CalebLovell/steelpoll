@@ -34,7 +34,6 @@ beforeEach(() => {
 	db.isDown = false;
 	user.displayName = null;
 	vi.stubGlobal(`fetch`, async () => ({ status: 200 }));
-	vi.spyOn(console, `error`).mockImplementation(() => undefined);
 });
 
 it(`doesn't create a login for a bot`, async () => {

@@ -1,10 +1,9 @@
 import * as Sentry from '@sentry/nextjs';
 
+import { sentryOptions } from '@utils/sentry';
+
 export const register = () => {
-	Sentry.init({
-		dsn: `https://efa1290915604f23b12e56c17569512c@o749062.ingest.sentry.io/5791314`,
-		sampleRate: 0.2,
-	});
+	Sentry.init({ ...sentryOptions, integrations: [Sentry.serveTunnelIntegration()] });
 };
 
 export const onRequestError = Sentry.captureRequestError;
