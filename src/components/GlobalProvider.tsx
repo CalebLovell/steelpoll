@@ -22,7 +22,7 @@ const GlobalReducer = (state: State, action: Action) => {
 	}
 };
 
-const GlobalProvider: React.FC = ({ children }) => {
+const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
 	const [state, dispatch] = React.useReducer(GlobalReducer, initialGlobalState);
 
 	return (

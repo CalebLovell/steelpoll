@@ -6,14 +6,15 @@ import { createVote, getResults } from 'api/votes';
 import { INSTANT_RUNOFF, Poll } from '@utils/pollTypes';
 import { CreateVoteRequest } from '@utils/voteTypes';
 import { useCollection } from 'react-firebase-hooks/firestore';
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/router';
-import { useToasts } from 'react-toast-notifications';
+import { useToasts } from '@components/Toasts';
 
 export const useCreateVote = () => {
 	const toasts = useToasts();
 	const router = useRouter();
-	return useMutation((newVote: CreateVoteRequest) => createVote(newVote), {
+	return useMutation({
+		mutationFn: (newVote: CreateVoteRequest) => createVote(newVote),
 		onError: () => {
 			toasts.addToast(`You may only vote once. If this is a protected poll, make sure you are logged in to be able to cast your vote.`, {
 				appearance: `error`,

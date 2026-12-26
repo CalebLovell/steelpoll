@@ -1,6 +1,8 @@
 import * as React from 'react';
 import * as d3 from 'd3';
 
+import { createChoiceColors } from '@utils/chartColors';
+
 const Arc = ({ d, createArc, color }) => {
 	const choiceTextFits = d.endAngle - d.startAngle > 0.75;
 
@@ -53,10 +55,7 @@ export const PieChart: React.FC<Props> = ({ data }) => {
 	const createArc = d3.arc().innerRadius(innerRadius).outerRadius(outerRadius).cornerRadius(8);
 	const pieData = createPie(filteredData);
 
-	const color = d3
-		.scaleOrdinal()
-		.domain(filteredData.map(d => d.choiceId.toString()))
-		.range(d3.quantize(t => d3.interpolateSinebow(t * 0.91 + 0.07), filteredData.length + 1).reverse());
+	const color = createChoiceColors(data.map(d => d.choiceId));
 
 	return (
 		<svg viewBox='0 0 400 400'>

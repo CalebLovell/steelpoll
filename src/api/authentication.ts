@@ -1,51 +1,52 @@
+import {
+	AuthProvider,
+	GithubAuthProvider,
+	GoogleAuthProvider,
+	TwitterAuthProvider,
+	createUserWithEmailAndPassword,
+	getAdditionalUserInfo,
+	sendPasswordResetEmail,
+	signInWithEmailAndPassword,
+	signInWithPopup,
+	signOut,
+} from 'firebase/auth';
 import { LoginRequest, SignupRequest } from '@utils/userTypes';
 
-import firebase from '@utils/firebaseClient';
+import { auth } from '@utils/firebaseClient';
+import { createUser } from './user';
 
-export const createAuthWithEmail = async (signupRequest: SignupRequest) => {
-	const res = await firebase.auth().createUserWithEmailAndPassword(signupRequest.email, signupRequest.password);
-	return res;
+export const signUpWithEmail = async ({ name, email, password }: SignupRequest) => {
+	const { user } = await createUserWithEmailAndPassword(auth, email, password);
+	await createUser({ uid: user.uid, name, email, providerId: `password` });
 };
 
-export const resetPassword = async (email: string) => {
-	const res = await firebase.auth().sendPasswordResetEmail(email);
-	return res;
+export const loginWithEmail = async ({ email, password }: LoginRequest) => {
+	await signInWithEmailAndPassword(auth, email, password);
 };
 
-export const createAuthWithGithub = async () => {
-	const github = new firebase.auth.GithubAuthProvider();
-	const res = await firebase.auth().signInWithPopup(github);
-	return res;
+const loginWithProvider = async (provider: AuthProvider) => {
+	const credential = await signInWithPopup(auth, provider);
+	const info = getAdditionalUserInfo(credential);
+	if (info?.isNewUser) {
+		const { uid, displayName, email } = credential.user;
+		await createUser({ uid, name: displayName, email, providerId: info.providerId });
+	}
 };
 
-export const createAuthWithTwitter = async () => {
-	const twitter = new firebase.auth.TwitterAuthProvider();
-	const res = await firebase.auth().signInWithPopup(twitter);
-	return res;
-};
+export const loginWithGithub = () => loginWithProvider(new GithubAuthProvider());
+export const loginWithTwitter = () => loginWithProvider(new TwitterAuthProvider());
+export const loginWithGoogle = () => loginWithProvider(new GoogleAuthProvider());
 
-export const createAuthWithGoogle = async () => {
-	const google = new firebase.auth.GoogleAuthProvider();
-	const res = await firebase.auth().signInWithPopup(google);
-	return res;
-};
+export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email);
 
-export const loginWithEmail = async (credentials: LoginRequest) => {
-	const res = await firebase.auth().signInWithEmailAndPassword(credentials.email, credentials.password);
-	return res;
-};
-
-export const authLogout = async () => {
-	const res = await firebase.auth().signOut();
-	return res;
-};
+export const logout = () => signOut(auth);
 
 export const deleteAccount = async () => {
-	const token = await firebase.auth().currentUser?.getIdToken();
+	const token = await auth.currentUser?.getIdToken();
 	const res = await fetch(`/api/account/delete`, { method: `POST`, headers: { Authorization: `Bearer ${token}` } });
 	if (!res.ok) {
 		const body = await res.json().catch(() => null);
 		throw new Error(body?.error ?? `Something went wrong, and your account may not be fully deleted. Please try again.`);
 	}
-	await firebase.auth().signOut();
+	await signOut(auth);
 };

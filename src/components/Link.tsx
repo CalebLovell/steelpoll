@@ -22,10 +22,8 @@ export const Link = ({ href, label, variant }: Props) => {
 	};
 
 	return (
-		<NextLink href={href}>
-			<a href={href} className={getClassName()} onClick={() => globalDispatch({ type: `SET_MOBILE_NAV_OPEN`, payload: false })}>
-				{label}
-			</a>
+		<NextLink href={href} className={getClassName()} onClick={() => globalDispatch({ type: `SET_MOBILE_NAV_OPEN`, payload: false })}>
+			{label}
 		</NextLink>
 	);
 };

@@ -1,12 +1,21 @@
 import { CheckCircleIcon, ExclamationIcon, InformationCircleIcon, XCircleIcon, XIcon } from '@heroicons/react/solid';
 
-import { ToastProps } from 'react-toast-notifications';
 import { Transition } from '@headlessui/react';
 
-export const Toast: React.FC<ToastProps> = ({ appearance, onDismiss, children }) => {
+export type Appearance = `info` | `success` | `warning` | `error`;
+
+interface Props {
+	appearance: Appearance;
+	onDismiss: () => void;
+	children: React.ReactNode;
+}
+
+export const Toast = ({ appearance, onDismiss, children }: Props) => {
 	return (
 		<Transition
+			as='div'
 			show={true}
+			appear={true}
 			enter='transform ease-out duration-300 transition'
 			enterFrom='translate-y-2 opacity-0'
 			enterTo='translate-y-0 opacity-100'

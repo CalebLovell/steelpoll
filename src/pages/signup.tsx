@@ -1,19 +1,18 @@
+import { useRedirectIfLoggedIn } from '@components/AuthProvider';
 import * as React from 'react';
 
-import { AuthAction, useAuthUser, withAuthUser } from 'next-firebase-auth';
 import { EyeIcon, EyeOffIcon } from '@heroicons/react/solid';
-import { useAuthWithGithub, useAuthWithGoogle, useAuthWithTwitter, useCreateAuthWithEmail } from '@hooks/authentication';
+import { useGithubLogin, useGoogleLogin, useTwitterLogin, useEmailSignup } from '@hooks/authentication';
 
 import Link from 'next/link';
 import { PageWrapper } from '@components/PageWrapper';
 import { useForm } from 'react-hook-form';
 
 const SignupPage = () => {
-	const authUser = useAuthUser();
-	const { mutate: createAuthWithEmail } = useCreateAuthWithEmail();
-	const { mutate: githubAuth } = useAuthWithGithub();
-	const { mutate: twitterAuth } = useAuthWithTwitter();
-	const { mutate: googleAuth } = useAuthWithGoogle();
+	const { mutate: createAuthWithEmail } = useEmailSignup();
+	const { mutate: githubAuth } = useGithubLogin();
+	const { mutate: twitterAuth } = useTwitterLogin();
+	const { mutate: googleAuth } = useGoogleLogin();
 
 	const [passwordIsVisible, setPasswordIsVisible] = React.useState(false);
 	const { register, handleSubmit } = useForm({
@@ -28,13 +27,15 @@ const SignupPage = () => {
 		createAuthWithEmail(x);
 	};
 
+	useRedirectIfLoggedIn(`/`);
+
 	const metadata = {
 		title: `Sign Up - SteelPoll`,
 		description: `Sign Up for a free SteelPoll account`,
 	};
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex items-center justify-center min-h-content bg-brand-primary'>
 				<div className='max-w-sm px-4 py-4 my-4 rounded-lg shadow sm:py-8 bg-brand-secondary sm:px-10'>
 					<h1 className='mb-3 text-2xl font-extrabold text-center text-brand-primary'>Sign Up</h1>
@@ -44,11 +45,10 @@ const SignupPage = () => {
 								Name
 							</label>
 							<input
-								name='name'
+								{...register(`name`)}
 								type='text'
 								placeholder='John Doe'
 								autoComplete='name'
-								ref={register()}
 								className='w-full mt-2 border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
 							/>
 						</div>
@@ -57,11 +57,10 @@ const SignupPage = () => {
 								Email Address
 							</label>
 							<input
-								name='email'
+								{...register(`email`)}
 								type='email'
 								placeholder='john@example.com'
 								autoComplete='email'
-								ref={register()}
 								required
 								className='w-full mt-2 border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
 							/>
@@ -73,9 +72,8 @@ const SignupPage = () => {
 							</label>
 							<div className='relative mt-2'>
 								<input
-									name='password'
+									{...register(`password`)}
 									type={passwordIsVisible ? `text` : `password`}
-									ref={register()}
 									autoComplete='new-password'
 									required
 									className='w-full pr-10 border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
@@ -84,7 +82,7 @@ const SignupPage = () => {
 									type='button'
 									className='absolute top-0 bottom-0 p-2 rounded-md right-1 focus-brand-without-border'
 									onClick={() => {
-										passwordIsVisible ? setPasswordIsVisible(false) : setPasswordIsVisible(true);
+										setPasswordIsVisible(!passwordIsVisible);
 									}}
 								>
 									<span className='sr-only'>{passwordIsVisible ? `Hide Password` : `Show password`}</span>
@@ -151,17 +149,13 @@ const SignupPage = () => {
 					</div>
 					<p className='max-w-sm mt-5 text-xs text-center text-brand-secondary'>
 						By signing up, you agree to the{` `}
-						<Link href='/privacy'>
-							<a className='link-brand' href='/privacy'>
-								Privacy Policy
-							</a>
+						<Link href='/privacy' className='link-brand'>
+							Privacy Policy
 						</Link>
 						{` `}
 						and{` `}
-						<Link href='/terms'>
-							<a className='link-brand' href='/terms'>
-								Terms of Use
-							</a>
+						<Link href='/terms' className='link-brand'>
+							Terms of Use
 						</Link>
 					</p>
 				</div>
@@ -170,6 +164,4 @@ const SignupPage = () => {
 	);
 };
 
-export default withAuthUser({
-	whenAuthed: AuthAction.REDIRECT_TO_APP,
-})(SignupPage);
+export default SignupPage;

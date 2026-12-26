@@ -1,16 +1,13 @@
-import { useAuthUser, withAuthUser } from 'next-firebase-auth';
-
 import { PageWrapper } from '@components/PageWrapper';
 
 const PrivacyPage = () => {
-	const authUser = useAuthUser();
 	const metadata = {
 		title: `Privacy Policy - SteelPoll`,
 		description: `Learn about how SteelPoll protects your privacy`,
 	};
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex items-center justify-center bg-brand-primary min-h-content'>
 				<section className='max-w-2xl p-4 my-4 space-y-4 rounded-lg sm:p-8 bg-brand-secondary'>
 					<h1 className='text-3xl font-semibold text-brand-primary'>Privacy Policy</h1>
@@ -38,4 +35,4 @@ const PrivacyPage = () => {
 	);
 };
 
-export default withAuthUser()(PrivacyPage);
+export default PrivacyPage;

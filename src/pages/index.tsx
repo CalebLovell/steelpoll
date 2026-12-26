@@ -1,14 +1,9 @@
-import * as React from 'react';
-
 import { ArchiveIcon, ChartPieIcon, CheckIcon, PencilIcon, ShareIcon } from '@heroicons/react/solid';
-import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 
 import Link from 'next/link';
 import { PageWrapper } from '@components/PageWrapper';
 
 const HomePage = () => {
-	const authUser = useAuthUser();
-
 	const instructions = [
 		{ name: `Create a Poll`, description: `Choose between three types of polls depending on your needs`, icon: PencilIcon },
 		{ name: `Share It`, description: `Copy and paste your unique poll URL and share it with your friends`, icon: ShareIcon },
@@ -33,7 +28,7 @@ const HomePage = () => {
 	};
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex flex-col items-center w-full text-center bg-brand-primary'>
 				<section className='flex flex-col justify-center pt-2 space-y-8 min-h-content'>
 					<h1 className='text-4xl font-extrabold text-brand-primary sm:text-5xl md:text-6xl'>
@@ -47,15 +42,11 @@ const HomePage = () => {
 						account or payment needed!
 					</p>
 					<div className='flex flex-col sm:flex-row sm:justify-center'>
-						<Link href='/create'>
-							<a href='/create' className='px-8 py-3 text-base font-medium btn-primary md:py-4 md:text-lg md:px-10'>
-								Create a Poll
-							</a>
+						<Link href='/create' className='px-8 py-3 text-base font-medium btn-primary md:py-4 md:text-lg md:px-10'>
+							Create a Poll
 						</Link>
-						<Link href='/polls'>
-							<a href='/polls' className='px-8 py-3 mt-3 text-base font-medium btn-secondary sm:mt-0 sm:ml-3 md:py-4 md:text-lg md:px-10'>
-								Explore Polls
-							</a>
+						<Link href='/polls' className='px-8 py-3 mt-3 text-base font-medium btn-secondary sm:mt-0 sm:ml-3 md:py-4 md:text-lg md:px-10'>
+							Explore Polls
 						</Link>
 					</div>
 				</section>
@@ -97,4 +88,4 @@ const HomePage = () => {
 	);
 };
 
-export default withAuthUser()(HomePage);
+export default HomePage;

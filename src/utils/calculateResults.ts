@@ -68,7 +68,7 @@ export const calculateBordaResults = (rankedChoiceVotes: { choiceId: number; ord
 				const choiceObjExists = formattedData.some(element => element[`choice`] === x.choice);
 				if (choiceObjExists) {
 					const foundItem = formattedData.find(element => element.choice === x.choice);
-					foundItem ? (foundItem[`points`] = foundItem[`points`] + x.points) : null;
+					if (foundItem) foundItem.points += x.points;
 				} else {
 					formattedData.push(x);
 				}

@@ -1,4 +1,4 @@
-import * as d3 from 'd3';
+import { createChoiceColors } from '@utils/chartColors';
 
 import { StarIcon } from '@heroicons/react/solid';
 
@@ -8,10 +8,7 @@ interface Props {
 }
 
 export const ResultsTable: React.FC<Props> = ({ results = [], poll }) => {
-	const createColor = d3
-		.scaleOrdinal()
-		.domain(results?.votes?.map(d => d.choiceId.toString()))
-		.range(d3.quantize(t => d3.interpolateSinebow(t * 0.91 + 0.05), results?.votes.length + 1).reverse());
+	const createColor = createChoiceColors(results?.votes?.map(d => d.choiceId) ?? []);
 	return (
 		<table className='max-w-2xl min-w-full divide-y divide-gray-500 rounded-lg md:w-full md:max-w-none md:min-w-min dark:divide-gray-700 bg-brand-primary'>
 			<thead>
@@ -35,8 +32,7 @@ export const ResultsTable: React.FC<Props> = ({ results = [], poll }) => {
 					?.sort((a, b) => b?.value - a?.value)
 					.map(vote => {
 						const isWinner = results?.winners?.includes(vote.choiceId);
-						// @ts-ignore
-						const color: string = createColor(vote.choiceId);
+						const color = createColor(vote.choiceId);
 						return (
 							<tr key={vote.choiceId}>
 								<td className='flex px-3 py-3 text-sm font-medium sm:px-4' style={{ color }}>

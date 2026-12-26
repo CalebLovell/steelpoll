@@ -1,163 +1,46 @@
-import { LoginRequest, SignupRequest } from '@utils/userTypes';
 import {
-	authLogout,
-	createAuthWithEmail,
-	createAuthWithGithub,
-	createAuthWithGoogle,
-	createAuthWithTwitter,
 	deleteAccount,
 	loginWithEmail,
+	loginWithGithub,
+	loginWithGoogle,
+	loginWithTwitter,
+	logout,
 	resetPassword,
+	signUpWithEmail,
 } from 'api/authentication';
-import { useMutation, useQueryClient } from 'react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { FirebaseError } from 'firebase-admin';
-import { useCreateUser } from './user';
 import { useRouter } from 'next/router';
-import { useToasts } from 'react-toast-notifications';
+import { useToasts } from '@components/Toasts';
 
-export const useEmailLogin = () => {
-	const toasts = useToasts();
-	return useMutation((credentials: LoginRequest) => loginWithEmail(credentials), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
+// Runs an authentication request, and shows whether it worked
+const useAuthMutation = <Variables = void>(mutationFn: (variables: Variables) => Promise<void>, successMessage: string, onSuccess?: () => void) => {
+	const { addToast } = useToasts();
+	return useMutation({
+		mutationFn,
+		onError: (error: Error) => addToast(error.message, { appearance: `error` }),
 		onSuccess: () => {
-			toasts.addToast(`Logged in.`, { appearance: `success` });
+			onSuccess?.();
+			addToast(successMessage, { appearance: `success` });
 		},
 	});
 };
 
-export const useCreateAuthWithEmail = () => {
-	const toasts = useToasts();
-	const createUserMutation = useCreateUser();
-	const emailLoginMutation = useEmailLogin();
-	const router = useRouter();
-	return useMutation((signupRequest: SignupRequest) => createAuthWithEmail(signupRequest), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: (data, vars) => {
-			createUserMutation.mutate(
-				{
-					uid: data.user?.uid,
-					name: vars.name,
-					email: vars.email,
-					providerId: data.additionalUserInfo?.providerId,
-				},
-				{
-					onSuccess: () => {
-						emailLoginMutation.mutate({ email: vars.email, password: vars.password });
-					},
-					onError: () => {
-						router.push(`/login`);
-					},
-				}
-			);
-		},
-	});
-};
+export const useEmailSignup = () => useAuthMutation(signUpWithEmail, `Logged in.`);
+export const useEmailLogin = () => useAuthMutation(loginWithEmail, `Logged in.`);
+export const useGithubLogin = () => useAuthMutation(loginWithGithub, `Logged in.`);
+export const useTwitterLogin = () => useAuthMutation(loginWithTwitter, `Logged in.`);
+export const useGoogleLogin = () => useAuthMutation(loginWithGoogle, `Logged in.`);
+export const useResetPassword = () => useAuthMutation(resetPassword, `Email sent!`);
 
-export const useResetPassword = () => {
-	const toasts = useToasts();
-	return useMutation((email: string) => resetPassword(email), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: () => {
-			toasts.addToast(`Email sent!`, { appearance: `success` });
-		},
-	});
-};
-
-export const useAuthWithGithub = () => {
-	const toasts = useToasts();
-	const createUserMutation = useCreateUser();
-	return useMutation(() => createAuthWithGithub(), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: data => {
-			if (data.additionalUserInfo?.isNewUser) {
-				createUserMutation.mutate({
-					uid: data.user?.uid,
-					name: data.user?.displayName,
-					email: data.user?.email,
-					providerId: data.additionalUserInfo?.providerId,
-				});
-			}
-		},
-	});
-};
-
-export const useAuthWithTwitter = () => {
-	const toasts = useToasts();
-	const createUserMutation = useCreateUser();
-	return useMutation(() => createAuthWithTwitter(), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: data => {
-			if (data.additionalUserInfo?.isNewUser) {
-				createUserMutation.mutate({
-					uid: data.user?.uid,
-					name: data.user?.displayName,
-					email: data.user?.email,
-					providerId: data.additionalUserInfo?.providerId,
-				});
-			}
-		},
-	});
-};
-
-export const useAuthWithGoogle = () => {
-	const toasts = useToasts();
-	const createUserMutation = useCreateUser();
-	return useMutation(() => createAuthWithGoogle(), {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: data => {
-			if (data.additionalUserInfo?.isNewUser) {
-				createUserMutation.mutate({
-					uid: data.user?.uid,
-					name: data.user?.displayName,
-					email: data.user?.email,
-					providerId: data.additionalUserInfo?.providerId,
-				});
-			}
-		},
-	});
-};
-
-export const useLogout = () => {
-	const toasts = useToasts();
+const useLeaveAccount = () => {
 	const queryClient = useQueryClient();
 	const router = useRouter();
-	return useMutation(authLogout, {
-		onError: (error: FirebaseError) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: () => {
-			router.push(`/`);
-			toasts.addToast(`Logged out.`, { appearance: `success` });
-			queryClient.clear();
-		},
-	});
+	return () => {
+		router.push(`/`);
+		queryClient.clear();
+	};
 };
 
-export const useDeleteAccount = () => {
-	const toasts = useToasts();
-	const queryClient = useQueryClient();
-	const router = useRouter();
-	return useMutation(deleteAccount, {
-		onError: (error: Error) => {
-			toasts.addToast(error.message, { appearance: `error` });
-		},
-		onSuccess: () => {
-			router.push(`/`);
-			queryClient.clear();
-			toasts.addToast(`Account deleted!`, { appearance: `success` });
-		},
-	});
-};
+export const useLogout = () => useAuthMutation(logout, `Logged out.`, useLeaveAccount());
+export const useDeleteAccount = () => useAuthMutation(deleteAccount, `Account deleted!`, useLeaveAccount());

@@ -12,10 +12,10 @@ interface Props {
 		description?: string;
 		image?: string;
 	};
-	authUser: any;
+	children?: React.ReactNode;
 }
 
-export const PageWrapper: React.FC<Props> = ({ metadata, authUser, children }) => {
+export const PageWrapper: React.FC<Props> = ({ metadata, children }) => {
 	const { mobileNavOpen } = useGlobalState();
 	const router = useRouter();
 
@@ -51,7 +51,7 @@ export const PageWrapper: React.FC<Props> = ({ metadata, authUser, children }) =
 					<meta name='twitter:image:alt' content={description} />
 				</Head>
 			</PlausibleProvider>
-			<Header authUser={authUser} />
+			<Header />
 			{mobileNavOpen ? <MobileMenu /> : null}
 			{children}
 			<Footer />

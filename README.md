@@ -27,6 +27,10 @@ To install and test this repo out locally:
 
 The Firestore security rules and indexes are in `firestore.rules` and `firestore.indexes.json`. Changing these files doesn't change the live database: copy the changes to the Firebase console, or run `npx firebase-tools deploy --only firestore`.
 
+## Tests
+
+`yarn test` runs the unit tests. `yarn test:db` runs the security rules and account deletion against a local Firestore emulator, which needs Java. Neither touches the live database.
+
 ## License
 
 [MIT](https://choosealicense.com/licenses/mit/)

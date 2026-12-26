@@ -19,5 +19,11 @@ jobs:
           cache: yarn
       - run: yarn install --frozen-lockfile
       - run: yarn ts
-      - run: yarn eslint src --ext ts,tsx
+      - run: yarn eslint src tests --ext ts,tsx
       - run: yarn test
+      # The Firestore emulator needs Java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: yarn test:db

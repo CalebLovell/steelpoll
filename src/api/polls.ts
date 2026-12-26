@@ -1,38 +1,22 @@
 import { CreatePollRequest, Poll } from '@utils/pollTypes';
+import { collection, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore';
 
-import firebase from '@utils/firebaseClient';
-
-const firestore = firebase.firestore();
+import { firestore } from '@utils/firebaseClient';
 
 export const createPoll = async (newPoll: CreatePollRequest) => {
-	const pollsCollectionRef = firestore.collection(`polls`);
-	const pollDocumentRef = pollsCollectionRef.doc();
+	const pollRef = doc(collection(firestore, `polls`));
 	const now = new Date().toISOString();
-	await pollDocumentRef.set({
-		...newPoll,
-		createdAt: now,
-		updatedAt: now,
-	});
-	return pollDocumentRef.id;
+	await setDoc(pollRef, { ...newPoll, createdAt: now, updatedAt: now });
+	return pollRef.id;
 };
 
-export const getPoll = async (polldId: string) => {
-	const collectionRef = firestore.collection(`polls`);
-	const docRef = collectionRef.doc(polldId);
-	const snapshot = await docRef.get();
-	const data = snapshot.data() as Poll;
-	return data;
+export const getPoll = async (pollId: string) => {
+	const snapshot = await getDoc(doc(firestore, `polls`, pollId));
+	return snapshot.exists() ? ({ ...snapshot.data(), id: snapshot.id } as Poll) : null;
 };
 
-export const getPollsByUser = async (userId: string | null) => {
-	const collectionRef = firestore.collection(`polls`);
-	const docRef = collectionRef.where(`userId`, `==`, userId);
-	const snapshot = await docRef.get();
-
-	const polls: Poll[] = [];
-
-	// @ts-ignore
-	snapshot.forEach(doc => polls.push({ id: doc.id, ...doc.data() }));
-
+export const getPollsByUser = async (userId: string) => {
+	const snapshot = await getDocs(query(collection(firestore, `polls`), where(`userId`, `==`, userId)));
+	const polls = snapshot.docs.map(x => ({ ...x.data(), id: x.id } as Poll));
 	return polls.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 };

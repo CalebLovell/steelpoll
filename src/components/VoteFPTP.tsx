@@ -73,11 +73,9 @@ export const VoteFPTP = ({ poll, firstPastThePost, setFirstPastThePost }: { poll
 				</div>
 			</RadioGroup>
 			<div className='flex flex-col justify-end mt-4 md:flex-row'>
-				<Link href={`/poll/${pollId}/results`}>
-					<a href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
-						View Results
-						<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
-					</a>
+				<Link href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
+					View Results
+					<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
 				</Link>
 				<CopyToClipboard text={`https://www.steelpoll.com/poll/${pollId}`}>
 					<button

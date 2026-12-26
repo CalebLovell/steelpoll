@@ -1,18 +1,17 @@
+import { useRedirectIfLoggedIn } from '@components/AuthProvider';
 import * as React from 'react';
 
-import { AuthAction, useAuthUser, withAuthUser } from 'next-firebase-auth';
 import { EyeIcon, EyeOffIcon } from '@heroicons/react/solid';
-import { useAuthWithGithub, useAuthWithGoogle, useAuthWithTwitter, useEmailLogin } from '@hooks/authentication';
+import { useGithubLogin, useGoogleLogin, useTwitterLogin, useEmailLogin } from '@hooks/authentication';
 
 import { PageWrapper } from '@components/PageWrapper';
 import { useForm } from 'react-hook-form';
 
 const LoginPage = () => {
-	const authUser = useAuthUser();
 	const { mutate: loginWithEmail } = useEmailLogin();
-	const { mutate: githubAuth } = useAuthWithGithub();
-	const { mutate: twitterAuth } = useAuthWithTwitter();
-	const { mutate: googleAuth } = useAuthWithGoogle();
+	const { mutate: githubAuth } = useGithubLogin();
+	const { mutate: twitterAuth } = useTwitterLogin();
+	const { mutate: googleAuth } = useGoogleLogin();
 
 	const [passwordIsVisible, setPasswordIsVisible] = React.useState(false);
 	const { register, handleSubmit } = useForm({
@@ -26,13 +25,15 @@ const LoginPage = () => {
 		loginWithEmail({ email: x.email, password: x.password });
 	};
 
+	useRedirectIfLoggedIn(`/`);
+
 	const metadata = {
 		title: `Login - SteelPoll`,
 		description: `Login to your SteelPoll account`,
 	};
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex items-center justify-center min-h-content bg-brand-primary'>
 				<div className='max-w-sm px-4 py-8 my-4 rounded-lg shadow bg-brand-secondary sm:px-10'>
 					<h1 className='mb-3 text-2xl font-extrabold text-center text-brand-primary'>Log In</h1>
@@ -42,11 +43,10 @@ const LoginPage = () => {
 								Email Address
 							</label>
 							<input
-								name='email'
+								{...register(`email`)}
 								type='email'
 								autoComplete='email'
 								placeholder='john@example.com'
-								ref={register()}
 								required
 								className='w-full mt-2 border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
 							/>
@@ -58,9 +58,8 @@ const LoginPage = () => {
 							</label>
 							<div className='relative mt-2'>
 								<input
-									name='password'
+									{...register(`password`)}
 									type={passwordIsVisible ? `text` : `password`}
-									ref={register()}
 									autoComplete='current-password'
 									required
 									className='w-full pr-10 border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
@@ -69,7 +68,7 @@ const LoginPage = () => {
 									type='button'
 									className='absolute top-0 bottom-0 p-2 rounded-md right-1 focus-brand-without-border'
 									onClick={() => {
-										passwordIsVisible ? setPasswordIsVisible(false) : setPasswordIsVisible(true);
+										setPasswordIsVisible(!passwordIsVisible);
 									}}
 								>
 									<span className='sr-only'>{passwordIsVisible ? `Hide password` : `Show password`}</span>
@@ -140,6 +139,4 @@ const LoginPage = () => {
 	);
 };
 
-export default withAuthUser({
-	whenAuthed: AuthAction.REDIRECT_TO_APP,
-})(LoginPage);
+export default LoginPage;

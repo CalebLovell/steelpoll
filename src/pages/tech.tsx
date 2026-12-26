@@ -1,9 +1,6 @@
-import { useAuthUser, withAuthUser } from 'next-firebase-auth';
-
 import { PageWrapper } from '@components/PageWrapper';
 
 const TechPage = () => {
-	const authUser = useAuthUser();
 	const metadata = {
 		title: `Tech Stack - SteelPoll`,
 		description: `Learn about how SteelPoll was built`,
@@ -16,8 +13,8 @@ const TechPage = () => {
 			description: `as a database`,
 		},
 		{
-			href: `https://www.npmjs.com/package/next-firebase-auth`,
-			name: `Next Firebase Auth `,
+			href: `https://www.npmjs.com/package/@firebase/auth`,
+			name: `Firebase Auth `,
 			description: `for authentication and authorization`,
 		},
 		{
@@ -64,7 +61,7 @@ const TechPage = () => {
 			description: `for reactive svg charts`,
 		},
 		{
-			href: `https://www.npmjs.com/package/react-query`,
+			href: `https://www.npmjs.com/package/@tanstack/react-query`,
 			name: `React Query `,
 			description: `for async data fetching hooks and state management`,
 		},
@@ -84,14 +81,14 @@ const TechPage = () => {
 			description: `for accessible, prebuilt components`,
 		},
 		{
-			href: `https://www.npmjs.com/package/react-beautiful-dnd`,
-			name: `React Beauitful DnD `,
+			href: `https://www.npmjs.com/package/@hello-pangea/dnd`,
+			name: `Hello Pangea DnD `,
 			description: `for accessible, draggable components when voting in Ranked Choice polls`,
 		},
 	];
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex items-center justify-center bg-brand-primary min-h-content'>
 				<div className='max-w-2xl p-4 my-4 space-y-4 rounded-lg sm:p-8 bg-brand-secondary'>
 					<h1 className='text-3xl font-semibold text-brand-primary'>Tech Stack</h1>
@@ -134,4 +131,4 @@ const TechPage = () => {
 	);
 };
 
-export default withAuthUser()(TechPage);
+export default TechPage;

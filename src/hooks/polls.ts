@@ -1,14 +1,15 @@
 import { CreatePollRequest, Poll } from '@utils/pollTypes';
-import { QueryOptions, UseQueryResult, useMutation, useQuery } from 'react-query';
 import { createPoll, getPoll, getPollsByUser } from 'api/polls';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 import { useRouter } from 'next/router';
-import { useToasts } from 'react-toast-notifications';
+import { useToasts } from '@components/Toasts';
 
 export const useCreatePoll = () => {
 	const toasts = useToasts();
 	const router = useRouter();
-	return useMutation((newPoll: CreatePollRequest) => createPoll(newPoll), {
+	return useMutation({
+		mutationFn: (newPoll: CreatePollRequest) => createPoll(newPoll),
 		onError: (error: Error) => {
 			toasts.addToast(error.message, { appearance: `error` });
 		},
@@ -19,16 +20,18 @@ export const useCreatePoll = () => {
 	});
 };
 
-export const usePoll = (pollId: string, initialData: Poll | null) => {
-	return useQuery([`poll`, pollId], () => getPoll(pollId), {
+export const usePoll = (pollId: string, initialData: Poll) =>
+	useQuery({
+		queryKey: [`poll`, pollId],
+		queryFn: () => getPoll(pollId),
 		initialData,
 	});
-};
 
-export const useUserPolls = (userId: string | null, opts?: QueryOptions): UseQueryResult<Poll[], unknown> => {
-	// @ts-ignore
-	return useQuery([`userPolls`, userId], () => getPollsByUser(userId), {
+export const useUserPolls = (userId: string | null) =>
+	useQuery({
+		queryKey: [`userPolls`, userId],
+		queryFn: () => (userId ? getPollsByUser(userId) : []),
 		enabled: !!userId,
-		...opts,
+		// Always refetch, so that a poll shows up here right after it is created
+		staleTime: 0,
 	});
-};

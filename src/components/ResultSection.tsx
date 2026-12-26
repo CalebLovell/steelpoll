@@ -70,11 +70,9 @@ export const ResultSection = ({ title, poll, votesCast, results }) => {
 					</button>
 				</div>
 				<div className='flex flex-col md:flex-row'>
-					<Link href={`/poll/${pollId}`}>
-						<a href={`/poll/${pollId}`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
-							Back to Vote
-							<ArchiveIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
-						</a>
+					<Link href={`/poll/${pollId}`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
+						Back to Vote
+						<ArchiveIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
 					</Link>
 					<CopyToClipboard text={`https://www.steelpoll.com/poll/${pollId}`}>
 						<button

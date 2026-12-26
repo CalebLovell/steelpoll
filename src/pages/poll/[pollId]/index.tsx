@@ -1,7 +1,7 @@
+import { useAuthUser } from '@components/AuthProvider';
 import * as React from 'react';
 
 import { StructError, assert } from 'superstruct';
-import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 
 import { isRankedChoice } from '@utils/pollTypes';
 import { LoadingSpinner } from '@components/LoadingSpinner';
@@ -16,7 +16,7 @@ import { useCreateVote } from '@hooks/votes';
 import { usePageIsLoading } from '@hooks/usePageIsLoading';
 import { usePoll } from '@hooks/polls';
 import { useRouter } from 'next/router';
-import { useToasts } from 'react-toast-notifications';
+import { useToasts } from '@components/Toasts';
 
 const PollPage: React.FC<PollPageProps> = props => {
 	const authUser = useAuthUser();
@@ -26,7 +26,7 @@ const PollPage: React.FC<PollPageProps> = props => {
 	const { pollId }: { pollId: string } = router.query;
 	const { data: poll } = usePoll(pollId, props.poll);
 	const { addToast } = useToasts();
-	const { mutate: createVote, isLoading } = useCreateVote();
+	const { mutate: createVote, isPending: isLoading } = useCreateVote();
 	const [firstPastThePost, setFirstPastThePost] = React.useState(poll?.choices[0]);
 	const [rankedChoice, setRankedChoice] = React.useState(poll?.choices);
 	const [STAR, setSTAR] = React.useState(
@@ -83,7 +83,7 @@ const PollPage: React.FC<PollPageProps> = props => {
 	};
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex justify-center w-full min-h-content bg-brand-primary'>
 				<form className='flex flex-col w-full max-w-4xl my-4 space-y-4 sm:my-6 sm:space-y-6'>
 					<VoteTitleSection poll={poll} creatorName={props.creatorName} />
@@ -105,7 +105,7 @@ const PollPage: React.FC<PollPageProps> = props => {
 					<button
 						type='button'
 						onClick={onSubmit}
-						disabled={isLoading || pageIsLoading}
+						disabled={isLoading || pageIsLoading || authUser.isLoading}
 						className='flex items-center justify-center px-4 py-2 text-sm font-medium btn-primary'
 					>
 						Vote
@@ -119,4 +119,4 @@ const PollPage: React.FC<PollPageProps> = props => {
 
 export const getServerSideProps = getPollPageProps;
 
-export default withAuthUser()(PollPage);
+export default PollPage;

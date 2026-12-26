@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { ChartPieIcon, ClipboardCheckIcon, ClipboardCopyIcon } from '@heroicons/react/solid';
-import { DragDropContext, Draggable, DropResult, Droppable, resetServerContext } from 'react-beautiful-dnd';
+import { DragDropContext, Draggable, DropResult, Droppable } from '@hello-pangea/dnd';
 
 import CopyToClipboard from 'react-copy-to-clipboard';
 import Link from 'next/link';
@@ -10,7 +10,6 @@ import { INSTANT_RUNOFF, Poll } from '@utils/pollTypes';
 import { useRouter } from 'next/router';
 
 export const VoteRankedChoice = ({ poll, rankedChoice, setRankedChoice }: { poll: Poll | undefined; rankedChoice; setRankedChoice }) => {
-	resetServerContext();
 	const [copied, setCopied] = React.useState(false);
 	const router = useRouter();
 	// @ts-ignore
@@ -74,11 +73,9 @@ export const VoteRankedChoice = ({ poll, rankedChoice, setRankedChoice }: { poll
 				</Droppable>
 			</DragDropContext>
 			<div className='flex flex-col justify-end mt-4 md:flex-row'>
-				<Link href={`/poll/${pollId}/results`}>
-					<a href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
-						View Results
-						<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
-					</a>
+				<Link href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
+					View Results
+					<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
 				</Link>
 				<CopyToClipboard text={`https://www.steelpoll.com/poll/${pollId}`}>
 					<button

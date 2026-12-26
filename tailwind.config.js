@@ -1,9 +1,9 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { fontFamily } = require(`tailwindcss/defaultTheme`);
+const { amber, emerald } = require(`tailwindcss/colors`);
 
 module.exports = {
-	mode: `jit`,
-	purge: [`./src/pages/**/*.{js,ts,jsx,tsx}`, `./src/components/**/*.{js,ts,jsx,tsx}`],
+	content: [`./src/pages/**/*.{js,ts,jsx,tsx}`, `./src/components/**/*.{js,ts,jsx,tsx}`],
 	corePlugins: {
 		container: false,
 	},
@@ -14,6 +14,8 @@ module.exports = {
 				sans: [`Inter`, ...fontFamily.sans],
 			},
 			colors: {
+				green: emerald,
+				yellow: amber,
 				brand: {
 					darkGrey: `rgb(44, 47, 48)`,
 					lightGrey: `rgb(51, 55, 56)`,

@@ -1,31 +1,14 @@
 import { CreateUserRequest, User } from '@utils/userTypes';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
-import firebase from '@utils/firebaseClient';
+import { firestore } from '@utils/firebaseClient';
 
-const firestore = firebase.firestore();
-
-export const getUser = async (userId: string | null | undefined) => {
-	const collectionRef = firestore.collection(`users`);
-	if (userId) {
-		const docRef = collectionRef.doc(userId);
-		const snapshot = await docRef.get();
-		const data = snapshot.data() as User;
-		return data;
-	} else {
-		return null;
-	}
+export const getUser = async (userId: string) => {
+	const snapshot = await getDoc(doc(firestore, `users`, userId));
+	return snapshot.exists() ? (snapshot.data() as User) : null;
 };
 
-export const createUser = async (user: CreateUserRequest) => {
-	const usersCollectionRef = firestore.collection(`users`);
-	const userDocumentRef = usersCollectionRef.doc(user?.uid);
+export const createUser = async ({ uid, name, email, providerId }: CreateUserRequest) => {
 	const now = new Date().toISOString();
-	const res = await userDocumentRef.set({
-		name: user?.name,
-		email: user?.email,
-		providerId: user?.providerId,
-		createdAt: now,
-		updatedAt: now,
-	});
-	return res;
+	await setDoc(doc(firestore, `users`, uid), { name, email, providerId, createdAt: now, updatedAt: now });
 };

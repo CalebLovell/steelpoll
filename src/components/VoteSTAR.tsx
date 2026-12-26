@@ -2,7 +2,6 @@ import * as React from 'react';
 
 import { ChartPieIcon, ClipboardCheckIcon, ClipboardCopyIcon } from '@heroicons/react/solid';
 
-import InputNumber from 'react-input-number';
 import CopyToClipboard from 'react-copy-to-clipboard';
 import Link from 'next/link';
 import { Poll } from '@utils/pollTypes';
@@ -38,16 +37,19 @@ export const VoteSTAR = ({ poll, STAR, setSTAR }: { poll: Poll | undefined; STAR
 			<ul className='border border-gray-300 divide-y divide-gray-300 dark:border-gray-700 dark:divide-gray-700'>
 				{poll?.choices?.map((choice, i) => (
 					<li key={choice?.id} className='flex items-center p-4 space-x-4 bg-brand-primary'>
-						<InputNumber
+						<select
 							className='w-20 border-gray-300 rounded-md bg-brand-secondary dark:border-gray-700 text-brand-primary'
 							id={`choice-${i + 1}`}
 							name={`choice-${i + 1}`}
-							type='number'
 							value={STAR ? STAR[i]?.value : 3}
-							onChange={e => onChange(e, i)}
-							min={1}
-							max={5}
-						/>
+							onChange={e => onChange(e.target.value, i)}
+						>
+							{[1, 2, 3, 4, 5].map(score => (
+								<option key={score} value={score}>
+									{score}
+								</option>
+							))}
+						</select>
 						<label htmlFor={`choice-${i + 1}`} className='text-brand-primary'>
 							{choice?.choice}
 						</label>
@@ -55,11 +57,9 @@ export const VoteSTAR = ({ poll, STAR, setSTAR }: { poll: Poll | undefined; STAR
 				))}
 			</ul>
 			<div className='flex flex-col justify-end mt-4 md:flex-row'>
-				<Link href={`/poll/${pollId}/results`}>
-					<a href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
-						View Results
-						<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
-					</a>
+				<Link href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
+					View Results
+					<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
 				</Link>
 				<CopyToClipboard text={`https://www.steelpoll.com/poll/${pollId}`}>
 					<button

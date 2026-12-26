@@ -1,7 +1,5 @@
+import { WriteBatch } from 'firebase-admin/firestore';
 import { firestore } from '@utils/firebaseAdmin';
-
-type DocumentReference = FirebaseFirestore.DocumentReference;
-type WriteBatch = FirebaseFirestore.WriteBatch;
 
 // A batch holds at most 500 writes, and each item below needs up to two
 const ITEMS_PER_BATCH = 200;
@@ -37,7 +35,7 @@ export const deleteUserData = async (userId: string) => {
 
 	for (const poll of polls.docs) {
 		// Votes go before their poll, because they can't be found again once it is gone
-		const pollVotes: DocumentReference[] = await poll.ref.collection(`results`).listDocuments();
+		const pollVotes = await poll.ref.collection(`results`).listDocuments();
 		await inBatches(pollVotes, (batch, vote) => batch.delete(vote));
 		await poll.ref.delete();
 	}
