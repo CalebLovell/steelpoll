@@ -27,12 +27,39 @@ vi.mock(`firebase/firestore`, () => ({
 	},
 }));
 
-const signup = { name: `Ada`, email: `ada@example.com`, password: `secret` };
+const signup = { name: `Ada`, email: `ada@example.com`, password: `secret`, comment: `` };
 
 beforeEach(() => {
 	db.profiles = {};
 	db.isDown = false;
 	user.displayName = null;
+	vi.stubGlobal(`fetch`, async () => ({ status: 200 }));
+});
+
+it(`doesn't create a login for a bot`, async () => {
+	vi.stubGlobal(`fetch`, async () => ({ status: 403 }));
+	await expect(signUpWithEmail(signup)).rejects.toThrow(/GitHub or Google/);
+	expect(db.profiles).toEqual({});
+	expect(user.displayName).toBeNull();
+});
+
+it.each([
+	[`is broken`, async () => ({ status: 500 })],
+	[`is blocked`, () => Promise.reject(new TypeError(`Failed to fetch`))],
+])(`still lets people sign up when the bot check %s`, async (_, fetchMock) => {
+	vi.stubGlobal(`fetch`, fetchMock);
+	await signUpWithEmail(signup);
+	expect(db.profiles.u).toMatchObject({ name: `Ada` });
+});
+
+it(`still lets people sign up when the bot check never answers`, async () => {
+	vi.useFakeTimers();
+	vi.stubGlobal(`fetch`, () => new Promise(() => undefined));
+	const result = signUpWithEmail(signup);
+	await vi.advanceTimersByTimeAsync(8000);
+	await result;
+	vi.useRealTimers();
+	expect(db.profiles.u).toMatchObject({ name: `Ada` });
 });
 
 it(`saves a profile when someone signs up`, async () => {

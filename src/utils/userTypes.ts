@@ -17,6 +17,8 @@ export interface SignupRequest {
 	name: string;
 	email: string;
 	password: string;
+	// A field people can't see, so only bots fill it in
+	comment: string;
 }
 
 export interface LoginRequest {
