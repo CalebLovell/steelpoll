@@ -23,6 +23,10 @@ To install and test this repo out locally:
 3. Run `yarn dev` to start the site in the dev mode of Next.js
 4. Run `yarn test` to run the tests
 
+## Database
+
+The Firestore security rules and indexes are in `firestore.rules` and `firestore.indexes.json`. Changing these files doesn't change the live database: copy the changes to the Firebase console, or run `npx firebase-tools deploy --only firestore`.
+
 ## License
 
 [MIT](https://choosealicense.com/licenses/mit/)

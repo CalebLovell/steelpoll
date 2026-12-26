@@ -5,7 +5,7 @@ import {
 	createAuthWithGithub,
 	createAuthWithGoogle,
 	createAuthWithTwitter,
-	deleteAuthUser,
+	deleteAccount,
 	loginWithEmail,
 	resetPassword,
 } from 'api/authentication';
@@ -146,16 +146,15 @@ export const useLogout = () => {
 	});
 };
 
-export const useDeleteAuthUser = () => {
+export const useDeleteAccount = () => {
 	const toasts = useToasts();
 	const queryClient = useQueryClient();
 	const router = useRouter();
-	return useMutation(deleteAuthUser, {
-		onError: (error: FirebaseError) => {
+	return useMutation(deleteAccount, {
+		onError: (error: Error) => {
 			toasts.addToast(error.message, { appearance: `error` });
 		},
 		onSuccess: () => {
-			// TODO fix error here
 			router.push(`/`);
 			queryClient.clear();
 			toasts.addToast(`Account deleted!`, { appearance: `success` });

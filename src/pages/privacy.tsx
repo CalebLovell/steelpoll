@@ -20,7 +20,8 @@ const PrivacyPage = () => {
 					</p>
 					<p className='text-md text-brand-secondary'>
 						The only data that is associated to you in any way is all viewable from the account screen. From there, you can also delete your
-						account at any time, and it will be gone forever!
+						account at any time. Your account and your polls, including their votes, will be gone forever! Votes you cast on other people&apos;s
+						polls will still be counted, but will no longer be linked to you.
 					</p>
 					<h2 className='text-xl text-brand-primary'>Cookies</h2>
 					<p className='text-md text-brand-secondary'>
