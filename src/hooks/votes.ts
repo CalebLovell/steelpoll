@@ -7,6 +7,7 @@ import { Poll } from '@utils/pollTypes';
 import { rememberVoteInThisBrowser } from '@utils/votedPolls';
 import { CreateVoteRequest } from '@utils/voteTypes';
 import { reportError } from '@utils/sentry';
+import { trackEvent } from '@utils/analytics';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/router';
@@ -23,6 +24,7 @@ export const useCreateVote = () => {
 			});
 		},
 		onSuccess: (_, vars) => {
+			trackEvent(`Vote Cast`);
 			rememberVoteInThisBrowser(vars.pollId);
 			router.push(`/poll/${vars.pollId}/results`);
 			toasts.addToast(`You voted successfully!`, { appearance: `success` });
