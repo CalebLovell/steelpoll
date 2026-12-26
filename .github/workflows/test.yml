@@ -19,5 +19,13 @@ jobs:
           cache: yarn
       - run: yarn install --frozen-lockfile
       - run: yarn ts
-      - run: yarn eslint src --ext ts,tsx
+      - run: yarn eslint src tests --ext ts,tsx
       - run: yarn test
+      # Vercel's functions can't require() ES modules, so a dependency that needs it only fails once deployed
+      - run: node --no-experimental-require-module -e "require('firebase-admin/auth'); require('firebase-admin/firestore')"
+      # The Firestore emulator needs Java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: yarn test:db

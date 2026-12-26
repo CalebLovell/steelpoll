@@ -1,8 +1,8 @@
 export interface CreateUserRequest {
-	uid?: string;
-	name?: string | null;
-	email?: string | null;
-	providerId?: string;
+	uid: string;
+	name: string | null;
+	email: string | null;
+	providerId: string | null;
 }
 
 export interface User {

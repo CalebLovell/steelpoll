@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 import { LockClosedIcon, LockOpenIcon } from '@heroicons/react/solid';
 
 import { Poll } from '@utils/pollTypes';

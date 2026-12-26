@@ -23,10 +23,8 @@ export const Footer = () => {
 						<ul className='mt-4 space-y-4'>
 							{navigation.website.map(item => (
 								<li key={item.name}>
-									<Link href={item.href}>
-										<a href={item.href} className='text-base text-brand-secondary hover-brand'>
-											{item.name}
-										</a>
+									<Link href={item.href} className='text-base text-brand-secondary hover-brand'>
+										{item.name}
 									</Link>
 								</li>
 							))}
@@ -38,10 +36,8 @@ export const Footer = () => {
 							<ul className='mt-4 space-y-4'>
 								{navigation.about.map(item => (
 									<li key={item.name}>
-										<Link href={item.href}>
-											<a href={item.href} className='text-base text-brand-secondary hover-brand'>
-												{item.name}
-											</a>
+										<Link href={item.href} className='text-base text-brand-secondary hover-brand'>
+											{item.name}
 										</Link>
 									</li>
 								))}
@@ -52,10 +48,8 @@ export const Footer = () => {
 							<ul className='mt-4 space-y-4'>
 								{navigation.legal.map(item => (
 									<li key={item.name}>
-										<Link href={item.href}>
-											<a href={item.href} className='text-base text-brand-secondary hover-brand'>
-												{item.name}
-											</a>
+										<Link href={item.href} className='text-base text-brand-secondary hover-brand'>
+											{item.name}
 										</Link>
 									</li>
 								))}

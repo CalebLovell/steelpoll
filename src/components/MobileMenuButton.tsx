@@ -7,6 +7,7 @@ export const MobileMenuButton = () => {
 		<button
 			className='p-2 rounded-md focus-brand-without-border hover-brand text-brand-primary'
 			name='menu'
+			aria-label={mobileNavOpen ? `Close menu` : `Open menu`}
 			type='button'
 			onClick={() => globalDispatch({ type: `SET_MOBILE_NAV_OPEN`, payload: !mobileNavOpen })}
 			aria-expanded={mobileNavOpen}

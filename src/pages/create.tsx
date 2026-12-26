@@ -1,6 +1,6 @@
+import { useAuthUser } from '@components/AuthProvider';
 import { MinusIcon, PlusIcon } from '@heroicons/react/solid';
 import { StructError, assert } from 'superstruct';
-import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 import { useFieldArray, useForm } from 'react-hook-form';
 
 import { INSTANT_RUNOFF } from '@utils/pollTypes';
@@ -9,13 +9,13 @@ import { PageWrapper } from '@components/PageWrapper';
 import { newPollRequestSchema } from '@utils/dataSchemas';
 import { useCreatePoll } from '@hooks/polls';
 import { usePageIsLoading } from '@hooks/usePageIsLoading';
-import { useToasts } from 'react-toast-notifications';
+import { useToasts } from '@components/Toasts';
 
 const CreatePage = () => {
 	const authUser = useAuthUser();
 	const pageIsLoading = usePageIsLoading();
 	const { addToast } = useToasts();
-	const { mutate: createPoll, isLoading } = useCreatePoll();
+	const { mutate: createPoll, isPending: isLoading } = useCreatePoll();
 
 	const votingSystems = [
 		{
@@ -61,7 +61,7 @@ const CreatePage = () => {
 	const onSubmit = (rawFormData: any) => {
 		const formattedVotingSystems: any[] = [];
 		rawFormData.votingSystems?.forEach((x, i) => {
-			x.selected === true ? formattedVotingSystems.push({ id: votingSystems[i]?.id, slug: votingSystems[i]?.slug }) : null;
+			if (x.selected === true) formattedVotingSystems.push({ id: votingSystems[i]?.id, slug: votingSystems[i]?.slug });
 		});
 		const formattedChoices = rawFormData.choices?.map((x, i) => {
 			return { id: i, ...x };
@@ -95,7 +95,7 @@ const CreatePage = () => {
 	};
 
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex justify-center min-h-content bg-brand-primary'>
 				<div className='flex items-center justify-center w-full sm:px-1.5 max-w-7xl'>
 					<form
@@ -110,8 +110,7 @@ const CreatePage = () => {
 							Title
 						</label>
 						<input
-							name='title'
-							ref={register()}
+							{...register(`title`)}
 							className='block w-full mt-1 border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
 							placeholder='Add a title here...'
 							type='text'
@@ -126,8 +125,7 @@ const CreatePage = () => {
 						</div>
 						<div className='mt-1'>
 							<textarea
-								name='description'
-								ref={register()}
+								{...register(`description`)}
 								className='block w-full mt-1 border rounded-md shadow-sm placeholder-brand border-brand bg-brand-secondary text-brand-primary focus-brand-with-border sm:text-sm'
 								placeholder='Add a description here...'
 								aria-labelledby='description'
@@ -143,8 +141,7 @@ const CreatePage = () => {
 						{choicesFieldArray.fields.map((item, index) => (
 							<div className={`flex ${index ? `mt-3` : `mt-1`}`} key={item.key}>
 								<input
-									name={`choices[${index}].choice`}
-									ref={register()}
+									{...register(`choices.${index}.choice`)}
 									type='text'
 									className='block w-full border rounded-md shadow-sm placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border sm:text-sm'
 									placeholder='Add a choice here...'
@@ -179,8 +176,7 @@ const CreatePage = () => {
 									<div className='flex items-center h-5'>
 										<input
 											id={item.slug}
-											name={`votingSystems[${index}].selected`}
-											ref={register()}
+											{...register(`votingSystems.${index}.selected`)}
 											type='checkbox'
 											className='w-4 h-4 border rounded placeholder-brand bg-brand-secondary border-brand focus-brand-with-border'
 										/>
@@ -197,8 +193,7 @@ const CreatePage = () => {
 							<div className='flex items-center h-5'>
 								<input
 									id='options.private'
-									name='options.private'
-									ref={register()}
+									{...register(`options.private`)}
 									type='checkbox'
 									className='w-4 h-4 border rounded placeholder-brand bg-brand-secondary border-brand focus-brand-with-border'
 								/>
@@ -212,8 +207,7 @@ const CreatePage = () => {
 							<div className='flex items-center h-5'>
 								<input
 									id='options.protected'
-									name='options.protected'
-									ref={register()}
+									{...register(`options.protected`)}
 									type='checkbox'
 									className='w-4 h-4 border rounded placeholder-brand bg-brand-secondary border-brand focus-brand-with-border'
 								/>
@@ -225,7 +219,7 @@ const CreatePage = () => {
 						</div>
 						<button
 							type='submit'
-							disabled={isLoading || pageIsLoading}
+							disabled={isLoading || pageIsLoading || authUser.isLoading}
 							className='inline-flex items-center px-4 py-2 mt-4 text-sm font-medium leading-4 border btn-primary'
 						>
 							Submit
@@ -238,4 +232,4 @@ const CreatePage = () => {
 	);
 };
 
-export default withAuthUser()(CreatePage);
+export default CreatePage;

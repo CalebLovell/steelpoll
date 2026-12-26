@@ -1,15 +1,12 @@
-import { useAuthUser, withAuthUser } from 'next-firebase-auth';
-
 import { PageWrapper } from '@components/PageWrapper';
 
 const TermsPage = () => {
-	const authUser = useAuthUser();
 	const metadata = {
 		title: `Terms of Use - SteelPoll`,
 		description: `Learn about the rules for using SteelPoll`,
 	};
 	return (
-		<PageWrapper authUser={authUser} metadata={metadata}>
+		<PageWrapper metadata={metadata}>
 			<main className='container flex items-center justify-center bg-brand-primary min-h-content'>
 				<div className='max-w-2xl p-4 my-4 space-y-4 rounded-lg sm:p-8 bg-brand-secondary'>
 					<h1 className='text-3xl font-semibold text-brand-primary'>Terms of Use</h1>
@@ -39,4 +36,4 @@ const TermsPage = () => {
 	);
 };
 
-export default withAuthUser()(TermsPage);
+export default TermsPage;

@@ -1,26 +1,16 @@
+import { collection, doc, orderBy, query, setDoc } from 'firebase/firestore';
+
 import { CreateVoteRequest } from '@utils/voteTypes';
-import firebase from '@utils/firebaseClient';
+import { firestore } from '@utils/firebaseClient';
 
-const firestore = firebase.firestore();
+const getResultsCollection = (pollId: string) => collection(firestore, `polls`, pollId, `results`);
 
-export const createVote = async (createVoteRequest: CreateVoteRequest) => {
-	const pollsCollectionRef = firestore.collection(`polls`);
-	const pollDocRef = pollsCollectionRef.doc(createVoteRequest?.pollId);
-	const resultsCollectionRef = pollDocRef.collection(`results`);
-	const newVoteDocRef = resultsCollectionRef.doc(createVoteRequest.userId ? createVoteRequest.userId : undefined);
+export const createVote = async (newVote: CreateVoteRequest) => {
+	const results = getResultsCollection(newVote.pollId);
+	// Storing a user's vote under their id is what limits them to one
+	const voteRef = newVote.userId ? doc(results, newVote.userId) : doc(results);
 	const now = new Date().toISOString();
-	const res = await newVoteDocRef.set({
-		...createVoteRequest,
-		createdAt: now,
-		updatedAt: now,
-	});
-	return res;
+	await setDoc(voteRef, { ...newVote, createdAt: now, updatedAt: now });
 };
 
-export const getResults = (pollId: string) => {
-	const pollsCollectionRef = firestore.collection(`polls`);
-	const pollDocRef = pollsCollectionRef.doc(pollId);
-	const resultsCollectionRef = pollDocRef.collection(`results`);
-	const docRef = resultsCollectionRef.orderBy(`createdAt`);
-	return docRef;
-};
+export const getResults = (pollId: string) => query(getResultsCollection(pollId), orderBy(`createdAt`));

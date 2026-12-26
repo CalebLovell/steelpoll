@@ -1,14 +1,14 @@
-import * as React from 'react';
-
 import { AboutDropdown } from './AboutDropdown';
-import { AuthUserContext } from 'next-firebase-auth';
+import { useAuthUser } from './AuthProvider';
 import { DarkModeButton } from './DarkModeButton';
 import { Link } from './Link';
 import { Logo } from './Logo';
 import { MobileMenuButton } from './MobileMenuButton';
 import { ProfileDropdown } from './ProfileDropdown';
 
-export const Header = ({ authUser }: { authUser: AuthUserContext }) => {
+export const Header = () => {
+	const authUser = useAuthUser();
+
 	return (
 		<>
 			<div className='h-1 bg-brand-gradient' />
