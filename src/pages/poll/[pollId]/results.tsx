@@ -4,6 +4,7 @@ import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 
 import { ArchiveIcon } from '@heroicons/react/solid';
 import Link from 'next/link';
+import { BORDA } from '@utils/pollTypes';
 import { PageWrapper } from '@components/PageWrapper';
 import { ResultSection } from '@components/ResultSection';
 import { VoteTitleSection } from '@components/VoteTitleSection';
@@ -18,7 +19,9 @@ const ResultsPage: React.FC<PollPageProps> = props => {
 	// @ts-ignore
 	const { pollId }: { pollId: string } = router.query;
 	const { data: poll } = usePoll(pollId, props.poll);
-	const { hasAnyVotes, data: votes, votesCast, fptpResults, rankedChoiceResults, STARResults } = useResults(pollId, poll?.choices);
+	const { hasAnyVotes, data: votes, votesCast, fptpResults, rankedChoiceResults, STARResults } = useResults(pollId, poll);
+
+	const isBorda = poll?.votingSystems.some(x => x.slug === BORDA);
 
 	const metadata = {
 		title: `Results: ${poll?.title}`,
@@ -48,7 +51,12 @@ const ResultsPage: React.FC<PollPageProps> = props => {
 						<ResultSection title='First Past the Post Results' poll={poll} votesCast={votesCast} results={fptpResults} />
 					)}
 					{votes && poll && rankedChoiceResults && (
-						<ResultSection title='Ranked Choice Results' poll={poll} votesCast={votesCast} results={rankedChoiceResults} />
+						<ResultSection
+							title={isBorda ? `Ranked Choice (Borda Count) Results` : `Ranked Choice Results`}
+							poll={poll}
+							votesCast={votesCast}
+							results={rankedChoiceResults}
+						/>
 					)}
 					{votes && poll && STARResults && (
 						<ResultSection title='Score Then Automatic Runoff (STAR) Results' poll={poll} votesCast={votesCast} results={STARResults} />

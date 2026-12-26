@@ -6,6 +6,7 @@ import { CopyToClipboard } from 'react-copy-to-clipboard';
 import Link from 'next/link';
 import { LoadingSpinner } from './LoadingSpinner';
 import { ResultsTable } from '@components/ResultsTable';
+import { RunoffRounds } from '@components/RunoffRounds';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
@@ -56,6 +57,7 @@ export const ResultSection = ({ title, poll, votesCast, results }) => {
 					<DynamicChart data={results?.votes} />
 				</div>
 			</div>
+			{results?.rounds?.length > 1 && <RunoffRounds rounds={results.rounds} poll={poll} />}
 			<div className='flex flex-col justify-between mt-4 space-y-2 sm:space-y-0 sm:flex-row'>
 				<div className='flex flex-col justify-center md:flex-row'>
 					<button

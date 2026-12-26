@@ -1,6 +1,5 @@
 import { CreateUserRequest, User } from '@utils/userTypes';
 
-import { AuthUser } from 'next-firebase-auth';
 import firebase from '@utils/firebaseClient';
 
 const firestore = firebase.firestore();
@@ -28,12 +27,5 @@ export const createUser = async (user: CreateUserRequest) => {
 		createdAt: now,
 		updatedAt: now,
 	});
-	return res;
-};
-
-export const deleteUser = async (user: AuthUser) => {
-	const usersCollectionRef = firestore.collection(`users`);
-	const userDocumentRef = usersCollectionRef.doc(user.id ? user.id : undefined);
-	const res = userDocumentRef.delete();
 	return res;
 };

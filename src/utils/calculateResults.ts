@@ -44,7 +44,8 @@ interface PointsHolder {
 	points: number;
 }
 
-export const calculateRankedChoiceResults = (rankedChoiceVotes: { choiceId: number; order: number }[][]) => {
+// Only used for ranked choice polls created before SteelPoll switched to instant runoff, so that their winners don't change
+export const calculateBordaResults = (rankedChoiceVotes: { choiceId: number; order: number }[][]) => {
 	if (rankedChoiceVotes) {
 		const allVotesArray: PointsHolder[][] = [];
 		rankedChoiceVotes.forEach(vote => {
@@ -102,21 +103,91 @@ export const calculateRankedChoiceResults = (rankedChoiceVotes: { choiceId: numb
 };
 
 type STARBallot = { choiceId: number; value: number }[];
+type RankedBallot = { choiceId: number; order: number }[];
+type ScoreOnBallot<Ballot> = (ballot: Ballot, choiceId: number) => number;
 
-const scoreOnBallot = (ballot: STARBallot, choiceId: number) => ballot.find(x => x.choiceId === choiceId)?.value ?? 0;
-
-// How many of the rivals this choice beats, where beating means more ballots scored it higher than the rival
-const countHeadToHeadWins = (ballots: STARBallot[], choiceId: number, rivals: number[]) =>
+// How many of the rivals this choice beats, where beating means more ballots prefer it to the rival
+const countHeadToHeadWins = <Ballot>(ballots: Ballot[], scoreOnBallot: ScoreOnBallot<Ballot>, choiceId: number, rivals: number[]) =>
 	rivals.filter(rival => {
 		const margin = ballots.reduce((sum, ballot) => sum + Math.sign(scoreOnBallot(ballot, choiceId) - scoreOnBallot(ballot, rival)), 0);
 		return margin > 0;
 	}).length;
 
-const countFiveStars = (ballots: STARBallot[], choiceId: number) => ballots.filter(ballot => scoreOnBallot(ballot, choiceId) === 5).length;
+const getStars: ScoreOnBallot<STARBallot> = (ballot, choiceId) => ballot.find(x => x.choiceId === choiceId)?.value ?? 0;
+
+// Higher is better, and leaving a choice off the ballot is worse than ranking it last
+const getPreference: ScoreOnBallot<RankedBallot> = (ballot, choiceId) =>
+	-(ballot.find(x => x.choiceId === choiceId)?.order ?? Number.MAX_SAFE_INTEGER);
+
+const countFiveStars = (ballots: STARBallot[], choiceId: number) => ballots.filter(ballot => getStars(ballot, choiceId) === 5).length;
 
 const keepHighest = (choiceIds: number[], getValue: (choiceId: number) => number) => {
 	const highest = Math.max(...choiceIds.map(getValue));
 	return choiceIds.filter(x => getValue(x) === highest);
+};
+
+const keepLowest = (choiceIds: number[], getValue: (choiceId: number) => number) => keepHighest(choiceIds, x => -getValue(x));
+
+export interface RunoffRound {
+	votes: { choiceId: number; count: number }[];
+	eliminated: number[];
+}
+
+/**
+ * Instant runoff voting: every ballot counts for its highest ranked choice that is still in. Until one choice has more
+ * than half of the votes, the choice with the fewest is eliminated and its ballots move to their next choice.
+ *
+ * Ties for last place eliminate the choice that had fewer votes in the most recent round where they differed, then the
+ * one that does worst head-to-head. Choices that are still tied are eliminated together, and if that would leave nobody,
+ * the poll is a tie between them.
+ */
+export const calculateInstantRunoffResults = (ballots: RankedBallot[], choices: Choice[]) => {
+	const rounds: RunoffRound[] = [];
+	let remaining = choices.map(x => x.id);
+	let winners: number[] = [];
+
+	while (winners.length === 0 && remaining.length > 0) {
+		const counts = new Map(remaining.map(x => [x, 0]));
+		ballots.forEach(ballot => {
+			const ranked = ballot.filter(x => counts.has(x.choiceId));
+			if (ranked.length === 0) return;
+			const favorite = ranked.reduce((best, x) => (x.order < best.order ? x : best)).choiceId;
+			counts.set(favorite, (counts.get(favorite) ?? 0) + 1);
+		});
+		const getCount = (choiceId: number) => counts.get(choiceId) ?? 0;
+		const total = remaining.reduce((sum, x) => sum + getCount(x), 0);
+		if (total === 0) break;
+
+		const votes = remaining.map(choiceId => ({ choiceId, count: getCount(choiceId) })).sort((a, b) => b.count - a.count);
+		let eliminated: number[] = [];
+
+		if (votes[0].count > total / 2) {
+			winners = [votes[0].choiceId];
+		} else {
+			eliminated = keepLowest(remaining, getCount);
+			for (const round of [...rounds].reverse()) {
+				eliminated = keepLowest(eliminated, x => round.votes.find(y => y.choiceId === x)?.count ?? 0);
+			}
+			const tied = eliminated;
+			eliminated = keepLowest(tied, x => countHeadToHeadWins(ballots, getPreference, x, tied));
+			if (eliminated.length === remaining.length) {
+				winners = remaining;
+				eliminated = [];
+			}
+		}
+
+		rounds.push({ votes, eliminated });
+		remaining = remaining.filter(x => !eliminated.includes(x));
+	}
+
+	// Show the final round, where choices that were eliminated earlier have no votes left
+	const finalVotes = rounds[rounds.length - 1]?.votes ?? [];
+	const finalTotal = finalVotes.reduce((sum, x) => sum + x.count, 0);
+	const votes = choices
+		.map(({ id }) => ({ choiceId: id, value: finalTotal ? (finalVotes.find(x => x.choiceId === id)?.count ?? 0) / finalTotal : 0 }))
+		.sort((a, b) => b.value - a.value);
+
+	return { votes, winners, rounds };
 };
 
 /**
@@ -142,11 +213,11 @@ export const calculateSTARResults = (STARVotes: STARBallot[]) => {
 	while (finalists.length < 2 && finalists.length < choiceIds.length) {
 		const remaining = choiceIds.filter(x => !finalists.includes(x));
 		const tiedOnScore = keepHighest(remaining, getPoints);
-		const tiedHeadToHead = keepHighest(tiedOnScore, x => countHeadToHeadWins(STARVotes, x, tiedOnScore));
+		const tiedHeadToHead = keepHighest(tiedOnScore, x => countHeadToHeadWins(STARVotes, getStars, x, tiedOnScore));
 		finalists = finalists.concat(keepHighest(tiedHeadToHead, x => countFiveStars(STARVotes, x)));
 	}
 
-	const runoffWinners = keepHighest(finalists, x => countHeadToHeadWins(STARVotes, x, finalists));
+	const runoffWinners = keepHighest(finalists, x => countHeadToHeadWins(STARVotes, getStars, x, finalists));
 	const winners = keepHighest(keepHighest(runoffWinners, getPoints), x => countFiveStars(STARVotes, x));
 
 	return { votes, winners };

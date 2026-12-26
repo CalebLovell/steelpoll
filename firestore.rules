@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// The live copy of these rules is edited in the Firebase console, under Firestore > Rules.
+// Anything not allowed here is denied. The server uses the Admin SDK, which skips these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isUser(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Holds names and emails, so only the owner may read it
+    match /users/{userId} {
+      allow get, create, delete: if isUser(userId);
+    }
+
+    match /polls/{pollId} {
+      // Anyone with the link can open a poll, but only public polls and your own can be searched for
+      allow get: if true;
+      allow list: if resource.data.options.private == false || isUser(resource.data.userId);
+      allow create: if isValidPoll(request.resource.data);
+
+      function isValidPoll(poll) {
+        return poll.keys().hasOnly(['title', 'description', 'choices', 'votingSystems', 'options', 'userId', 'createdAt', 'updatedAt'])
+          && poll.title is string && poll.title.size() >= 1 && poll.title.size() <= 100
+          && poll.get('description', '') is string && poll.get('description', '').size() <= 2000
+          && poll.choices is list && poll.choices.size() >= 2 && poll.choices.size() <= 20
+          && poll.votingSystems is list && poll.votingSystems.size() >= 1 && poll.votingSystems.size() <= 3
+          && poll.options.keys().hasOnly(['private', 'protected'])
+          && poll.options.private is bool && poll.options.protected is bool
+          && (poll.userId == null || isUser(poll.userId))
+          && poll.createdAt is string && poll.createdAt.size() <= 40
+          && poll.updatedAt is string && poll.updatedAt.size() <= 40;
+      }
+
+      match /results/{resultId} {
+        allow read: if true;
+        // A logged in voter's ballot is stored under their user id and can't be overwritten, so they can only vote once
+        allow create: if isValidVote(request.resource.data, get(/databases/$(database)/documents/polls/$(pollId)).data);
+
+        function isValidVote(vote, poll) {
+          return vote.keys().hasOnly(['userId', 'pollId', 'firstPastThePost', 'rankedChoice', 'STAR', 'createdAt', 'updatedAt'])
+            && vote.pollId == pollId
+            && (vote.userId == null ? poll.options.protected == false : (isUser(vote.userId) && resultId == vote.userId))
+            && vote.get('firstPastThePost', {}) is map && vote.get('firstPastThePost', {}).size() <= 1
+            && vote.get('rankedChoice', []) is list && vote.get('rankedChoice', []).size() <= poll.choices.size()
+            && vote.get('STAR', []) is list && vote.get('STAR', []).size() <= poll.choices.size()
+            && vote.createdAt is string && vote.createdAt.size() <= 40
+            && vote.updatedAt is string && vote.updatedAt.size() <= 40;
+        }
+      }
+    }
+  }
+}

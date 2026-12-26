@@ -3,6 +3,7 @@ import * as React from 'react';
 import { StructError, assert } from 'superstruct';
 import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 
+import { isRankedChoice } from '@utils/pollTypes';
 import { LoadingSpinner } from '@components/LoadingSpinner';
 import { PageWrapper } from '@components/PageWrapper';
 import { VoteFPTP } from '@components/VoteFPTP';
@@ -49,7 +50,7 @@ const PollPage: React.FC<PollPageProps> = props => {
 			pollId: pollId,
 			userId: authUser.id,
 			...(poll?.votingSystems.some(x => x.slug === `first-past-the-post`) && { firstPastThePost: formattedFirstPastThePost }),
-			...(poll?.votingSystems.some(x => x.slug === `ranked-choice`) && { rankedChoice: formattedRankedChoice }),
+			...(poll?.votingSystems.some(x => isRankedChoice(x.slug)) && { rankedChoice: formattedRankedChoice }),
 			...(poll?.votingSystems.some(x => x.slug === `STAR`) && { STAR }),
 		};
 		try {
@@ -91,7 +92,7 @@ const PollPage: React.FC<PollPageProps> = props => {
 							<VoteFPTP poll={poll} firstPastThePost={firstPastThePost} setFirstPastThePost={setFirstPastThePost} />
 						</section>
 					)}
-					{poll?.votingSystems?.some(x => x?.slug === `ranked-choice`) && (
+					{poll?.votingSystems?.some(x => isRankedChoice(x?.slug)) && (
 						<section className='w-full p-4 rounded-md sm:p-4 bg-brand-secondary'>
 							<VoteRankedChoice poll={poll} rankedChoice={rankedChoice} setRankedChoice={setRankedChoice} />
 						</section>

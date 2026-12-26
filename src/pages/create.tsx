@@ -3,6 +3,7 @@ import { StructError, assert } from 'superstruct';
 import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 import { useFieldArray, useForm } from 'react-hook-form';
 
+import { INSTANT_RUNOFF } from '@utils/pollTypes';
 import { LoadingSpinner } from '@components/LoadingSpinner';
 import { PageWrapper } from '@components/PageWrapper';
 import { newPollRequestSchema } from '@utils/dataSchemas';
@@ -26,10 +27,10 @@ const CreatePage = () => {
 		},
 		{
 			id: 1,
-			slug: `ranked-choice`,
+			slug: INSTANT_RUNOFF,
 			type: `ordinal`,
 			name: `Ranked Choice`,
-			description: `Rank each choice in order of preference. SteelPoll uses a method called the Borda count to calculate the winner. This system will select a more broadly popular choice in comparison to First Past the Post voting`,
+			description: `Rank each choice in order of preference. Also known as Instant Runoff: the choice with the fewest votes is eliminated and its votes move to each voter's next choice, until one choice has more than half of the votes`,
 		},
 		{
 			id: 2,

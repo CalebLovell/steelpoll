@@ -1,9 +1,9 @@
 import * as React from 'react';
 
-import { calculateFPTPResults, calculateRankedChoiceResults, calculateSTARResults } from '@utils/calculateResults';
+import { calculateBordaResults, calculateFPTPResults, calculateInstantRunoffResults, calculateSTARResults } from '@utils/calculateResults';
 import { createVote, getResults } from 'api/votes';
 
-import { Choice } from '@utils/pollTypes';
+import { INSTANT_RUNOFF, Poll } from '@utils/pollTypes';
 import { CreateVoteRequest } from '@utils/voteTypes';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { useMutation } from 'react-query';
@@ -26,7 +26,7 @@ export const useCreateVote = () => {
 	});
 };
 
-export const useResults = (pollId: string, choices: Choice[] | undefined) => {
+export const useResults = (pollId: string, poll: Poll | null | undefined) => {
 	const [value, loading, error] = useCollection(getResults(pollId), {
 		snapshotListenOptions: { includeMetadataChanges: true },
 	});
@@ -53,11 +53,14 @@ export const useResults = (pollId: string, choices: Choice[] | undefined) => {
 
 	if (votes && hasAnyVotes) {
 		const fptpVotes = votes?.map(x => x.firstPastThePost).filter(x => !!x);
-		const fptpResults = fptpVotes?.length > 0 ? calculateFPTPResults(fptpVotes, choices) : null;
+		const fptpResults = fptpVotes?.length > 0 ? calculateFPTPResults(fptpVotes, poll?.choices) : null;
 
 		// Need to cast because .filter doesn't return correct types array
 		const rankedChoiceVotes = votes?.map(x => x.rankedChoice).filter(x => !!x);
-		const rankedChoiceResults = rankedChoiceVotes?.length > 0 ? calculateRankedChoiceResults(rankedChoiceVotes) : null;
+		const isInstantRunoff = poll?.votingSystems.some(x => x.slug === INSTANT_RUNOFF);
+		const calculateRankedChoice = () =>
+			isInstantRunoff ? calculateInstantRunoffResults(rankedChoiceVotes, poll?.choices ?? []) : calculateBordaResults(rankedChoiceVotes);
+		const rankedChoiceResults = rankedChoiceVotes?.length > 0 ? calculateRankedChoice() : null;
 
 		// Need to cast because .filter doesn't return correct types array
 		const STARVotes = votes?.map(x => x.STAR).filter(x => !!x);

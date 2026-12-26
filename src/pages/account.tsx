@@ -1,5 +1,6 @@
 import { AuthAction, useAuthUser, withAuthUser, withAuthUserSSR } from 'next-firebase-auth';
-import { useDeleteUserFromDatabase, useUser } from '@hooks/user';
+import { useDeleteAccount } from '@hooks/authentication';
+import { useUser } from '@hooks/user';
 
 import { PageWrapper } from '@components/PageWrapper';
 import { Poll } from '@utils/pollTypes';
@@ -16,11 +17,13 @@ const AccountPage: React.FC<{ user: User | null; polls: Poll[] }> = props => {
 	const { data: polls } = useUserPolls(authUser.id, {
 		initialData: props.polls,
 	});
-	const { mutate: deleteUser } = useDeleteUserFromDatabase();
+	const { mutate: deleteAccount, isLoading: isDeleting } = useDeleteAccount();
 
 	const onDeleteUser = () => {
-		const res = confirm(`Are you sure? This will permanently delete your account. This action is irreversible!`);
-		if (res) deleteUser(authUser);
+		const res = confirm(
+			`Are you sure? This will permanently delete your account and all of your polls, including their votes. This action is irreversible!\n\nVotes you cast on other people's polls will still be counted, but will no longer be linked to you.`
+		);
+		if (res) deleteAccount();
 	};
 
 	const date = user?.createdAt ? dayjs(user?.createdAt).format(`MMMM D, YYYY`) : ``;
@@ -44,7 +47,7 @@ const AccountPage: React.FC<{ user: User | null; polls: Poll[] }> = props => {
 							Account created on{` `}
 							{date}
 						</p>
-						<button type='button' onClick={onDeleteUser} className='px-4 py-1 text-sm font-normal btn-primary'>
+						<button type='button' onClick={onDeleteUser} disabled={isDeleting} className='px-4 py-1 text-sm font-normal btn-primary'>
 							Delete Account
 						</button>
 					</div>
