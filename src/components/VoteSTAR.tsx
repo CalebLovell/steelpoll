@@ -40,6 +40,7 @@ export const VoteSTAR = ({ poll, STAR, setSTAR }: { poll: Poll | undefined; STAR
 					<li key={choice?.id} className='flex items-center p-4 space-x-4 bg-brand-primary'>
 						<InputNumber
 							className='w-20 border-gray-300 rounded-md bg-brand-secondary dark:border-gray-700 text-brand-primary'
+							id={`choice-${i + 1}`}
 							name={`choice-${i + 1}`}
 							type='number'
 							value={STAR ? STAR[i]?.value : 3}
@@ -47,10 +48,9 @@ export const VoteSTAR = ({ poll, STAR, setSTAR }: { poll: Poll | undefined; STAR
 							min={1}
 							max={5}
 						/>
-						<label htmlFor={`choice-${i + 1}`} className='sr-only'>
-							Choice {i + 1}
+						<label htmlFor={`choice-${i + 1}`} className='text-brand-primary'>
+							{choice?.choice}
 						</label>
-						<p className='text-brand-primary'>{choice?.choice}</p>
 					</li>
 				))}
 			</ul>

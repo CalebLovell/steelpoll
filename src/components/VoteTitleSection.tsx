@@ -3,7 +3,6 @@ import * as React from 'react';
 import { LockClosedIcon, LockOpenIcon } from '@heroicons/react/solid';
 
 import { Poll } from '@utils/pollTypes';
-import { User } from '@utils/userTypes';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
@@ -57,7 +56,7 @@ dayjs.locale(localeObject, undefined, true);
 
 dayjs.extend(relativeTime);
 
-export const VoteTitleSection = ({ poll, user }: { poll: Poll | null | undefined; user: User | null | undefined }) => {
+export const VoteTitleSection = ({ poll, creatorName }: { poll: Poll | null | undefined; creatorName: string | null }) => {
 	const time = poll?.createdAt ? dayjs(poll?.createdAt).fromNow() : ``;
 
 	return (
@@ -74,7 +73,7 @@ export const VoteTitleSection = ({ poll, user }: { poll: Poll | null | undefined
 			</h1>
 			<h2 className='mt-2 text-base font-normal text-center text-brand-primary'>{poll?.description}</h2>
 			<p className='mt-2 text-base text-center text-brand-secondary'>
-				Poll created by {user?.name ? user?.name : `Anonymous`} {time}
+				Poll created by {creatorName || `Anonymous`} {time}
 			</p>
 		</div>
 	);

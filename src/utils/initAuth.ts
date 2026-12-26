@@ -36,7 +36,7 @@ export const initAuth = () => {
 			overwrite: true,
 			path: `/`,
 			sameSite: `strict`,
-			secure: false, // set this to false in local (non-HTTPS) development
+			secure: process.env.NODE_ENV === `production`, // local development is not HTTPS
 			signed: true,
 		},
 	});

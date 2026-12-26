@@ -7,11 +7,10 @@ import { Polls } from '@components/Polls';
 import { User } from '@utils/userTypes';
 import { UserIcon } from '@heroicons/react/solid';
 import dayjs from 'dayjs';
-import { getPollsByUser } from 'api/polls';
-import { getUser } from 'api/user';
+import { getPollsByUserId, getUserById } from '@utils/serverData';
 import { useUserPolls } from '@hooks/polls';
 
-const AccountPage: React.FC<{ user: User; polls: Poll[] }> = props => {
+const AccountPage: React.FC<{ user: User | null; polls: Poll[] }> = props => {
 	const authUser = useAuthUser();
 	const { data: user } = useUser(authUser.id, props.user);
 	const { data: polls } = useUserPolls(authUser.id, {
@@ -60,8 +59,8 @@ const AccountPage: React.FC<{ user: User; polls: Poll[] }> = props => {
 export const getServerSideProps = withAuthUserSSR({
 	whenUnauthed: AuthAction.REDIRECT_TO_LOGIN,
 })(async ({ AuthUser }) => {
-	const polls = await getPollsByUser(AuthUser.id);
-	const user = await getUser(AuthUser.id);
+	const polls = AuthUser.id ? await getPollsByUserId(AuthUser.id) : [];
+	const user = AuthUser.id ? await getUserById(AuthUser.id) : null;
 	return {
 		props: {
 			polls,

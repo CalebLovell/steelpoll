@@ -40,6 +40,17 @@ export const authLogout = async () => {
 	return res;
 };
 
+// Firebase refuses to delete an account unless the user logged in within the last 5 minutes.
+// Checked before anything is deleted, so that a refusal can't leave the account half deleted.
+const RECENT_LOGIN_MS = 1000 * 60 * 4;
+
+export const assertRecentLogin = async () => {
+	const token = await firebase.auth().currentUser?.getIdTokenResult();
+	if (!token || Date.now() - new Date(token.authTime).getTime() > RECENT_LOGIN_MS) {
+		throw new Error(`For your security, please log out and log back in, then delete your account within a few minutes.`);
+	}
+};
+
 export const deleteAuthUser = async () => {
 	const res = await firebase.auth().currentUser?.delete();
 	return res;

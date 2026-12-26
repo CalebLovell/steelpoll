@@ -1,4 +1,4 @@
-import { countBy, maxBy } from 'lodash';
+import { countBy } from 'lodash';
 
 import { Choice } from './pollTypes';
 
@@ -101,94 +101,53 @@ export const calculateRankedChoiceResults = (rankedChoiceVotes: { choiceId: numb
 	}
 };
 
-export const calculateSTARResults = (STARVotes: { choiceId: number; value: number }[][]) => {
-	if (STARVotes) {
-		const formatVotesForScoringRound = () => {
-			const data = STARVotes.flat();
-			const formattedData: { choiceId: number; points: number }[] = [];
-			data.forEach(x => {
-				const choiceObjExists = formattedData.some(element => element[`choiceId`] === x.choiceId);
-				if (choiceObjExists) {
-					const foundItem = formattedData.find(element => element.choiceId === x.choiceId);
-					foundItem ? (foundItem[`points`] = foundItem[`points`] + x.value) : null;
-				} else {
-					formattedData.push({ choiceId: x.choiceId, points: x.value });
-				}
-			});
+type STARBallot = { choiceId: number; value: number }[];
 
-			const totalPoints = Object.values(formattedData).reduce((prev, current) => prev + current.points, 0);
+const scoreOnBallot = (ballot: STARBallot, choiceId: number) => ballot.find(x => x.choiceId === choiceId)?.value ?? 0;
 
-			const percentsArray = formattedData.map(x => {
-				return { choiceId: x.choiceId, value: x.points / totalPoints };
-			});
-			return percentsArray;
-		};
+// How many of the rivals this choice beats, where beating means more ballots scored it higher than the rival
+const countHeadToHeadWins = (ballots: STARBallot[], choiceId: number, rivals: number[]) =>
+	rivals.filter(rival => {
+		const margin = ballots.reduce((sum, ballot) => sum + Math.sign(scoreOnBallot(ballot, choiceId) - scoreOnBallot(ballot, rival)), 0);
+		return margin > 0;
+	}).length;
 
-		const scoringVotes = formatVotesForScoringRound();
+const countFiveStars = (ballots: STARBallot[], choiceId: number) => ballots.filter(ballot => scoreOnBallot(ballot, choiceId) === 5).length;
 
-		const sortScoringVotes = () => {
-			const winners = scoringVotes.sort((a, b) => {
-				return b.value - a.value;
-			});
-			return winners;
-		};
-		const sorted = sortScoringVotes();
+const keepHighest = (choiceIds: number[], getValue: (choiceId: number) => number) => {
+	const highest = Math.max(...choiceIds.map(getValue));
+	return choiceIds.filter(x => getValue(x) === highest);
+};
 
-		const maxVal1 = maxBy(sorted, x => x.value)?.value;
-		const maxVal1Removed = sorted.filter(x => x.value !== maxVal1);
-		const maxVal2 = maxBy(maxVal1Removed, x => x.value)?.value;
-		const scoreWinners = sorted.filter(x => x.value === maxVal1 || x.value === maxVal2);
+/**
+ * STAR voting: the two choices with the highest total scores go to a runoff, which is won by the one
+ * scored higher on more ballots.
+ *
+ * Ties for a place in the runoff go to the choice that wins head-to-head, then the one with the most five star scores.
+ * A tied runoff goes to the higher total score, then the most five star scores.
+ * A tie that none of these can break is reported as a tie, rather than being decided arbitrarily.
+ */
+export const calculateSTARResults = (STARVotes: STARBallot[]) => {
+	const pointsByChoice = new Map<number, number>();
+	STARVotes.flat().forEach(x => pointsByChoice.set(x.choiceId, (pointsByChoice.get(x.choiceId) ?? 0) + x.value));
+	if (pointsByChoice.size === 0) return { votes: [], winners: [] };
 
-		const calculateRunoffContestants = () => {
-			const runoffCountHolder: { choiceId: number; value: number }[] = [];
-			STARVotes.forEach(vote => {
-				const winnerChoices = vote.filter(x => {
-					const included = scoreWinners.some(y => y.choiceId === x.choiceId);
-					return included ? x : null;
-				});
-				const highestVoteValue = maxBy(winnerChoices, x => x.value)?.value;
-				const winningVotes = winnerChoices.filter(x => x.value === highestVoteValue);
-				winningVotes.forEach(x => runoffCountHolder.push(x));
-			});
-			return runoffCountHolder;
-		};
+	const getPoints = (choiceId: number) => pointsByChoice.get(choiceId) ?? 0;
+	const choiceIds = Array.from(pointsByChoice.keys());
+	const totalPoints = choiceIds.reduce((sum, x) => sum + getPoints(x), 0);
+	const votes = choiceIds.map(choiceId => ({ choiceId, value: getPoints(choiceId) / totalPoints })).sort((a, b) => b.value - a.value);
 
-		const runoffCountHolder = calculateRunoffContestants();
-
-		const runoffInfo = countBy(runoffCountHolder.map(x => x.choiceId));
-
-		const formatRunoffInfo = () => {
-			const data: { choiceId: number; value: number }[] = [];
-			for (const [key, value] of Object.entries(runoffInfo)) {
-				data.push({ choiceId: Number(key), value: value });
-			}
-			return data;
-		};
-
-		const formattedRunoffInfo = formatRunoffInfo();
-
-		const calculateWinners = () => {
-			const highestVal = formattedRunoffInfo.reduce((max, x) => (x.value > max ? x.value : max), formattedRunoffInfo[0].value);
-			const potentialWinners = formattedRunoffInfo.filter(x => x.value === highestVal);
-			if (potentialWinners.length > 1) {
-				const filteredScoringVotes = scoringVotes.filter(x => {
-					const included = potentialWinners.some(y => y.choiceId === x.choiceId);
-					return included ? x : null;
-				});
-				// console.log(filteredScoringVotes);
-				const higherValue = filteredScoringVotes.reduce((max, x) => (x.value > max ? x.value : max), filteredScoringVotes[0].value);
-				const winners = filteredScoringVotes.filter(x => x.value === higherValue);
-				return winners;
-			} else {
-				const winners = formattedRunoffInfo.filter(x => x.value === highestVal);
-				return winners;
-			}
-		};
-
-		const winners = calculateWinners().map(x => x.choiceId);
-
-		return { votes: scoringVotes, winners };
-	} else {
-		return { votes: [], winners: [] };
+	// More than two choices only reach the runoff when the tie between them can't be broken
+	let finalists: number[] = [];
+	while (finalists.length < 2 && finalists.length < choiceIds.length) {
+		const remaining = choiceIds.filter(x => !finalists.includes(x));
+		const tiedOnScore = keepHighest(remaining, getPoints);
+		const tiedHeadToHead = keepHighest(tiedOnScore, x => countHeadToHeadWins(STARVotes, x, tiedOnScore));
+		finalists = finalists.concat(keepHighest(tiedHeadToHead, x => countFiveStars(STARVotes, x)));
 	}
+
+	const runoffWinners = keepHighest(finalists, x => countHeadToHeadWins(STARVotes, x, finalists));
+	const winners = keepHighest(keepHighest(runoffWinners, getPoints), x => countFiveStars(STARVotes, x));
+
+	return { votes, winners };
 };

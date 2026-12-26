@@ -3,33 +3,27 @@ import * as React from 'react';
 import { StructError, assert } from 'superstruct';
 import { useAuthUser, withAuthUser } from 'next-firebase-auth';
 
-import { GetServerSideProps } from 'next';
 import { LoadingSpinner } from '@components/LoadingSpinner';
 import { PageWrapper } from '@components/PageWrapper';
-import { Poll } from '@utils/pollTypes';
-import { User } from '@utils/userTypes';
 import { VoteFPTP } from '@components/VoteFPTP';
 import { VoteRankedChoice } from '@components/VoteRankedChoice';
 import { VoteSTAR } from '@components/VoteSTAR';
 import { VoteTitleSection } from '@components/VoteTitleSection';
-import { getPoll } from 'api/polls';
-import { getUser } from 'api/user';
+import { PollPageProps, getPollPageProps } from '@utils/serverData';
 import { newVoteRequestSchema } from '@utils/dataSchemas';
 import { useCreateVote } from '@hooks/votes';
 import { usePageIsLoading } from '@hooks/usePageIsLoading';
 import { usePoll } from '@hooks/polls';
 import { useRouter } from 'next/router';
 import { useToasts } from 'react-toast-notifications';
-import { useUser } from '@hooks/user';
 
-const PollPage: React.FC<{ poll: Poll | null; user: User | null }> = props => {
+const PollPage: React.FC<PollPageProps> = props => {
 	const authUser = useAuthUser();
 	const router = useRouter();
 	const pageIsLoading = usePageIsLoading();
 	// @ts-ignore
 	const { pollId }: { pollId: string } = router.query;
 	const { data: poll } = usePoll(pollId, props.poll);
-	const { data: user } = useUser(poll?.userId, props.user);
 	const { addToast } = useToasts();
 	const { mutate: createVote, isLoading } = useCreateVote();
 	const [firstPastThePost, setFirstPastThePost] = React.useState(poll?.choices[0]);
@@ -91,7 +85,7 @@ const PollPage: React.FC<{ poll: Poll | null; user: User | null }> = props => {
 		<PageWrapper authUser={authUser} metadata={metadata}>
 			<main className='container flex justify-center w-full min-h-content bg-brand-primary'>
 				<form className='flex flex-col w-full max-w-4xl my-4 space-y-4 sm:my-6 sm:space-y-6'>
-					<VoteTitleSection poll={poll} user={user} />
+					<VoteTitleSection poll={poll} creatorName={props.creatorName} />
 					{poll?.votingSystems?.some(x => x.slug === `first-past-the-post`) && (
 						<section className='w-full p-4 rounded-md sm:p-4 bg-brand-secondary'>
 							<VoteFPTP poll={poll} firstPastThePost={firstPastThePost} setFirstPastThePost={setFirstPastThePost} />
@@ -122,22 +116,6 @@ const PollPage: React.FC<{ poll: Poll | null; user: User | null }> = props => {
 	);
 };
 
-export const getServerSideProps: GetServerSideProps = async ({ params }) => {
-	let poll: Poll | null;
-	let user: User | null;
-	if (typeof params?.pollId === `string`) {
-		poll = await getPoll(params.pollId);
-		user = await getUser(poll.userId);
-	} else {
-		poll = null;
-		user = null;
-	}
-	return {
-		props: {
-			poll,
-			user,
-		},
-	};
-};
+export const getServerSideProps = getPollPageProps;
 
 export default withAuthUser()(PollPage);

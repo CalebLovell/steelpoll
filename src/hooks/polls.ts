@@ -1,6 +1,6 @@
 import { CreatePollRequest, Poll } from '@utils/pollTypes';
 import { QueryOptions, UseQueryResult, useMutation, useQuery } from 'react-query';
-import { createPoll, getPoll, getPolls, getPollsByUser } from 'api/polls';
+import { createPoll, getPoll, getPollsByUser } from 'api/polls';
 
 import { useRouter } from 'next/router';
 import { useToasts } from 'react-toast-notifications';
@@ -21,12 +21,6 @@ export const useCreatePoll = () => {
 
 export const usePoll = (pollId: string, initialData: Poll | null) => {
 	return useQuery([`poll`, pollId], () => getPoll(pollId), {
-		initialData,
-	});
-};
-
-export const usePolls = (initialData: Poll[] | null | undefined) => {
-	return useQuery([`polls`], getPolls, {
 		initialData,
 	});
 };
