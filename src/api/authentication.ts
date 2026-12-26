@@ -12,6 +12,7 @@ import {
 } from 'firebase/auth';
 import { LoginRequest, SignupRequest } from '@utils/userTypes';
 
+import { assertNotBot } from '@utils/signupCheck';
 import { auth } from '@utils/firebaseClient';
 import { ensureUser } from './user';
 
@@ -21,7 +22,8 @@ const ensureProfile = ({ uid, displayName, email, providerData }: User) =>
 // The person is already logged in by this point, so a problem with their profile shouldn't look like a failed login
 const repairProfile = (user: User) => ensureProfile(user).catch(error => console.error(`Could not save the missing profile`, error));
 
-export const signUpWithEmail = async ({ name, email, password }: SignupRequest) => {
+export const signUpWithEmail = async ({ name, email, password, comment }: SignupRequest) => {
+	await assertNotBot(comment);
 	const { user } = await createUserWithEmailAndPassword(auth, email, password);
 	// Also kept on the login itself, so the name isn't lost if saving the profile fails
 	await updateProfile(user, { displayName: name });

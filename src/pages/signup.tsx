@@ -9,7 +9,7 @@ import { PageWrapper } from '@components/PageWrapper';
 import { useForm } from 'react-hook-form';
 
 const SignupPage = () => {
-	const { mutate: createAuthWithEmail } = useEmailSignup();
+	const { mutate: createAuthWithEmail, isPending } = useEmailSignup();
 	const { mutate: githubAuth } = useGithubLogin();
 	const { mutate: googleAuth } = useGoogleLogin();
 
@@ -19,6 +19,7 @@ const SignupPage = () => {
 			name: ``,
 			email: ``,
 			password: ``,
+			comment: ``,
 		},
 	});
 
@@ -94,8 +95,15 @@ const SignupPage = () => {
 							</div>
 						</div>
 
+						{/* Hidden from people and screen readers. Bots that fill in every field give themselves away */}
+						<div aria-hidden='true' className='absolute w-px h-px overflow-hidden' style={{ left: `-9999px` }}>
+							<label htmlFor='comment'>Comment</label>
+							<input {...register(`comment`)} id='comment' type='text' tabIndex={-1} autoComplete='off' />
+						</div>
+
 						<button
 							type='submit'
+							disabled={isPending}
 							className='w-full px-4 py-2 mt-6 text-sm font-medium border border-transparent rounded-md shadow-sm text-brand-darkWhite bg-brand-blue focus-brand-with-border'
 						>
 							Sign Up

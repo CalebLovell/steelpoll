@@ -2378,6 +2378,11 @@ binary-extensions@^2.0.0:
   resolved "https://registry.yarnpkg.com/binary-extensions/-/binary-extensions-2.2.0.tgz#75f502eeaf9ffde42fc98829645be4ea76bd9e2d"
   integrity sha512-jDctJ/IVQbZoJykoeHbhXpOlNBqGNcwXJKJog42E5HDPUwQTSdjCHdihjj0DlnheQ7blbT6dHOafNAiS8ooQKA==
 
+botid@^1.5.17:
+  version "1.5.17"
+  resolved "https://registry.yarnpkg.com/botid/-/botid-1.5.17.tgz#d0db8c6182c7b88132b74e83ff9a2f275d0e8dff"
+  integrity sha512-XvSYmBfGeXMTAeExtSjypT+K1pE2WPyqaJ8U4XsuXfhGwt9YT0xbbuvWYO8JUkB8VVyKkhNFzxxXpJfIuYlDKA==
+
 brace-expansion@^1.1.7:
   version "1.1.11"
   resolved "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-1.1.11.tgz#3c7fcbf529d87226f3d2f52b966ff5271eb441dd"
