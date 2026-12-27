@@ -37,7 +37,7 @@
 		"react-dom": "^19.3.1",
 		"react-focus-lock": "^2.13.7",
 		"react-hook-form": "^7.94.0",
-		"superstruct": "^0.14.2"
+		"superstruct": "^2.0.2"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
