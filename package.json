@@ -27,7 +27,7 @@
 		"botid": "^1.5.17",
 		"d3": "^7",
 		"dayjs": "^1.11.23",
-		"firebase": "12.19.0",
+		"firebase": "13.5.1",
 		"firebase-admin": "^14",
 		"next": "^16.5.3",
 		"next-plausible": "3.12.5",
@@ -42,7 +42,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "2.6.12",
-		"@firebase/rules-unit-testing": "^5",
+		"@firebase/rules-unit-testing": "^6",
 		"@playwright/test": "^1.66.1",
 		"@tailwindcss/forms": "^0.5",
 		"@types/d3": "^6.3.0",
