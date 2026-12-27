@@ -51,7 +51,7 @@ export const VoteFPTP = ({
 									i === 0 ? "" : "",
 									i === poll?.choices?.length - 1 ? "" : "",
 									checked ? "bg-indigo-100 dark:bg-gray-700" : "",
-									"relative p-4 flex cursor-pointer focus:outline-hidden",
+									"relative p-4 flex cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue",
 								)
 							}
 						>

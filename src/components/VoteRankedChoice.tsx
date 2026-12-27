@@ -69,7 +69,7 @@ export const VoteRankedChoice = ({
 											ref={draggableProvided.innerRef}
 											{...draggableProvided.draggableProps}
 											{...draggableProvided.dragHandleProps}
-											className={`focus:border-brand-blue dark:focus:border-brand-blue z-10 flex items-center justify-between space-x-4 p-4 focus:outline-hidden ${
+											className={`focus-visible:ring-brand-blue z-10 flex items-center justify-between space-x-4 p-4 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset ${
 												snapshot.isDragging
 													? "bg-indigo-50 dark:bg-gray-700"
 													: "bg-brand-primary"
