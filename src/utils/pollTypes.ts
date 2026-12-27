@@ -1,7 +1,8 @@
-export const INSTANT_RUNOFF = `instant-runoff`;
+export const INSTANT_RUNOFF = "instant-runoff";
 
 // Older polls were saved as `ranked-choice`, from when they used a Borda count. All of them now use instant runoff
-export const isRankedChoice = (slug: string) => slug === INSTANT_RUNOFF || slug === `ranked-choice`;
+export const isRankedChoice = (slug: string) =>
+	slug === INSTANT_RUNOFF || slug === "ranked-choice";
 
 export interface Choice {
 	id: number;

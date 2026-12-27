@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /account
+
+Sitemap: https://www.steelpoll.com/sitemap.xml

@@ -1,89 +1,124 @@
-import * as React from 'react';
+import {
+	DragDropContext,
+	Draggable,
+	Droppable,
+	type DropResult,
+} from "@hello-pangea/dnd";
+import { MenuIcon } from "@heroicons/react/outline";
+import {
+	ChartPieIcon,
+	ClipboardCheckIcon,
+	ClipboardCopyIcon,
+} from "@heroicons/react/solid";
+import type { Choice, Poll } from "@utils/pollTypes";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import * as React from "react";
+import CopyToClipboard from "react-copy-to-clipboard";
 
-import { ChartPieIcon, ClipboardCheckIcon, ClipboardCopyIcon } from '@heroicons/react/solid';
-import { DragDropContext, Draggable, DropResult, Droppable } from '@hello-pangea/dnd';
-
-import CopyToClipboard from 'react-copy-to-clipboard';
-import Link from 'next/link';
-import { MenuIcon } from '@heroicons/react/outline';
-import { Poll } from '@utils/pollTypes';
-import { useRouter } from 'next/router';
-
-export const VoteRankedChoice = ({ poll, rankedChoice, setRankedChoice }: { poll: Poll | undefined; rankedChoice; setRankedChoice }) => {
+export const VoteRankedChoice = ({
+	poll,
+	rankedChoice,
+	setRankedChoice,
+}: {
+	poll: Poll | undefined;
+	rankedChoice: Choice[] | undefined;
+	setRankedChoice: (choices: Choice[]) => void;
+}) => {
 	const [copied, setCopied] = React.useState(false);
 	const router = useRouter();
-	// @ts-ignore
+	// @ts-expect-error
 	const { pollId }: { pollId: string } = router.query;
 
 	const reorder = (result: DropResult) => {
-		if (!result.destination) return;
+		if (!result.destination || !rankedChoice) return;
 		if (result.destination.index === result.source.index) return;
-		if (rankedChoice) {
-			const items = rankedChoice && Array.from(rankedChoice);
-			const [reorderedItem] = items?.splice(result.source.index, 1);
-			items?.splice(result.destination.index, 0, reorderedItem);
-			setRankedChoice(items);
-		}
+		const items = [...rankedChoice];
+		const [moved] = items.splice(result.source.index, 1);
+		items.splice(result.destination.index, 0, moved);
+		setRankedChoice(items);
 	};
 
 	return (
 		<div>
-			<p className='mb-2 text-lg font-medium text-center text-brand-primary sm:text-2xl'>Ranked Choice Voting</p>
-			<p className='mb-4 font-normal text-center text-md text-brand-secondary'>
-				Rank each of the available choices from 1 to {poll?.choices.length}, with your favorite first.{` `}
-				The choice with the fewest votes is eliminated and its votes move to each voter&apos;s next choice, until one choice has more than half!
+			<p className="text-brand-primary mb-2 text-center text-lg font-medium sm:text-2xl">
+				Ranked Choice Voting
+			</p>
+			<p className="text-md text-brand-secondary mb-4 text-center font-normal">
+				Rank each of the available choices from 1 to {poll?.choices.length},
+				with your favorite first. The choice with the fewest votes is eliminated
+				and its votes move to each voter&apos;s next choice, until one choice
+				has more than half!
 			</p>
 			<DragDropContext onDragEnd={reorder}>
-				<Droppable droppableId='ranked'>
-					{droppableProvided => (
-						<ul
-							className='border border-gray-300 divide-y divide-gray-300 dark:border-gray-700 dark:divide-gray-700'
+				<Droppable droppableId="ranked">
+					{(droppableProvided) => (
+						<div
+							className="divide-y divide-gray-300 border border-gray-300 dark:divide-gray-700 dark:border-gray-700"
 							{...droppableProvided.droppableProps}
 							ref={droppableProvided.innerRef}
 						>
 							{rankedChoice?.map((choice, index) => (
-								<Draggable key={choice.id} draggableId={choice.id.toString()} index={index}>
+								<Draggable
+									key={choice.id}
+									draggableId={choice.id.toString()}
+									index={index}
+								>
 									{(draggableProvided, snapshot) => (
-										<li
+										<div
 											ref={draggableProvided.innerRef}
 											{...draggableProvided.draggableProps}
 											{...draggableProvided.dragHandleProps}
-											className={`flex items-center justify-between space-x-4 z-10 p-4 focus:outline-none focus:border-brand-blue dark:focus:border-brand-blue ${
-												snapshot.isDragging ? `bg-indigo-50 dark:bg-gray-700` : `bg-brand-primary`
+											className={`focus:border-brand-blue dark:focus:border-brand-blue z-10 flex items-center justify-between space-x-4 p-4 focus:outline-none ${
+												snapshot.isDragging
+													? "bg-indigo-50 dark:bg-gray-700"
+													: "bg-brand-primary"
 											}`}
 										>
-											<div className='flex items-center space-x-4'>
-												<p className='text-brand-primary'>{index + 1}</p>
-												<p className='text-brand-primary'>{choice?.choice}</p>
+											<div className="flex items-center space-x-4">
+												<p className="text-brand-primary">{index + 1}</p>
+												<p className="text-brand-primary">{choice?.choice}</p>
 											</div>
-											<div className='ml-auto'>
-												<MenuIcon className='w-5 h-5 text-brand-primary' />
+											<div className="ml-auto">
+												<MenuIcon className="text-brand-primary h-5 w-5" />
 											</div>
-										</li>
+										</div>
 									)}
 								</Draggable>
 							))}
 							{droppableProvided.placeholder}
-						</ul>
+						</div>
 					)}
 				</Droppable>
 			</DragDropContext>
-			<div className='flex flex-col justify-end mt-4 md:flex-row'>
-				<Link href={`/poll/${pollId}/results`} className='flex items-center justify-center px-4 py-1 text-sm font-normal text-center btn-primary'>
+			<div className="mt-4 flex flex-col justify-end md:flex-row">
+				<Link
+					href={`/poll/${pollId}/results`}
+					className="btn-primary flex items-center justify-center px-4 py-1 text-center text-sm font-normal"
+				>
 					View Results
-					<ChartPieIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
+					<ChartPieIcon
+						className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
+						aria-hidden="true"
+					/>
 				</Link>
 				<CopyToClipboard text={`https://www.steelpoll.com/poll/${pollId}`}>
 					<button
-						type='button'
+						type="button"
 						onClick={() => setCopied(true)}
-						className='flex items-center justify-center px-4 py-1 mt-2 text-sm font-normal text-center md:mt-0 md:ml-3 btn-primary'
+						className="btn-primary mt-2 flex items-center justify-center px-4 py-1 text-center text-sm font-normal md:mt-0 md:ml-3"
 					>
-						<span className='block'>Copy Link</span>
+						<span className="block">Copy Link</span>
 						{copied ? (
-							<ClipboardCheckIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
+							<ClipboardCheckIcon
+								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
+								aria-hidden="true"
+							/>
 						) : (
-							<ClipboardCopyIcon className='w-5 h-5 ml-2 text-white sm:w-4 sm:h-4' aria-hidden='true' />
+							<ClipboardCopyIcon
+								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
+								aria-hidden="true"
+							/>
 						)}
 					</button>
 				</CopyToClipboard>

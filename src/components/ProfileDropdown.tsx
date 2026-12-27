@@ -1,46 +1,44 @@
-import * as React from 'react';
-
-import { Menu, Transition } from '@headlessui/react';
-
-import { UserCircleIcon } from '@heroicons/react/outline';
-import { useLogout } from '@hooks/authentication';
+import { Menu, Transition } from "@headlessui/react";
+import { UserCircleIcon } from "@heroicons/react/outline";
+import { useLogout } from "@hooks/authentication";
+import * as React from "react";
 
 export const ProfileDropdown = () => {
 	const { mutate: logout } = useLogout();
 	return (
-		<Menu as='div' className='relative flex-shrink-0 ml-4'>
+		<Menu as="div" className="relative ml-4 flex-shrink-0">
 			{({ open }) => (
 				<>
-					<Menu.Button className='flex p-2 text-sm rounded-md text-brand-primary hover-brand focus-brand-without-border'>
-						<span className='sr-only'>Open user menu</span>
-						<UserCircleIcon className='w-6 h-6' />
+					<Menu.Button className="text-brand-primary hover-brand focus-brand-without-border flex rounded-md p-2 text-sm">
+						<span className="sr-only">Open user menu</span>
+						<UserCircleIcon className="h-6 w-6" />
 					</Menu.Button>
 					<Transition
 						show={open}
 						as={React.Fragment}
-						enter='transition ease-out duration-100'
-						enterFrom='transform opacity-0 scale-95'
-						enterTo='transform opacity-100 scale-100'
-						leave='transition ease-in duration-75'
-						leaveFrom='transform opacity-100 scale-100'
-						leaveTo='transform opacity-0 scale-95'
+						enter="transition ease-out duration-100"
+						enterFrom="transform opacity-0 scale-95"
+						enterTo="transform opacity-100 scale-100"
+						leave="transition ease-in duration-75"
+						leaveFrom="transform opacity-100 scale-100"
+						leaveTo="transform opacity-0 scale-95"
 					>
 						<Menu.Items
 							static
-							className='absolute right-0.5 w-48 py-1 mt-2 origin-top-right bg-brand-secondary rounded-md shadow-lg focus-brand-without-border'
+							className="bg-brand-secondary focus-brand-without-border absolute right-0.5 mt-2 w-48 origin-top-right rounded-md py-1 shadow-lg"
 						>
 							<Menu.Item
-								as='a'
-								href='/account'
-								className='block w-full px-4 py-2 text-sm text-brand-primary hover:bg-gray-100 dark:hover:bg-gray-700 hover-brand'
+								as="a"
+								href="/account"
+								className="text-brand-primary hover-brand block w-full px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
 							>
 								My Account
 							</Menu.Item>
 							<Menu.Item
-								as='button'
-								type='button'
+								as="button"
+								type="button"
 								onClick={() => logout()}
-								className='block w-full px-4 py-2 text-sm text-left text-brand-primary hover:bg-gray-100 dark:hover:bg-gray-700 hover-brand'
+								className="text-brand-primary hover-brand block w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
 							>
 								Log Out
 							</Menu.Item>

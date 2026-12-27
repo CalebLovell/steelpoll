@@ -1,0 +1,17 @@
+# SteelPoll
+
+> A free website for making polls and voting on them live with friends. No account is needed. Polls can use First Past the Post, Ranked Choice (instant runoff) or STAR voting, and one poll can use several at once to compare the results.
+
+Made by [Caleb Lovell](https://www.caleblovell.com/). The code is open source under the MIT license.
+
+## Pages
+
+- [Create a poll](https://www.steelpoll.com/create): Add a title, choices and voting systems, then share the link
+- [Explore polls](https://www.steelpoll.com/polls): The most recent public polls
+- [Tech stack](https://www.steelpoll.com/tech): How the site is built
+- [Privacy policy](https://www.steelpoll.com/privacy): What is stored and how to delete it
+- [Terms of use](https://www.steelpoll.com/terms)
+
+## Source
+
+- [GitHub repository](https://github.com/CalebLovell/steelpoll)

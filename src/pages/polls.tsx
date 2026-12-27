@@ -1,19 +1,21 @@
-import { PageWrapper } from '@components/PageWrapper';
-import { Poll } from '@utils/pollTypes';
-import { Polls } from '@components/Polls';
-import { getRecentPublicPolls } from '@utils/serverData';
+import { PageWrapper } from "@components/PageWrapper";
+import { Polls } from "@components/Polls";
+import type { Poll } from "@utils/pollTypes";
+import { getRecentPublicPolls } from "@utils/serverData";
 
 const PollsPage: React.FC<{ polls: Poll[] }> = ({ polls }) => {
 	const metadata = {
-		title: `Explore Polls - SteelPoll`,
-		description: `View the most recently created polls`,
+		title: "Explore Polls - SteelPoll",
+		description: "View the most recently created polls",
 	};
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className='container flex justify-center min-h-content bg-brand-primary'>
-				<div className='flex flex-col w-full max-w-7xl '>
-					<h1 className='py-3 mt-4 text-3xl font-bold text-center text-brand-primary'>Explore Polls</h1>
+			<main className="min-h-content bg-brand-primary container flex justify-center">
+				<div className="flex w-full max-w-7xl flex-col">
+					<h1 className="text-brand-primary mt-4 py-3 text-center text-3xl font-bold">
+						Explore Polls
+					</h1>
 					<Polls polls={polls} />
 				</div>
 			</main>

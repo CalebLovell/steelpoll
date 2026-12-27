@@ -1,12 +1,11 @@
-import { useAuthUser, useRedirectIfLoggedOut } from '@components/AuthProvider';
-import { useDeleteAccount } from '@hooks/authentication';
-import { useUser } from '@hooks/user';
-
-import { PageWrapper } from '@components/PageWrapper';
-import { Polls } from '@components/Polls';
-import { UserIcon } from '@heroicons/react/solid';
-import dayjs from 'dayjs';
-import { useUserPolls } from '@hooks/polls';
+import { useAuthUser, useRedirectIfLoggedOut } from "@components/AuthProvider";
+import { PageWrapper } from "@components/PageWrapper";
+import { Polls } from "@components/Polls";
+import { UserIcon } from "@heroicons/react/solid";
+import { useDeleteAccount } from "@hooks/authentication";
+import { useUserPolls } from "@hooks/polls";
+import { useUser } from "@hooks/user";
+import dayjs from "dayjs";
 
 const AccountPage = () => {
 	const authUser = useAuthUser();
@@ -14,41 +13,53 @@ const AccountPage = () => {
 	const { data: polls } = useUserPolls(authUser.id);
 	const { mutate: deleteAccount, isPending: isDeleting } = useDeleteAccount();
 
-	useRedirectIfLoggedOut(`/login`);
+	useRedirectIfLoggedOut("/login");
 
 	const onDeleteUser = () => {
 		const res = confirm(
-			`Are you sure? This will permanently delete your account and all of your polls, including their votes. This action is irreversible!\n\nVotes you cast on other people's polls will still be counted, but will no longer be linked to you.`
+			`Are you sure? This will permanently delete your account and all of your polls, including their votes. This action is irreversible!\n\nVotes you cast on other people's polls will still be counted, but will no longer be linked to you.`,
 		);
 		if (res) deleteAccount();
 	};
 
-	const date = user?.createdAt ? dayjs(user?.createdAt).format(`MMMM D, YYYY`) : ``;
+	const date = user?.createdAt
+		? dayjs(user?.createdAt).format("MMMM D, YYYY")
+		: "";
 
 	const metadata = {
-		title: `Account - SteelPoll`,
-		description: `View your account details`,
+		title: "Account - SteelPoll",
+		description: "View your account details",
 	};
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className='container flex justify-center min-h-content bg-brand-primary'>
-				<div className='flex flex-col items-center w-full max-w-7xl'>
-					<div className='flex flex-col items-center mt-4 space-y-3'>
-						<div className='flex items-center justify-center w-32 h-32 rounded-full bg-brand-secondary '>
-							<UserIcon className='w-16 h-16 text-brand-primary' />
+			<main className="min-h-content bg-brand-primary container flex justify-center">
+				<div className="flex w-full max-w-7xl flex-col items-center">
+					<div className="mt-4 flex flex-col items-center space-y-3">
+						<div className="bg-brand-secondary flex h-32 w-32 items-center justify-center rounded-full">
+							<UserIcon className="text-brand-primary h-16 w-16" />
 						</div>
-						<p className='text-3xl font-medium text-brand-primary'>{user?.name}</p>
-						<p className='font-normal text-md text-brand-primary'>{user?.email}</p>
-						<p className='pb-1 text-sm font-normal text-brand-primary'>
-							Account created on{` `}
-							{date}
+						<p className="text-brand-primary text-3xl font-medium">
+							{user?.name}
 						</p>
-						<button type='button' onClick={onDeleteUser} disabled={isDeleting} className='px-4 py-1 text-sm font-normal btn-primary'>
+						<p className="text-md text-brand-primary font-normal">
+							{user?.email}
+						</p>
+						<p className="text-brand-primary pb-1 text-sm font-normal">
+							Account created on {date}
+						</p>
+						<button
+							type="button"
+							onClick={onDeleteUser}
+							disabled={isDeleting || !authUser.id}
+							className="btn-primary px-4 py-1 text-sm font-normal"
+						>
 							Delete Account
 						</button>
 					</div>
-					<h1 className='w-full pt-2 pl-2 text-2xl font-medium text-left text-brand-primary'>My Polls</h1>
+					<h1 className="text-brand-primary w-full pt-2 pl-2 text-left text-2xl font-medium">
+						My Polls
+					</h1>
 					<Polls polls={polls} />
 				</div>
 			</main>

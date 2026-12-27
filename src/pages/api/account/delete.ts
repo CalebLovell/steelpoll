@@ -1,24 +1,30 @@
-import { NextApiRequest, NextApiResponse } from 'next';
+import { deleteUserData } from "@utils/deleteAccount";
 
-import { auth } from '@utils/firebaseAdmin';
-import { deleteUserData } from '@utils/deleteAccount';
+import { auth } from "@utils/firebaseAdmin";
+import type { NextApiRequest, NextApiResponse } from "next";
 
 const RECENT_LOGIN_SECONDS = 60 * 5;
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-	if (req.method !== `POST`) {
-		res.setHeader(`Allow`, `POST`);
-		return res.status(405).json({ error: `Method not allowed.` });
+	if (req.method !== "POST") {
+		res.setHeader("Allow", "POST");
+		return res.status(405).json({ error: "Method not allowed." });
 	}
 
 	// The token is sent in a header rather than a cookie, so another website can't trigger this
 	const token = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
-	const user = token ? await auth.verifyIdToken(token, true).catch(() => null) : null;
-	if (!user) return res.status(401).json({ error: `Please log in again to delete your account.` });
+	const user = token
+		? await auth.verifyIdToken(token, true).catch(() => null)
+		: null;
+	if (!user)
+		return res
+			.status(401)
+			.json({ error: "Please log in again to delete your account." });
 
 	if (Date.now() / 1000 - user.auth_time > RECENT_LOGIN_SECONDS) {
 		return res.status(403).json({
-			error: `For your security, please log out and log back in, then delete your account within a few minutes.`,
+			error:
+				"For your security, please log out and log back in, then delete your account within a few minutes.",
 		});
 	}
 

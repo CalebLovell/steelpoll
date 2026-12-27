@@ -1,42 +1,70 @@
-import { ArchiveIcon, ChartPieIcon, LockClosedIcon, LockOpenIcon } from '@heroicons/react/solid';
-
-import Link from 'next/link';
-import { Poll } from '@utils/pollTypes';
-import dayjs from 'dayjs';
+import {
+	ArchiveIcon,
+	ChartPieIcon,
+	LockClosedIcon,
+	LockOpenIcon,
+} from "@heroicons/react/solid";
+import type { Poll } from "@utils/pollTypes";
+import dayjs from "dayjs";
+import Link from "next/link";
 
 const PollCard = ({ poll }: { poll: Poll }) => {
 	return (
-		<li key={poll.id} className='col-span-1 p-4 space-y-3 rounded-lg shadow bg-brand-secondary'>
-			<div className='flex items-center justify-between'>
-				<h3 className='mr-2 text-sm font-medium truncate text-brand-primary' title={poll?.title}>
+		<li
+			key={poll.id}
+			className="bg-brand-secondary col-span-1 space-y-3 rounded-lg p-4 shadow"
+		>
+			<div className="flex items-center justify-between">
+				<h2
+					className="text-brand-primary mr-2 truncate text-sm font-medium"
+					title={poll?.title}
+				>
 					{poll?.title}
-				</h3>
-				<div className={`px-2 rounded-full flex items-center ${poll?.options?.protected ? `bg-blue-100` : `bg-green-100`}`}>
-					<p className={`w-20 text-sm font-medium text-center ${poll?.options?.protected ? `text-blue-800` : `text-green-800`}`}>
-						{poll?.options?.protected ? `Users Only` : `Open To All`}
+				</h2>
+				<div
+					className={`flex items-center rounded-full px-2 ${poll?.options?.protected ? "bg-blue-100" : "bg-green-100"}`}
+				>
+					<p
+						className={`w-20 text-center text-sm font-medium ${poll?.options?.protected ? "text-blue-800" : "text-green-800"}`}
+					>
+						{poll?.options?.protected ? "Users Only" : "Open To All"}
 					</p>
 					{poll?.options?.protected ? (
-						<LockClosedIcon className={`w-4 h-4 ml-1 ${poll?.options?.protected ? `text-blue-800` : `text-green-800`}`} aria-hidden='true' />
+						<LockClosedIcon
+							className={`ml-1 h-4 w-4 ${poll?.options?.protected ? "text-blue-800" : "text-green-800"}`}
+							aria-hidden="true"
+						/>
 					) : (
-						<LockOpenIcon className={`w-4 h-4 ml-1 ${poll?.options?.protected ? `text-blue-800` : `text-green-800`}`} aria-hidden='true' />
+						<LockOpenIcon
+							className={`ml-1 h-4 w-4 ${poll?.options?.protected ? "text-blue-800" : "text-green-800"}`}
+							aria-hidden="true"
+						/>
 					)}
 				</div>
 			</div>
-			<p className='text-sm truncate text-brand-secondary'>{`Created on ${dayjs(poll?.createdAt).format(`MMMM D, YYYY`)}`}</p>
-			<div className='flex justify-between'>
+			<p className="text-brand-secondary truncate text-sm">{`Created on ${dayjs(poll?.createdAt).format("MMMM D, YYYY")}`}</p>
+			<div className="flex justify-between">
 				<Link
 					href={`poll/${poll?.id}`}
-					className='flex items-center justify-center text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-4 ring-offset-brand-white dark:ring-offset-brand-lightGrey focus:ring-brand-blue'
+					className="ring-offset-brand-white dark:ring-offset-brand-lightGrey focus:ring-brand-blue flex items-center justify-center rounded-md text-sm font-medium focus:ring-2 focus:ring-offset-4 focus:outline-none"
 				>
-					<ArchiveIcon className='w-5 h-5 text-brand-blue' aria-hidden='true' />
-					<span className='ml-3 text-brand-primary hover-brand'>Vote Now</span>
+					<ArchiveIcon
+						className="text-brand-accent h-5 w-5"
+						aria-hidden="true"
+					/>
+					<span className="text-brand-primary hover-brand ml-3">Vote Now</span>
 				</Link>
 				<Link
 					href={`poll/${poll?.id}/results`}
-					className='flex items-center justify-center text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-4 ring-offset-brand-white dark:ring-offset-brand-lightGrey focus:ring-brand-blue'
+					className="ring-offset-brand-white dark:ring-offset-brand-lightGrey focus:ring-brand-blue flex items-center justify-center rounded-md text-sm font-medium focus:ring-2 focus:ring-offset-4 focus:outline-none"
 				>
-					<ChartPieIcon className='w-5 h-5 text-brand-blue' aria-hidden='true' />
-					<span className='ml-3 text-brand-primary hover-brand'>View Results</span>
+					<ChartPieIcon
+						className="text-brand-accent h-5 w-5"
+						aria-hidden="true"
+					/>
+					<span className="text-brand-primary hover-brand ml-3">
+						View Results
+					</span>
 				</Link>
 			</div>
 		</li>
@@ -45,8 +73,8 @@ const PollCard = ({ poll }: { poll: Poll }) => {
 
 export const Polls = ({ polls }: { polls: Poll[] | null | undefined }) => {
 	return (
-		<ul className='grid w-full grid-cols-1 gap-6 my-4 md:grid-cols-2'>
-			{polls?.map(poll => (
+		<ul className="my-4 grid w-full grid-cols-1 gap-6 md:grid-cols-2">
+			{polls?.map((poll) => (
 				<PollCard key={poll.id} poll={poll} />
 			))}
 		</ul>

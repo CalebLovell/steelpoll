@@ -1,15 +1,4 @@
 {
 	"cleanUrls": true,
-	"trailingSlash": false,
-	"headers": [
-		{
-			"source": "/(.*)",
-			"headers": [
-				{
-					"key": "Permissions-Policy",
-					"value": "interest-cohort=()"
-				}
-			]
-		}
-	]
+	"trailingSlash": false
 }
