@@ -20,7 +20,7 @@
 	"dependencies": {
 		"@headlessui/react": "^2.2.10",
 		"@hello-pangea/dnd": "^18.0.1",
-		"@heroicons/react": "^1.0.6",
+		"@heroicons/react": "^2.2.0",
 		"@sentry/nextjs": "^11.29.0",
 		"@tanstack/react-query": "^5.108.10",
 		"@vercel/speed-insights": "^2.1.1",
