@@ -45,7 +45,7 @@
 		"@firebase/rules-unit-testing": "^5",
 		"@playwright/test": "^1.66.1",
 		"@tailwindcss/forms": "^0.5",
-		"@types/d3": "^6.3.0",
+		"@types/d3": "^7.4.3",
 		"@types/node": "22",
 		"@types/react": "19",
 		"@types/react-copy-to-clipboard": "^5.0.7",
