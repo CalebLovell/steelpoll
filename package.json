@@ -60,6 +60,7 @@
 	},
 	"resolutions": {
 		"**/@grpc/grpc-js": "^1.14.7",
-		"@types/react": "^19.0.0"
+		"@types/react": "^19.0.0",
+		"jose": "^5.10.0"
 	}
 }

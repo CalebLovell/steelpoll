@@ -26,6 +26,6 @@ Next.js (pages router), Firebase (Firestore and Auth), Tailwind CSS 4, hosted on
 
 - `firestore.rules` and `firestore.indexes.json` are copies. The live ones are changed in the Firebase console
 - Server pages use the Admin SDK, which skips the database rules, so return only what the visitor may see
-- Vercel's functions can't `require()` ES modules, so a dependency update can break them while every test passes.
+- Vercel's functions can't `require()` ES modules, so a dependency update can break them. `jose` stays on version 5 for this.
   Before merging one, open a poll on the preview and check that `/api/account/delete` answers 405
 - `src/utils/analytics.ts` event names must match the goals in Plausible's settings
