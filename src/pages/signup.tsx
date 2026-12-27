@@ -1,7 +1,7 @@
 import { useRedirectIfLoggedIn } from "@components/AuthProvider";
 import { PageWrapper } from "@components/PageWrapper";
 
-import { EyeIcon, EyeOffIcon } from "@heroicons/react/solid";
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/20/solid";
 import {
 	useEmailSignup,
 	useGithubLogin,
@@ -40,8 +40,8 @@ const SignupPage = () => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex items-center justify-center">
-				<div className="bg-brand-secondary my-4 max-w-sm rounded-lg px-4 py-4 shadow sm:px-10 sm:py-8">
+			<main className="min-h-content bg-brand-primary page-container flex items-center justify-center">
+				<div className="bg-brand-secondary my-4 max-w-sm rounded-lg px-4 py-4 shadow-sm sm:px-10 sm:py-8">
 					<h1 className="text-brand-primary mb-3 text-center text-2xl font-extrabold">
 						Sign Up
 					</h1>
@@ -59,7 +59,7 @@ const SignupPage = () => {
 								type="text"
 								placeholder="John Doe"
 								autoComplete="name"
-								className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-2 w-full rounded-md border shadow-sm sm:text-sm"
+								className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-2 w-full rounded-md border shadow-xs sm:text-sm"
 							/>
 						</div>
 						<div className="mt-5">
@@ -76,7 +76,7 @@ const SignupPage = () => {
 								placeholder="john@example.com"
 								autoComplete="email"
 								required
-								className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-2 w-full rounded-md border shadow-sm sm:text-sm"
+								className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-2 w-full rounded-md border shadow-xs sm:text-sm"
 							/>
 						</div>
 
@@ -94,7 +94,7 @@ const SignupPage = () => {
 									type={passwordIsVisible ? "text" : "password"}
 									autoComplete="new-password"
 									required
-									className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border w-full rounded-md border pr-10 shadow-sm sm:text-sm"
+									className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border w-full rounded-md border pr-10 shadow-xs sm:text-sm"
 								/>
 								<button
 									type="button"
@@ -107,7 +107,7 @@ const SignupPage = () => {
 										{passwordIsVisible ? "Hide Password" : "Show password"}
 									</span>
 									{passwordIsVisible ? (
-										<EyeOffIcon className="text-brand-primary h-4 w-4" />
+										<EyeSlashIcon className="text-brand-primary h-4 w-4" />
 									) : (
 										<EyeIcon className="text-brand-primary h-4 w-4" />
 									)}
@@ -134,7 +134,7 @@ const SignupPage = () => {
 						<button
 							type="submit"
 							disabled={isPending}
-							className="focus-brand-with-border mt-6 w-full rounded-md border border-transparent bg-sky-700 px-4 py-2 text-sm font-medium text-white shadow-sm"
+							className="focus-brand-with-border mt-6 w-full rounded-md border border-transparent bg-sky-700 px-4 py-2 text-sm font-medium text-white shadow-xs"
 						>
 							Sign Up
 						</button>
@@ -156,7 +156,7 @@ const SignupPage = () => {
 							<button
 								type="button"
 								onClick={() => githubAuth()}
-								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-sm"
+								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-xs"
 							>
 								<span className="sr-only">Sign up with GitHub</span>
 								<svg
@@ -175,7 +175,7 @@ const SignupPage = () => {
 							<button
 								type="button"
 								onClick={() => googleAuth()}
-								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-sm"
+								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-xs"
 							>
 								<span className="sr-only">Sign up with Google</span>
 								<svg

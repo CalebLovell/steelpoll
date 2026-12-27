@@ -1,7 +1,7 @@
 import { PageWrapper } from "@components/PageWrapper";
 import { ResultSection } from "@components/ResultSection";
 import { VoteTitleSection } from "@components/VoteTitleSection";
-import { ArchiveIcon } from "@heroicons/react/solid";
+import { ArchiveBoxIcon } from "@heroicons/react/20/solid";
 import { usePoll } from "@hooks/polls";
 import { useResults } from "@hooks/votes";
 import { getPollPageProps, type PollPageProps } from "@utils/serverData";
@@ -31,7 +31,7 @@ const ResultsPage: React.FC<PollPageProps> = (props) => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex w-full justify-center">
+			<main className="min-h-content bg-brand-primary page-container flex w-full justify-center">
 				<div className="my-4 flex w-full max-w-4xl flex-col items-center space-y-4 sm:my-6 sm:space-y-6">
 					<VoteTitleSection poll={poll} creatorName={props.creatorName} />
 					{hasAnyVotes === false && (
@@ -44,7 +44,7 @@ const ResultsPage: React.FC<PollPageProps> = (props) => {
 								className="btn-primary flex items-center justify-center px-4 py-1 text-center text-sm font-normal"
 							>
 								Vote Now
-								<ArchiveIcon
+								<ArchiveBoxIcon
 									className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 									aria-hidden="true"
 								/>

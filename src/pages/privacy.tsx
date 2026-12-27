@@ -8,7 +8,7 @@ const PrivacyPage = () => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="bg-brand-primary min-h-content container flex items-center justify-center">
+			<main className="bg-brand-primary min-h-content page-container flex items-center justify-center">
 				<section className="bg-brand-secondary my-4 max-w-2xl space-y-4 rounded-lg p-4 sm:p-8">
 					<h1 className="text-brand-primary text-3xl font-semibold">
 						Privacy Policy

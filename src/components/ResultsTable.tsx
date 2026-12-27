@@ -1,4 +1,4 @@
-import { StarIcon } from "@heroicons/react/solid";
+import { StarIcon } from "@heroicons/react/20/solid";
 import type { PollResults } from "@utils/calculateResults";
 import { createChoiceColors } from "@utils/chartColors";
 import type { Poll } from "@utils/pollTypes";
@@ -59,7 +59,7 @@ export const ResultsTable: React.FC<Props> = ({ results, poll }) => {
 								<td className="text-brand-primary flex items-center justify-between px-3 py-3 text-sm font-medium sm:px-4">
 									{(vote?.value * 100).toFixed(1)}%
 									{isWinner && (
-										<StarIcon className="ml-2 h-5 w-5 text-yellow-500" />
+										<StarIcon className="ml-2 h-5 w-5 text-amber-500" />
 									)}
 								</td>
 							</tr>

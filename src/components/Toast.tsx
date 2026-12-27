@@ -1,10 +1,10 @@
 import {
 	CheckCircleIcon,
-	ExclamationIcon,
+	ExclamationTriangleIcon,
 	InformationCircleIcon,
 	XCircleIcon,
-	XIcon,
-} from "@heroicons/react/solid";
+	XMarkIcon,
+} from "@heroicons/react/20/solid";
 
 export type Appearance = `info` | `success` | `warning` | `error`;
 
@@ -32,10 +32,10 @@ export const Toast = ({ appearance, onDismiss, children }: Props) => {
 					onClick={() => onDismiss()}
 					className={`p-1 ${getBgColor100(appearance)} rounded-md ${getTextColor500(appearance)} ${getHoverBgColor100(
 						appearance,
-					)} focus:ring-2 focus:ring-offset-2 focus:outline-none ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
+					)} focus:ring-2 focus:ring-offset-2 focus:outline-hidden ${getFocusRingColor100(appearance)} ${getFocusRingColor600(appearance)}`}
 				>
 					<span className="sr-only">Dismiss</span>
-					<XIcon className="h-6 w-6" />
+					<XMarkIcon className="h-6 w-6" />
 				</button>
 			</div>
 		</div>
@@ -47,9 +47,9 @@ const getBgColor100 = (appearance: Appearance) => {
 		case "info":
 			return "bg-blue-100";
 		case "success":
-			return "bg-green-100";
+			return "bg-emerald-100";
 		case "warning":
-			return "bg-yellow-100";
+			return "bg-amber-100";
 		case "error":
 			return "bg-red-100";
 	}
@@ -60,9 +60,9 @@ const getHoverBgColor100 = (appearance: Appearance) => {
 		case "info":
 			return "hover:bg-blue-100";
 		case "success":
-			return "hover:bg-green-100";
+			return "hover:bg-emerald-100";
 		case "warning":
-			return "hover:bg-yellow-100";
+			return "hover:bg-amber-100";
 		case "error":
 			return "hover:bg-red-100";
 	}
@@ -73,9 +73,9 @@ const getFocusRingColor100 = (appearance: Appearance) => {
 		case "info":
 			return "focus:ring-offset-bg-blue-100";
 		case "success":
-			return "focus:ring-offset-bg-green-100";
+			return "focus:ring-offset-bg-emerald-100";
 		case "warning":
-			return "focus:ring-offset-bg-yellow-100";
+			return "focus:ring-offset-bg-amber-100";
 		case "error":
 			return "focus:ring-offset-bg-red-100";
 	}
@@ -86,9 +86,9 @@ const getFocusRingColor600 = (appearance: Appearance) => {
 		case "info":
 			return "focus:ring-offset-bg-blue-600";
 		case "success":
-			return "focus:ring-offset-bg-green-600";
+			return "focus:ring-offset-bg-emerald-600";
 		case "warning":
-			return "focus:ring-offset-bg-yellow-600";
+			return "focus:ring-offset-bg-amber-600";
 		case "error":
 			return "focus:ring-offset-bg-red-600";
 	}
@@ -99,9 +99,9 @@ const getBorderColor400 = (appearance: Appearance) => {
 		case "info":
 			return "border-blue-400";
 		case "success":
-			return "border-green-400";
+			return "border-emerald-400";
 		case "warning":
-			return "border-yellow-400";
+			return "border-amber-400";
 		case "error":
 			return "border-red-400";
 	}
@@ -112,9 +112,9 @@ const getTextColor400 = (appearance: Appearance) => {
 		case "info":
 			return "text-blue-400";
 		case "success":
-			return "text-green-400";
+			return "text-emerald-400";
 		case "warning":
-			return "text-yellow-400";
+			return "text-amber-400";
 		case "error":
 			return "text-red-400";
 	}
@@ -125,9 +125,9 @@ const getTextColor500 = (appearance: Appearance) => {
 		case "info":
 			return "text-blue-500";
 		case "success":
-			return "text-green-500";
+			return "text-emerald-500";
 		case "warning":
-			return "text-yellow-500";
+			return "text-amber-500";
 		case "error":
 			return "text-red-500";
 	}
@@ -147,7 +147,7 @@ const renderIcon = (appearance: Appearance) => {
 			);
 		case "warning":
 			return (
-				<ExclamationIcon
+				<ExclamationTriangleIcon
 					className={`h-6 w-6 pt-0.5 ${getTextColor400(appearance)}`}
 				/>
 			);

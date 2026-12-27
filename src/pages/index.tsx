@@ -1,11 +1,11 @@
 import { PageWrapper } from "@components/PageWrapper";
 import {
-	ArchiveIcon,
+	ArchiveBoxIcon,
 	ChartPieIcon,
 	CheckIcon,
 	PencilIcon,
 	ShareIcon,
-} from "@heroicons/react/solid";
+} from "@heroicons/react/20/solid";
 import Link from "next/link";
 
 const HomePage = () => {
@@ -26,7 +26,7 @@ const HomePage = () => {
 			name: "Cast Your Vote",
 			description:
 				"Use our simple, intuitive voting system to submit your opinion",
-			icon: ArchiveIcon,
+			icon: ArchiveBoxIcon,
 		},
 		{
 			name: "Get Live Results",
@@ -83,7 +83,7 @@ const HomePage = () => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="bg-brand-primary container flex w-full flex-col items-center text-center">
+			<main className="bg-brand-primary page-container flex w-full flex-col items-center text-center">
 				<section className="min-h-content flex flex-col justify-center space-y-8 pt-2">
 					<h1 className="text-brand-primary text-4xl font-extrabold sm:text-5xl md:text-6xl">
 						<span className="text-brand-primary">Create a </span>
@@ -159,7 +159,7 @@ const HomePage = () => {
 						{features.map((feature) => (
 							<div key={feature.name} className="relative">
 								<CheckIcon
-									className="absolute h-6 w-6 text-green-500"
+									className="absolute h-6 w-6 text-emerald-500"
 									aria-hidden="true"
 								/>
 								<dt className="text-brand-primary text-lg leading-6 font-medium">

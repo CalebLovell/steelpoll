@@ -1,12 +1,12 @@
 import { Menu, Transition } from "@headlessui/react";
-import { UserCircleIcon } from "@heroicons/react/outline";
+import { UserCircleIcon } from "@heroicons/react/24/outline";
 import { useLogout } from "@hooks/authentication";
 import * as React from "react";
 
 export const ProfileDropdown = () => {
 	const { mutate: logout } = useLogout();
 	return (
-		<Menu as="div" className="relative ml-4 flex-shrink-0">
+		<Menu as="div" className="relative ml-4 shrink-0">
 			{({ open }) => (
 				<>
 					<Menu.Button className="text-brand-primary hover-brand focus-brand-without-border flex rounded-md p-2 text-sm">

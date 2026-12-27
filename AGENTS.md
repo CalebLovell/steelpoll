@@ -1,7 +1,7 @@
 # SteelPoll
 
 A polling site where one poll can be counted with First Past the Post, Ranked Choice (instant runoff) and STAR voting.
-Next.js (pages router), Firebase (Firestore and Auth), Tailwind CSS 3, hosted on Vercel at www.steelpoll.com.
+Next.js (pages router), Firebase (Firestore and Auth), Tailwind CSS 4, hosted on Vercel at www.steelpoll.com.
 
 ## Commands
 

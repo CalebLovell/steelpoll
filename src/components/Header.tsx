@@ -16,7 +16,7 @@ export const Header = () => {
 	return (
 		<>
 			<div className="bg-brand-gradient h-1" />
-			<header className="bg-brand-secondary container flex h-14 items-center justify-center shadow-md">
+			<header className="bg-brand-secondary page-container flex h-14 items-center justify-center shadow-md">
 				<div className="w-full max-w-7xl">
 					<div className="flex h-full items-center justify-between md:hidden">
 						<MobileMenuButton />
