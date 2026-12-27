@@ -1,5 +1,3 @@
-import { countBy } from "lodash";
-
 import type { Choice } from "./pollTypes";
 import type { RankedBallot, STARBallot } from "./voteTypes";
 
@@ -8,7 +6,9 @@ export const calculateFPTPResults = (
 	choices: Choice[] | undefined,
 ) => {
 	if (fptpVotes) {
-		const voteInfo = countBy(fptpVotes.map((x) => x.choiceId));
+		const voteInfo: Record<number, number> = {};
+		for (const { choiceId } of fptpVotes)
+			voteInfo[choiceId] = (voteInfo[choiceId] ?? 0) + 1;
 
 		const formatVotes = () => {
 			const data: { choiceId: number; value: number }[] = [];

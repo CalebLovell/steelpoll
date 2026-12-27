@@ -15,6 +15,7 @@ Next.js (pages router), Firebase (Firestore and Auth), Tailwind CSS 3, hosted on
 
 - Never write test data to the real database (`steelpoll-8d527`). Vercel previews use it too, so only look at them
 - Merging to `main` deploys to production. Commit messages follow Conventional Commits, which decide the version number
+- Pages load Firebase with `import()`, after they are on screen. A normal import adds about 180 KB to every page
 - Keep unit tests few. Test forms, votes and accounts in `e2e/`, where they run against the emulators
 - Every poll uses instant runoff for Ranked Choice, including old ones saved as `ranked-choice`
 - Open polls can be voted on more than once on purpose. Protected polls take one vote per account

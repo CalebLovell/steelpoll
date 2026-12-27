@@ -1,8 +1,15 @@
-import { firestore } from "@utils/firebaseClient";
+import { firestore } from "@utils/firestore";
 import { ExpectedError } from "@utils/sentry";
 import type { CreateVoteRequest } from "@utils/voteTypes";
 import { FirebaseError } from "firebase/app";
-import { collection, doc, orderBy, query, setDoc } from "firebase/firestore";
+import {
+	collection,
+	doc,
+	onSnapshot,
+	orderBy,
+	query,
+	setDoc,
+} from "firebase/firestore";
 
 const getResultsCollection = (pollId: string) =>
 	collection(firestore, "polls", pollId, "results");
@@ -22,5 +29,15 @@ export const createVote = async (newVote: CreateVoteRequest) => {
 	}
 };
 
-export const getResults = (pollId: string) =>
-	query(getResultsCollection(pollId), orderBy("createdAt"));
+// Calls onVotes now, and again each time someone votes
+export const watchVotes = (
+	pollId: string,
+	onVotes: (votes: CreateVoteRequest[]) => void,
+	onError: (error: Error) => void,
+) =>
+	onSnapshot(
+		query(getResultsCollection(pollId), orderBy("createdAt")),
+		(snapshot) =>
+			onVotes(snapshot.docs.map((x) => x.data() as CreateVoteRequest)),
+		onError,
+	);

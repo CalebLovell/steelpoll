@@ -21,7 +21,7 @@ export default defineConfig({
 	projects: [
 		{ name: "chromium", use: devices["Desktop Chrome"] },
 		{ name: "phone", use: devices["Pixel 7"] },
-		// Safari's and Firefox's engines. These run once a week rather than on every change
+		// Safari's and Firefox's engines. These run once a month rather than on every change
 		...(process.env.ALL_BROWSERS
 			? [
 					{ name: "webkit", use: devices["Desktop Safari"] },

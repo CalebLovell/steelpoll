@@ -10,16 +10,17 @@ import type { Poll } from "@utils/pollTypes";
 import { reportError } from "@utils/sentry";
 import { rememberVoteInThisBrowser } from "@utils/votedPolls";
 import type { CreateVoteRequest } from "@utils/voteTypes";
-import { createVote, getResults } from "api/votes";
 import { useRouter } from "next/router";
 import * as React from "react";
-import { useCollection } from "react-firebase-hooks/firestore";
+
+const loadApi = () => import("api/votes");
 
 export const useCreateVote = () => {
 	const toasts = useToasts();
 	const router = useRouter();
 	return useMutation({
-		mutationFn: (newVote: CreateVoteRequest) => createVote(newVote),
+		mutationFn: async (newVote: CreateVoteRequest) =>
+			(await loadApi()).createVote(newVote),
 		onError: () => {
 			toasts.addToast(
 				"You may only vote once. If this is a protected poll, make sure you are logged in to be able to cast your vote.",
@@ -38,33 +39,34 @@ export const useCreateVote = () => {
 };
 
 export const useResults = (pollId: string, poll: Poll | null | undefined) => {
-	const [value, loading, error] = useCollection(getResults(pollId), {
-		snapshotListenOptions: { includeMetadataChanges: true },
-	});
-	const toasts = useToasts();
-	const votes = value?.docs.map((x) => x.data());
-	const checkHasAnyVotes = () => {
-		if (loading || error) {
-			return true;
-		} else {
-			if (Array.isArray(votes) && votes.length > 0) {
-				return true;
-			} else {
-				return false;
-			}
-		}
-	};
-	const hasAnyVotes = checkHasAnyVotes();
+	const { addToast } = useToasts();
+	// Undefined until the votes arrive
+	const [votes, setVotes] = React.useState<CreateVoteRequest[]>();
 
 	React.useEffect(() => {
-		if (error !== undefined) {
+		let isMounted = true;
+		let unsubscribe: (() => void) | undefined;
+		const onError = (error: Error) => {
 			reportError(error);
-			toasts.addToast(
+			addToast(
 				`Something went wrong trying to display this poll's results. Please try again later!`,
 				{ appearance: "error" },
 			);
-		}
-	}, [error, toasts.addToast]);
+		};
+		loadApi()
+			.then(({ watchVotes }) => {
+				if (isMounted) unsubscribe = watchVotes(pollId, setVotes, onError);
+			})
+			.catch(onError);
+		return () => {
+			isMounted = false;
+			unsubscribe?.();
+			setVotes(undefined);
+		};
+	}, [pollId, addToast]);
+
+	// Only false once we know, so the page doesn't say that nobody voted while it's still loading
+	const hasAnyVotes = votes === undefined || votes.length > 0;
 
 	if (votes && hasAnyVotes) {
 		const fptpVotes = votes?.map((x) => x.firstPastThePost).filter((x) => !!x);
@@ -91,8 +93,6 @@ export const useResults = (pollId: string, poll: Poll | null | undefined) => {
 			hasAnyVotes,
 			data: votes,
 			votesCast: votes.length,
-			isLoading: loading,
-			error,
 			fptpResults,
 			rankedChoiceResults,
 			STARResults,

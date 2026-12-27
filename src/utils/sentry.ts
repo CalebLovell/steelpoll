@@ -1,6 +1,5 @@
 import * as Sentry from "@sentry/nextjs";
 
-import { FirebaseError } from "firebase/app";
 import { isKnownAuthError } from "./authErrors";
 
 // Shared by the browser (instrumentation-client.ts) and the server (instrumentation.ts)
@@ -27,10 +26,10 @@ export class ExpectedError extends Error {}
 // Things that happen in normal use, and that the person is already told about
 const isExpected = (error: unknown) => {
 	if (error instanceof ExpectedError) return true;
-	return (
-		error instanceof FirebaseError &&
-		(error.code === "unavailable" || isKnownAuthError(error.code))
-	);
+	// Checked by name, because importing Firebase here would add it to every page
+	if (!(error instanceof Error) || error.name !== "FirebaseError") return false;
+	const { code } = error as Error & { code: string };
+	return code === "unavailable" || isKnownAuthError(code);
 };
 
 // Sentry only sees errors that nothing catches, so errors we catch have to be passed on

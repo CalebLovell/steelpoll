@@ -1,10 +1,14 @@
+import dynamic from "next/dynamic";
 import { AboutDropdown } from "./AboutDropdown";
 import { useAuthUser } from "./AuthProvider";
 import { DarkModeButton } from "./DarkModeButton";
 import { Link } from "./Link";
 import { Logo } from "./Logo";
 import { MobileMenuButton } from "./MobileMenuButton";
-import { ProfileDropdown } from "./ProfileDropdown";
+
+const ProfileDropdown = dynamic(() =>
+	import("./ProfileDropdown").then((x) => x.ProfileDropdown),
+);
 
 export const Header = () => {
 	const authUser = useAuthUser();

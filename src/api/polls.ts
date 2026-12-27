@@ -1,4 +1,4 @@
-import { firestore } from "@utils/firebaseClient";
+import { firestore } from "@utils/firestore";
 import type { CreatePollRequest, Poll } from "@utils/pollTypes";
 import {
 	collection,

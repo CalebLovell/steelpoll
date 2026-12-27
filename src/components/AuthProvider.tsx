@@ -1,6 +1,4 @@
-import { auth } from "@utils/firebaseClient";
-
-import { onAuthStateChanged, type User } from "firebase/auth";
+import type { User } from "firebase/auth";
 import { useRouter } from "next/router";
 import * as React from "react";
 
@@ -18,7 +16,17 @@ const AuthContext = React.createContext<AuthUser>({
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 	// Undefined until the first check finishes
 	const [user, setUser] = React.useState<User | null | undefined>(undefined);
-	React.useEffect(() => onAuthStateChanged(auth, setUser), []);
+	React.useEffect(() => {
+		let isMounted = true;
+		let unsubscribe: (() => void) | undefined;
+		import("api/authentication").then(({ watchUser }) => {
+			if (isMounted) unsubscribe = watchUser(setUser);
+		});
+		return () => {
+			isMounted = false;
+			unsubscribe?.();
+		};
+	}, []);
 
 	const id = user?.uid ?? null;
 	const isLoading = user === undefined;

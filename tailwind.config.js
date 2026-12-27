@@ -32,6 +32,10 @@ module.exports = {
 					steelLight: "#a2b4c3",
 				},
 			},
+			keyframes: {
+				appear: { from: { opacity: "0", transform: "translateY(0.25rem)" } },
+			},
+			animation: { appear: "appear 200ms ease-out" },
 			height: {
 				content: "var(--h-content-area)",
 			},

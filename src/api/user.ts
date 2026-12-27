@@ -1,5 +1,5 @@
 import { trackEvent } from "@utils/analytics";
-import { firestore } from "@utils/firebaseClient";
+import { firestore } from "@utils/firestore";
 import type { CreateUserRequest, User } from "@utils/userTypes";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 

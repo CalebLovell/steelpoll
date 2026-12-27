@@ -16,7 +16,8 @@ const user = vi.hoisted(() => ({
 	providerData: [{ providerId: "password" }],
 }));
 
-vi.mock("@utils/firebaseClient", () => ({ auth: {}, firestore: {} }));
+vi.mock("@utils/firebaseAuth", () => ({ auth: {} }));
+vi.mock("@utils/firestore", () => ({ firestore: {} }));
 vi.mock("firebase/auth", () => ({
 	createUserWithEmailAndPassword: async () => ({ user }),
 	signInWithEmailAndPassword: async () => ({ user }),

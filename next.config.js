@@ -33,6 +33,11 @@ module.exports = withSentryConfig(nextConfig, {
 	project: "steelpoll",
 	silent: true,
 	telemetry: false,
+	// Only errors are sent, so the rest of Sentry would slow pages down for nothing
+	bundleSizeOptimizations: {
+		excludeDebugStatements: true,
+		excludeTracing: { client: true },
+	},
 	// A failed source map upload (e.g. an expired auth token) should not block a deploy
 	errorHandler: (error) => console.warn(`Sentry: ${error.message}`),
 });

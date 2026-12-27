@@ -2,9 +2,6 @@ import { useAuthUser } from "@components/AuthProvider";
 import { LoadingSpinner } from "@components/LoadingSpinner";
 import { PageWrapper } from "@components/PageWrapper";
 import { useToasts } from "@components/Toasts";
-import { VoteFPTP } from "@components/VoteFPTP";
-import { VoteRankedChoice } from "@components/VoteRankedChoice";
-import { VoteSTAR } from "@components/VoteSTAR";
 import { VoteTitleSection } from "@components/VoteTitleSection";
 import { usePoll } from "@hooks/polls";
 import { usePageIsLoading } from "@hooks/usePageIsLoading";
@@ -14,10 +11,22 @@ import { isRankedChoice } from "@utils/pollTypes";
 import { reportError } from "@utils/sentry";
 import { getPollPageProps, type PollPageProps } from "@utils/serverData";
 import { hasVotedInThisBrowser } from "@utils/votedPolls";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import * as React from "react";
 import { assert, StructError } from "superstruct";
+
+// Separate, so that a poll only loads the voting systems it uses
+const VoteFPTP = dynamic(() =>
+	import("@components/VoteFPTP").then((x) => x.VoteFPTP),
+);
+const VoteRankedChoice = dynamic(() =>
+	import("@components/VoteRankedChoice").then((x) => x.VoteRankedChoice),
+);
+const VoteSTAR = dynamic(() =>
+	import("@components/VoteSTAR").then((x) => x.VoteSTAR),
+);
 
 const PollPage: React.FC<PollPageProps> = (props) => {
 	const authUser = useAuthUser();

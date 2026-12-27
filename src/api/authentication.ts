@@ -1,4 +1,4 @@
-import { auth } from "@utils/firebaseClient";
+import { auth } from "@utils/firebaseAuth";
 import { ExpectedError, reportError } from "@utils/sentry";
 import { assertNotBot } from "@utils/signupCheck";
 import type { LoginRequest, SignupRequest } from "@utils/userTypes";
@@ -7,21 +7,29 @@ import {
 	createUserWithEmailAndPassword,
 	GithubAuthProvider,
 	GoogleAuthProvider,
+	onAuthStateChanged,
 	signInWithEmailAndPassword,
 	signInWithPopup,
 	signOut,
 	type User,
 	updateProfile,
 } from "firebase/auth";
-import { ensureUser } from "./user";
 
-const ensureProfile = ({ uid, displayName, email, providerData }: User) =>
-	ensureUser({
+// Loaded separately, because every page checks who is logged in but few need the database
+const ensureProfile = async ({
+	uid,
+	displayName,
+	email,
+	providerData,
+}: User) => {
+	const { ensureUser } = await import("./user");
+	await ensureUser({
 		uid,
 		name: displayName,
 		email,
 		providerId: providerData[0]?.providerId ?? null,
 	});
+};
 
 // The person is already logged in by this point, so a problem with their profile shouldn't look like a failed login
 const repairProfile = (user: User) => ensureProfile(user).catch(reportError);
@@ -53,6 +61,9 @@ export const loginWithGithub = () =>
 	loginWithProvider(new GithubAuthProvider());
 export const loginWithGoogle = () =>
 	loginWithProvider(new GoogleAuthProvider());
+
+export const watchUser = (onChange: (user: User | null) => void) =>
+	onAuthStateChanged(auth, onChange);
 
 export const logout = () => signOut(auth);
 

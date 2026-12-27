@@ -7,7 +7,7 @@ const saved = vi.hoisted(
 	() => [] as { createdAt: string; updatedAt: string }[],
 );
 
-vi.mock("@utils/firebaseClient", () => ({ firestore: {} }));
+vi.mock("@utils/firestore", () => ({ firestore: {} }));
 vi.mock("firebase/firestore", () => ({
 	collection: () => ({}),
 	doc: () => ({ id: "id" }),

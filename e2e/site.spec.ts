@@ -101,3 +101,31 @@ test("accounts can't be deleted without logging in", async ({ request }) => {
 	expect((await request.get("/api/account/delete")).status()).toBe(405);
 	expect((await request.post("/api/account/delete")).status()).toBe(401);
 });
+test("the About menu opens, closes and works with a keyboard", async ({
+	page,
+	isMobile,
+}) => {
+	test.skip(isMobile, "Phones have one menu for everything");
+	await page.goto("/");
+	const button = page.getByRole("button", { name: "About" });
+	const link = page.getByRole("link", { name: /^Tech Stack Learn/ });
+
+	await button.click();
+	await expect(link).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(link).toBeHidden();
+	await expect(button).toBeFocused();
+
+	await button.click();
+	// The empty edge of the page
+	await page.mouse.click(10, 500);
+	await expect(link).toBeHidden();
+
+	await button.focus();
+	await page.keyboard.press("Enter");
+	await page.keyboard.press("Tab");
+	await expect(link).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(page).toHaveURL("/tech");
+	await expect(link).toBeHidden();
+});

@@ -2,15 +2,12 @@ import { useToasts } from "@components/Toasts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { getAuthErrorMessage } from "@utils/authErrors";
-import {
-	deleteAccount,
-	loginWithEmail,
-	loginWithGithub,
-	loginWithGoogle,
-	logout,
-	signUpWithEmail,
-} from "api/authentication";
+import type { LoginRequest, SignupRequest } from "@utils/userTypes";
 import { useRouter } from "next/router";
+
+// Already loaded by the time anyone clicks, because AuthProvider needs it too. That matters for the GitHub and Google
+// windows, which browsers block if they open too long after the click
+const loadApi = () => import("api/authentication");
 
 // Runs an authentication request, and shows whether it worked
 const useAuthMutation = <Variables = void>(
@@ -31,13 +28,25 @@ const useAuthMutation = <Variables = void>(
 };
 
 export const useEmailSignup = () =>
-	useAuthMutation(signUpWithEmail, "Logged in.");
+	useAuthMutation(
+		async (x: SignupRequest) => (await loadApi()).signUpWithEmail(x),
+		"Logged in.",
+	);
 export const useEmailLogin = () =>
-	useAuthMutation(loginWithEmail, "Logged in.");
+	useAuthMutation(
+		async (x: LoginRequest) => (await loadApi()).loginWithEmail(x),
+		"Logged in.",
+	);
 export const useGithubLogin = () =>
-	useAuthMutation(loginWithGithub, "Logged in.");
+	useAuthMutation(
+		async () => (await loadApi()).loginWithGithub(),
+		"Logged in.",
+	);
 export const useGoogleLogin = () =>
-	useAuthMutation(loginWithGoogle, "Logged in.");
+	useAuthMutation(
+		async () => (await loadApi()).loginWithGoogle(),
+		"Logged in.",
+	);
 
 const useLeaveAccount = () => {
 	const queryClient = useQueryClient();
@@ -49,6 +58,14 @@ const useLeaveAccount = () => {
 };
 
 export const useLogout = () =>
-	useAuthMutation(logout, "Logged out.", useLeaveAccount());
+	useAuthMutation(
+		async () => (await loadApi()).logout(),
+		"Logged out.",
+		useLeaveAccount(),
+	);
 export const useDeleteAccount = () =>
-	useAuthMutation(deleteAccount, "Account deleted!", useLeaveAccount());
+	useAuthMutation(
+		async () => (await loadApi()).deleteAccount(),
+		"Account deleted!",
+		useLeaveAccount(),
+	);
