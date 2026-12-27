@@ -26,7 +26,7 @@
 		"@vercel/speed-insights": "^2.1.1",
 		"botid": "^1.5.17",
 		"d3": "^7",
-		"dayjs": "^1.10.4",
+		"dayjs": "^1.11.23",
 		"firebase": "12.19.0",
 		"firebase-admin": "^14",
 		"next": "^16.5.3",
