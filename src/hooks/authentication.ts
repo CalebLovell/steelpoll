@@ -1,37 +1,54 @@
-import { deleteAccount, loginWithEmail, loginWithGithub, loginWithGoogle, logout, resetPassword, signUpWithEmail } from 'api/authentication';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useToasts } from "@components/Toasts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { getAuthErrorMessage } from '@utils/authErrors';
-import { useRouter } from 'next/router';
-import { useToasts } from '@components/Toasts';
+import { getAuthErrorMessage } from "@utils/authErrors";
+import {
+	deleteAccount,
+	loginWithEmail,
+	loginWithGithub,
+	loginWithGoogle,
+	logout,
+	signUpWithEmail,
+} from "api/authentication";
+import { useRouter } from "next/router";
 
 // Runs an authentication request, and shows whether it worked
-const useAuthMutation = <Variables = void>(mutationFn: (variables: Variables) => Promise<void>, successMessage: string, onSuccess?: () => void) => {
+const useAuthMutation = <Variables = void>(
+	mutationFn: (variables: Variables) => Promise<void>,
+	successMessage: string,
+	onSuccess?: () => void,
+) => {
 	const { addToast } = useToasts();
 	return useMutation({
 		mutationFn,
-		onError: (error: Error) => addToast(getAuthErrorMessage(error), { appearance: `error` }),
+		onError: (error: Error) =>
+			addToast(getAuthErrorMessage(error), { appearance: "error" }),
 		onSuccess: () => {
 			onSuccess?.();
-			addToast(successMessage, { appearance: `success` });
+			addToast(successMessage, { appearance: "success" });
 		},
 	});
 };
 
-export const useEmailSignup = () => useAuthMutation(signUpWithEmail, `Logged in.`);
-export const useEmailLogin = () => useAuthMutation(loginWithEmail, `Logged in.`);
-export const useGithubLogin = () => useAuthMutation(loginWithGithub, `Logged in.`);
-export const useGoogleLogin = () => useAuthMutation(loginWithGoogle, `Logged in.`);
-export const useResetPassword = () => useAuthMutation(resetPassword, `Email sent!`);
+export const useEmailSignup = () =>
+	useAuthMutation(signUpWithEmail, "Logged in.");
+export const useEmailLogin = () =>
+	useAuthMutation(loginWithEmail, "Logged in.");
+export const useGithubLogin = () =>
+	useAuthMutation(loginWithGithub, "Logged in.");
+export const useGoogleLogin = () =>
+	useAuthMutation(loginWithGoogle, "Logged in.");
 
 const useLeaveAccount = () => {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 	return () => {
-		router.push(`/`);
+		router.push("/");
 		queryClient.clear();
 	};
 };
 
-export const useLogout = () => useAuthMutation(logout, `Logged out.`, useLeaveAccount());
-export const useDeleteAccount = () => useAuthMutation(deleteAccount, `Account deleted!`, useLeaveAccount());
+export const useLogout = () =>
+	useAuthMutation(logout, "Logged out.", useLeaveAccount());
+export const useDeleteAccount = () =>
+	useAuthMutation(deleteAccount, "Account deleted!", useLeaveAccount());

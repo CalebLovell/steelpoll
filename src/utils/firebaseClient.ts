@@ -1,7 +1,7 @@
-import { getApps, initializeApp } from 'firebase/app';
+import { getApps, initializeApp } from "firebase/app";
 
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { connectAuthEmulator, getAuth } from "firebase/auth";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
 const app =
 	getApps()[0] ??
@@ -13,3 +13,9 @@ const app =
 
 export const auth = getAuth(app);
 export const firestore = getFirestore(app);
+
+// A local stand-in for Firebase, used by the browser tests and `yarn dev:sample`
+if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS) {
+	connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+	connectFirestoreEmulator(firestore, "127.0.0.1", 8080);
+}

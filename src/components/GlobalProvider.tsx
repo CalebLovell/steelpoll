@@ -1,11 +1,13 @@
-import * as React from 'react';
+import * as React from "react";
 
 type Action = { type: `SET_MOBILE_NAV_OPEN`; payload: boolean };
 type Dispatch = (action: Action) => void;
 type State = { mobileNavOpen: boolean };
 
 const GlobalStateContext = React.createContext<State | undefined>(undefined);
-const GlobalDispatchContext = React.createContext<Dispatch | undefined>(undefined);
+const GlobalDispatchContext = React.createContext<Dispatch | undefined>(
+	undefined,
+);
 
 const initialGlobalState = {
 	mobileNavOpen: false,
@@ -13,7 +15,7 @@ const initialGlobalState = {
 
 const GlobalReducer = (state: State, action: Action) => {
 	switch (action.type) {
-		case `SET_MOBILE_NAV_OPEN`: {
+		case "SET_MOBILE_NAV_OPEN": {
 			return { ...state, mobileNavOpen: action.payload };
 		}
 		default: {
@@ -27,7 +29,9 @@ const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
 
 	return (
 		<GlobalStateContext.Provider value={state}>
-			<GlobalDispatchContext.Provider value={dispatch}>{children}</GlobalDispatchContext.Provider>
+			<GlobalDispatchContext.Provider value={dispatch}>
+				{children}
+			</GlobalDispatchContext.Provider>
 		</GlobalStateContext.Provider>
 	);
 };
@@ -35,7 +39,7 @@ const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
 const useGlobalState = (): State => {
 	const context = React.useContext(GlobalStateContext);
 	if (context === undefined) {
-		throw new Error(`useGlobalState must be used within a GlobalProvider`);
+		throw new Error("useGlobalState must be used within a GlobalProvider");
 	}
 	return context;
 };
@@ -43,9 +47,9 @@ const useGlobalState = (): State => {
 const useGlobalDispatch = (): Dispatch => {
 	const context = React.useContext(GlobalDispatchContext);
 	if (context === undefined) {
-		throw new Error(`useGlobalDispatch must be used within a GlobalProvider`);
+		throw new Error("useGlobalDispatch must be used within a GlobalProvider");
 	}
 	return context;
 };
 
-export { GlobalProvider, useGlobalState, useGlobalDispatch };
+export { GlobalProvider, useGlobalDispatch, useGlobalState };

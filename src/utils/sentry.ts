@@ -1,17 +1,19 @@
-import * as Sentry from '@sentry/nextjs';
+import * as Sentry from "@sentry/nextjs";
 
-import { FirebaseError } from 'firebase/app';
-import { isKnownAuthError } from './authErrors';
+import { FirebaseError } from "firebase/app";
+import { isKnownAuthError } from "./authErrors";
 
 // Shared by the browser (instrumentation-client.ts) and the server (instrumentation.ts)
 export const sentryOptions = {
-	dsn: `https://efa1290915604f23b12e56c17569512c@o749062.ingest.sentry.io/5791314`,
-	enabled: process.env.NODE_ENV === `production`,
+	dsn: "https://efa1290915604f23b12e56c17569512c@o749062.ingest.sentry.io/5791314",
+	enabled:
+		process.env.NODE_ENV === "production" &&
+		!process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS,
 	// Only what is needed to fix an error, such as the type of browser, and not who ran into it. Sentry collects all of these by default.
 	dataCollection: {
 		userInfo: false,
 		cookies: false,
-		httpHeaders: { request: { allow: [`user-agent`] }, response: false },
+		httpHeaders: { request: { allow: ["user-agent"] }, response: false },
 		httpBodies: [],
 		urlQueryParams: false,
 		databaseQueryData: false,
@@ -25,7 +27,10 @@ export class ExpectedError extends Error {}
 // Things that happen in normal use, and that the person is already told about
 const isExpected = (error: unknown) => {
 	if (error instanceof ExpectedError) return true;
-	return error instanceof FirebaseError && (error.code === `unavailable` || isKnownAuthError(error.code));
+	return (
+		error instanceof FirebaseError &&
+		(error.code === "unavailable" || isKnownAuthError(error.code))
+	);
 };
 
 // Sentry only sees errors that nothing catches, so errors we catch have to be passed on

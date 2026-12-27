@@ -1,38 +1,74 @@
-# SteelPoll
+<div align="center">
 
-SteelPoll is a web app for making privacy-focused polls that you can share and vote on live with friends.
+<h1>
+  <img src="public/icon.svg" alt="" width="72" /><br />
+  SteelPoll
+</h1>
 
-You can try it out for yourself at [https://www.steelpoll.com/](https://www.steelpoll.com/), no account or purchase required!
+_Create a poll in seconds, and count it more than one way._
 
-## About
+**[steelpoll.com](https://www.steelpoll.com)**
 
-This is a passion project created and maintained by me, [Caleb Lovell](https://www.caleblovell.dev/).
+[![Tests](https://github.com/CalebLovell/steelpoll/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/CalebLovell/steelpoll/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0369a1.svg)](LICENSE)
 
-Once upon a time, I studied political science and became fascinated by the way different voting systems prioritize different values, and can lead to vastly different outcomes.
+<br />
 
-This site uses [First Past The Post](https://en.wikipedia.org/wiki/First-past-the-post_voting), [Ranked Choice](https://en.wikipedia.org/wiki/Instant-runoff_voting) and [STAR](https://en.wikipedia.org/wiki/STAR_voting) voting systems.
+<img src=".github/assets/screenshots/results.jpg" alt="Live results for the poll 'Where should we eat on Friday?', with a table and pie chart of the votes. Tacos wins under First Past the Post" />
 
-The site is also focused on privacy first. I use zero 3rd party cookies, collect no personal data and run no ads. And I never will!
+</div>
 
-## Local Installation
+<br />
 
-To install and test this repo out locally:
+I studied political science, and got hooked on a strange fact: the same people with the same opinions can elect
+different winners, depending only on how you count their votes.
 
-1. Clone the repo locally
-2. Run `yarn install` to install the project's dependencies
-3. Run `yarn dev` to start the site in the dev mode of Next.js
-4. Run `yarn test` to run the tests
+SteelPoll lets you see it happen. In the poll above, tacos win a plain vote, ramen wins once people can rank their
+choices, and pizza wins when they score them.
 
-## Database
+## Three ways to count
 
-The Firestore security rules and indexes are in `firestore.rules` and `firestore.indexes.json`. Changing these files doesn't change the live database: copy the changes to the Firebase console, or run `npx firebase-tools deploy --only firestore`.
+|                                                                                     | How you vote                  | Who wins                                                                                                      |
+| ----------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **[First Past the Post](https://en.wikipedia.org/wiki/First-past-the-post_voting)** | Pick one                      | Whoever has the most votes, even without a majority                                                           |
+| **[Ranked Choice](https://en.wikipedia.org/wiki/Instant-runoff_voting)**            | Put the choices in order      | Last place is eliminated, and those votes move to each person's next choice, until someone has more than half |
+| **[STAR](https://en.wikipedia.org/wiki/STAR_voting)**                               | Score each choice from 1 to 5 | The two best scores go to a runoff, won by the one more people preferred                                      |
 
-## Tests
+Use one for your poll, or all three at once to compare them.
 
-`yarn test` runs the unit tests. `yarn test:db` runs the security rules and account deletion against a local Firestore emulator, which needs Java. Neither touches the live database.
+<table>
+  <tr>
+    <td><img src=".github/assets/screenshots/vote.jpg" alt="Voting on a poll: pick one choice, then drag the choices into order" /></td>
+    <td><img src=".github/assets/screenshots/results-dark.jpg" alt="Ranked Choice results in dark mode, showing who was eliminated in each round" /></td>
+  </tr>
+  <tr>
+    <td><img src=".github/assets/screenshots/create.jpg" alt="Creating a poll: a title, choices, voting systems, and whether it is private or protected" /></td>
+    <td><img src=".github/assets/screenshots/polls.jpg" alt="Explore Polls: the most recent public polls" /></td>
+  </tr>
+</table>
 
-## License
+## What it does
 
-[MIT](https://choosealicense.com/licenses/mit/)
+- **No account needed** to create a poll or vote on one.
+- **Live results** that update as your friends vote.
+- **Private polls** that only people with the link can find.
+- **Protected polls** that take one vote from each account.
+- **Works everywhere**: phones, dark mode, keyboards and screen readers.
 
-This site exists as a fun project to help people create and learn about alternative voting systems. You are welcome to reference or use it however you wish.
+## Privacy
+
+No ads, no tracking cookies and no selling data. Without an account, a vote isn't tied to who you are. With one,
+SteelPoll keeps your name, email, polls and votes, and you can delete the account and your polls at any time.
+The [privacy policy](https://www.steelpoll.com/privacy) has the details.
+
+## Built with
+
+[Next.js](https://nextjs.org), [Firebase](https://firebase.google.com), [Tailwind CSS](https://tailwindcss.com) and
+[D3](https://d3js.org), hosted on [Vercel](https://vercel.com). To try the code, `yarn` then `yarn dev:sample` runs it
+with sample polls and no keys (it needs Java).
+
+Found a bug? [Tell me about it](https://github.com/CalebLovell/steelpoll/issues/new/choose).
+
+---
+
+Made by [Caleb Lovell](https://www.caleblovell.com). [MIT licensed](LICENSE), so use it however you like.

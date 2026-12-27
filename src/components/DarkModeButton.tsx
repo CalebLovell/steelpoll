@@ -1,8 +1,6 @@
-import * as React from 'react';
-
-import { MoonIcon, SunIcon } from '@heroicons/react/solid';
-
-import { useTheme } from 'next-themes';
+import { MoonIcon, SunIcon } from "@heroicons/react/solid";
+import { useTheme } from "next-themes";
+import * as React from "react";
 
 export const DarkModeButton = () => {
 	const [mounted, setMounted] = React.useState(false);
@@ -13,13 +11,18 @@ export const DarkModeButton = () => {
 
 	return (
 		<button
-			name='dark-mode-toggle'
-			aria-label={`Toggle dark mode`}
-			type='button'
-			className='p-2 rounded-md focus-brand-without-border hover-brand text-brand-primary'
-			onClick={() => setTheme(theme === `dark` ? `light` : `dark`)}
+			name="dark-mode-toggle"
+			aria-label={"Toggle dark mode"}
+			type="button"
+			className="focus-brand-without-border hover-brand text-brand-primary rounded-md p-2"
+			onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
 		>
-			{mounted && (theme === `dark` ? <SunIcon className='w-6 h-6' /> : <MoonIcon className='w-6 h-6' />)}
+			{mounted &&
+				(theme === "dark" ? (
+					<SunIcon className="h-6 w-6" />
+				) : (
+					<MoonIcon className="h-6 w-6" />
+				))}
 		</button>
 	);
 };

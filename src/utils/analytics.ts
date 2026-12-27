@@ -8,4 +8,5 @@ declare global {
 type AnalyticsEvent = `Poll Created` | `Vote Cast` | `Account Created`;
 
 // Counts an event in Plausible. The names match the goals in Plausible's settings for steelpoll.com, and no personal details are sent.
-export const trackEvent = (name: AnalyticsEvent) => globalThis.window?.plausible?.(name);
+export const trackEvent = (name: AnalyticsEvent) =>
+	globalThis.window?.plausible?.(name);

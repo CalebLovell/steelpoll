@@ -1,7 +1,16 @@
-import { Describe, array, boolean, nullable, number, object, optional, size, string } from 'superstruct';
-
-import { CreatePollRequest } from '@utils/pollTypes';
-import { CreateVoteRequest } from '@utils/voteTypes';
+import type { CreatePollRequest } from "@utils/pollTypes";
+import type { CreateVoteRequest } from "@utils/voteTypes";
+import {
+	array,
+	boolean,
+	type Describe,
+	nullable,
+	number,
+	object,
+	optional,
+	size,
+	string,
+} from "superstruct";
 
 export const newPollRequestSchema: Describe<CreatePollRequest> = object({
 	title: size(string(), 1, 100),
@@ -11,20 +20,20 @@ export const newPollRequestSchema: Describe<CreatePollRequest> = object({
 			object({
 				id: number(),
 				choice: size(string(), 1, 500),
-			})
+			}),
 		),
 		2,
-		20
+		20,
 	),
 	votingSystems: size(
 		array(
 			object({
 				id: number(),
 				slug: string(),
-			})
+			}),
 		),
 		1,
-		3
+		3,
 	),
 	options: object({
 		private: boolean(),
@@ -43,11 +52,11 @@ export const newVoteRequestSchema: Describe<CreateVoteRequest> = object({
 				object({
 					choiceId: number(),
 					order: size(number(), 0, 19),
-				})
+				}),
 			),
 			2,
-			20
-		)
+			20,
+		),
 	),
 	STAR: optional(
 		size(
@@ -55,10 +64,10 @@ export const newVoteRequestSchema: Describe<CreateVoteRequest> = object({
 				object({
 					choiceId: number(),
 					value: size(number(), 1, 5),
-				})
+				}),
 			),
 			2,
-			20
-		)
+			20,
+		),
 	),
 });

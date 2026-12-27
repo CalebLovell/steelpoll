@@ -1,13 +1,18 @@
-import '../styles/global.css';
+import "../styles/global.css";
 
-import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
-import { AppProps } from 'next/app';
-import { AuthProvider } from '@components/AuthProvider';
-import { GlobalProvider } from '@components/GlobalProvider';
-import { ThemeProvider } from 'next-themes';
-import { ToastProvider } from '@components/Toasts';
-import { reportError } from '@utils/sentry';
+import { AuthProvider } from "@components/AuthProvider";
+import { GlobalProvider } from "@components/GlobalProvider";
+import { ToastProvider } from "@components/Toasts";
+import {
+	MutationCache,
+	QueryCache,
+	QueryClient,
+	QueryClientProvider,
+} from "@tanstack/react-query";
+import { reportError } from "@utils/sentry";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import type { AppProps } from "next/app";
+import { ThemeProvider } from "next-themes";
 
 const queryClient = new QueryClient({
 	queryCache: new QueryCache({ onError: reportError }),
@@ -21,12 +26,15 @@ const queryClient = new QueryClient({
 
 const MyApp = ({ Component, pageProps }: AppProps) => {
 	return (
-		<ThemeProvider attribute='class'>
+		<ThemeProvider attribute="class">
 			<QueryClientProvider client={queryClient}>
 				<AuthProvider>
 					<GlobalProvider>
 						<ToastProvider>
 							<Component {...pageProps} />
+							{process.env.NEXT_PUBLIC_VERCEL_ENV === "production" && (
+								<SpeedInsights />
+							)}
 						</ToastProvider>
 					</GlobalProvider>
 				</AuthProvider>

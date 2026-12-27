@@ -25,8 +25,3 @@ export interface LoginRequest {
 	email: string;
 	password: string;
 }
-
-export interface ChangePasswordRequest {
-	userRef: string;
-	newPassword: string;
-}

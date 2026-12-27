@@ -1,0 +1,49 @@
+name: Monthly checks
+
+on:
+  schedule:
+    - cron: "0 14 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn and Twitter turn away anything that isn't a browser
+          args: >-
+            --max-retries 3
+            --accept 200..=299,403,429
+            --exclude linkedin.com
+            --exclude twitter.com
+            README.md
+            public/llms.txt
+            https://www.steelpoll.com
+            https://www.steelpoll.com/tech
+            https://www.steelpoll.com/privacy
+            https://www.steelpoll.com/terms
+
+  all-browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: yarn install --frozen-lockfile
+      - run: yarn playwright install --with-deps
+      - run: yarn test:e2e
+        env:
+          ALL_BROWSERS: "true"
