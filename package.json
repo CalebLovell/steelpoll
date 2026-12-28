@@ -56,7 +56,7 @@
 		"postcss": "^8.5.35",
 		"tailwindcss": "^4.3.5",
 		"typescript": "~7.1.2",
-		"vitest": "^4"
+		"vitest": "^5"
 	},
 	"resolutions": {
 		"**/@grpc/grpc-js": "^1.14.7",
