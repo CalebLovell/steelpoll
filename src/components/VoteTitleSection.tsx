@@ -1,4 +1,4 @@
-import { LockClosedIcon, LockOpenIcon } from "@heroicons/react/solid";
+import { LockClosedIcon, LockOpenIcon } from "@heroicons/react/20/solid";
 
 import type { Poll } from "@utils/pollTypes";
 import dayjs from "dayjs";

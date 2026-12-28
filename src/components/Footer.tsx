@@ -25,7 +25,7 @@ export const Footer = () => {
 	};
 
 	return (
-		<footer className="bg-brand-secondary container flex flex-col items-center">
+		<footer className="bg-brand-secondary page-container flex flex-col items-center">
 			<div className="my-6 flex w-full max-w-7xl flex-col items-center space-y-6">
 				<div className="flex w-full justify-between border-b-2 border-gray-300 px-1 pb-6 dark:border-gray-700">
 					<div className="sm:mr-2 sm:w-10/12">
@@ -92,7 +92,7 @@ export const Footer = () => {
 					<div className="mt-4 flex items-center justify-center space-x-6 md:mt-0">
 						<a
 							href="https://twitter.com/Caleb__Lovell"
-							className="text-brand-secondary hover-brand focus:ring-brand-blue dark:focus:ring-offset-brand-lightGrey rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-none"
+							className="text-brand-secondary hover-brand focus:ring-brand-blue dark:focus:ring-offset-brand-lightGrey rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
 							target="_blank"
 							rel="noreferrer"
 						>
@@ -108,7 +108,7 @@ export const Footer = () => {
 						</a>
 						<a
 							href="https://github.com/CalebLovell"
-							className="text-brand-secondary hover-brand focus:ring-brand-blue dark:focus:ring-offset-brand-lightGrey rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-none"
+							className="text-brand-secondary hover-brand focus:ring-brand-blue dark:focus:ring-offset-brand-lightGrey rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
 							target="_blank"
 							rel="noreferrer"
 						>
@@ -128,7 +128,7 @@ export const Footer = () => {
 						</a>
 						<a
 							href="https://www.linkedin.com/in/caleblovell/"
-							className="text-brand-secondary hover-brand focus:ring-brand-blue dark:focus:ring-offset-brand-lightGrey rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-none"
+							className="text-brand-secondary hover-brand focus:ring-brand-blue dark:focus:ring-offset-brand-lightGrey rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
 							target="_blank"
 							rel="noreferrer"
 						>

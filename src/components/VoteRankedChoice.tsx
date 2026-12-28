@@ -4,12 +4,12 @@ import {
 	Droppable,
 	type DropResult,
 } from "@hello-pangea/dnd";
-import { MenuIcon } from "@heroicons/react/outline";
 import {
 	ChartPieIcon,
-	ClipboardCheckIcon,
-	ClipboardCopyIcon,
-} from "@heroicons/react/solid";
+	ClipboardDocumentCheckIcon,
+	ClipboardDocumentIcon,
+} from "@heroicons/react/20/solid";
+import { Bars3Icon } from "@heroicons/react/24/outline";
 import type { Choice, Poll } from "@utils/pollTypes";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -69,7 +69,7 @@ export const VoteRankedChoice = ({
 											ref={draggableProvided.innerRef}
 											{...draggableProvided.draggableProps}
 											{...draggableProvided.dragHandleProps}
-											className={`focus:border-brand-blue dark:focus:border-brand-blue z-10 flex items-center justify-between space-x-4 p-4 focus:outline-none ${
+											className={`focus-visible:ring-brand-blue z-10 flex items-center justify-between space-x-4 p-4 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset ${
 												snapshot.isDragging
 													? "bg-indigo-50 dark:bg-gray-700"
 													: "bg-brand-primary"
@@ -80,7 +80,7 @@ export const VoteRankedChoice = ({
 												<p className="text-brand-primary">{choice?.choice}</p>
 											</div>
 											<div className="ml-auto">
-												<MenuIcon className="text-brand-primary h-5 w-5" />
+												<Bars3Icon className="text-brand-primary h-5 w-5" />
 											</div>
 										</div>
 									)}
@@ -110,12 +110,12 @@ export const VoteRankedChoice = ({
 					>
 						<span className="block">Copy Link</span>
 						{copied ? (
-							<ClipboardCheckIcon
+							<ClipboardDocumentCheckIcon
 								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 								aria-hidden="true"
 							/>
 						) : (
-							<ClipboardCopyIcon
+							<ClipboardDocumentIcon
 								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 								aria-hidden="true"
 							/>

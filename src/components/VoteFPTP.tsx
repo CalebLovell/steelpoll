@@ -2,9 +2,9 @@ import { RadioGroup } from "@headlessui/react";
 
 import {
 	ChartPieIcon,
-	ClipboardCheckIcon,
-	ClipboardCopyIcon,
-} from "@heroicons/react/solid";
+	ClipboardDocumentCheckIcon,
+	ClipboardDocumentIcon,
+} from "@heroicons/react/20/solid";
 import type { Choice, Poll } from "@utils/pollTypes";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -51,7 +51,7 @@ export const VoteFPTP = ({
 									i === 0 ? "" : "",
 									i === poll?.choices?.length - 1 ? "" : "",
 									checked ? "bg-indigo-100 dark:bg-gray-700" : "",
-									"relative p-4 flex cursor-pointer focus:outline-none",
+									"relative p-4 flex cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue",
 								)
 							}
 						>
@@ -61,7 +61,7 @@ export const VoteFPTP = ({
 										<span
 											className={classNames(
 												checked
-													? "bg-brand-blue border-white dark:border-gray-700 outline-none ring-2 ring-offset-1 ring-brand-blue dark:ring-offset-gray-700"
+													? "bg-brand-blue border-white dark:border-gray-700 outline-hidden ring-2 ring-offset-1 ring-brand-blue dark:ring-offset-gray-700"
 													: "border-gray-500",
 												"h-4 w-4 mt-0.5 cursor-pointer rounded-full border flex items-center justify-center",
 											)}
@@ -111,12 +111,12 @@ export const VoteFPTP = ({
 					>
 						<span className="block">Copy Link</span>
 						{copied ? (
-							<ClipboardCheckIcon
+							<ClipboardDocumentCheckIcon
 								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 								aria-hidden="true"
 							/>
 						) : (
-							<ClipboardCopyIcon
+							<ClipboardDocumentIcon
 								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 								aria-hidden="true"
 							/>

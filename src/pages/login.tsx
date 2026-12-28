@@ -1,7 +1,7 @@
 import { useRedirectIfLoggedIn } from "@components/AuthProvider";
 import { PageWrapper } from "@components/PageWrapper";
 
-import { EyeIcon, EyeOffIcon } from "@heroicons/react/solid";
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/20/solid";
 import {
 	useEmailLogin,
 	useGithubLogin,
@@ -37,8 +37,8 @@ const LoginPage = () => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex items-center justify-center">
-				<div className="bg-brand-secondary my-4 max-w-sm rounded-lg px-4 py-8 shadow sm:px-10">
+			<main className="min-h-content bg-brand-primary page-container flex items-center justify-center">
+				<div className="bg-brand-secondary my-4 max-w-sm rounded-lg px-4 py-8 shadow-sm sm:px-10">
 					<h1 className="text-brand-primary mb-3 text-center text-2xl font-extrabold">
 						Log In
 					</h1>
@@ -57,7 +57,7 @@ const LoginPage = () => {
 								autoComplete="email"
 								placeholder="john@example.com"
 								required
-								className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-2 w-full rounded-md border shadow-sm sm:text-sm"
+								className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-2 w-full rounded-md border shadow-xs sm:text-sm"
 							/>
 						</div>
 
@@ -75,7 +75,7 @@ const LoginPage = () => {
 									type={passwordIsVisible ? "text" : "password"}
 									autoComplete="current-password"
 									required
-									className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border w-full rounded-md border pr-10 shadow-sm sm:text-sm"
+									className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border w-full rounded-md border pr-10 shadow-xs sm:text-sm"
 								/>
 								<button
 									type="button"
@@ -88,7 +88,7 @@ const LoginPage = () => {
 										{passwordIsVisible ? "Hide password" : "Show password"}
 									</span>
 									{passwordIsVisible ? (
-										<EyeOffIcon className="text-brand-primary h-4 w-4" />
+										<EyeSlashIcon className="text-brand-primary h-4 w-4" />
 									) : (
 										<EyeIcon className="text-brand-primary h-4 w-4" />
 									)}
@@ -98,7 +98,7 @@ const LoginPage = () => {
 
 						<button
 							type="submit"
-							className="focus-brand-with-border mt-6 w-full rounded-md border border-transparent bg-sky-700 px-4 py-2 text-sm font-medium text-white shadow-sm"
+							className="focus-brand-with-border mt-6 w-full rounded-md border border-transparent bg-sky-700 px-4 py-2 text-sm font-medium text-white shadow-xs"
 						>
 							Log In
 						</button>
@@ -120,7 +120,7 @@ const LoginPage = () => {
 							<button
 								type="button"
 								onClick={() => githubAuth()}
-								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-sm"
+								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-xs"
 							>
 								<span className="sr-only">Login with GitHub</span>
 								<svg
@@ -139,7 +139,7 @@ const LoginPage = () => {
 							<button
 								type="button"
 								onClick={() => googleAuth()}
-								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-sm"
+								className="text-brand-primary bg-brand-secondary border-brand focus-brand-with-border hover-brand inline-flex w-full justify-center rounded-md border px-4 py-2 text-sm font-medium shadow-xs"
 							>
 								<span className="sr-only">Login with Google</span>
 								<svg

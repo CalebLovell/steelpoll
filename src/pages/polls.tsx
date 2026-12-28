@@ -11,7 +11,7 @@ const PollsPage: React.FC<{ polls: Poll[] }> = ({ polls }) => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex justify-center">
+			<main className="min-h-content bg-brand-primary page-container flex justify-center">
 				<div className="flex w-full max-w-7xl flex-col">
 					<h1 className="text-brand-primary mt-4 py-3 text-center text-3xl font-bold">
 						Explore Polls

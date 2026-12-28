@@ -119,7 +119,7 @@ const PollPage: React.FC<PollPageProps> = (props) => {
 	if (isRepeatVisitor) {
 		return (
 			<PageWrapper metadata={metadata}>
-				<main className="min-h-content bg-brand-primary container flex w-full justify-center">
+				<main className="min-h-content bg-brand-primary page-container flex w-full justify-center">
 					<div className="my-4 flex w-full max-w-4xl flex-col items-center space-y-4 sm:my-6 sm:space-y-6">
 						<VoteTitleSection poll={poll} creatorName={props.creatorName} />
 						<p className="text-md text-brand-primary pt-6 text-center font-normal">
@@ -146,7 +146,7 @@ const PollPage: React.FC<PollPageProps> = (props) => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex w-full justify-center">
+			<main className="min-h-content bg-brand-primary page-container flex w-full justify-center">
 				<form className="my-4 flex w-full max-w-4xl flex-col space-y-4 sm:my-6 sm:space-y-6">
 					<VoteTitleSection poll={poll} creatorName={props.creatorName} />
 					{poll?.votingSystems?.some(

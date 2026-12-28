@@ -1,7 +1,7 @@
 import { useAuthUser, useRedirectIfLoggedOut } from "@components/AuthProvider";
 import { PageWrapper } from "@components/PageWrapper";
 import { Polls } from "@components/Polls";
-import { UserIcon } from "@heroicons/react/solid";
+import { UserIcon } from "@heroicons/react/20/solid";
 import { useDeleteAccount } from "@hooks/authentication";
 import { useUserPolls } from "@hooks/polls";
 import { useUser } from "@hooks/user";
@@ -33,7 +33,7 @@ const AccountPage = () => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex justify-center">
+			<main className="min-h-content bg-brand-primary page-container flex justify-center">
 				<div className="flex w-full max-w-7xl flex-col items-center">
 					<div className="mt-4 flex flex-col items-center space-y-3">
 						<div className="bg-brand-secondary flex h-32 w-32 items-center justify-center rounded-full">

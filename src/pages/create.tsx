@@ -2,7 +2,7 @@ import { useAuthUser } from "@components/AuthProvider";
 import { LoadingSpinner } from "@components/LoadingSpinner";
 import { PageWrapper } from "@components/PageWrapper";
 import { useToasts } from "@components/Toasts";
-import { MinusIcon, PlusIcon } from "@heroicons/react/solid";
+import { MinusIcon, PlusIcon } from "@heroicons/react/20/solid";
 import { useCreatePoll } from "@hooks/polls";
 import { usePageIsLoading } from "@hooks/usePageIsLoading";
 import { newPollRequestSchema } from "@utils/dataSchemas";
@@ -133,10 +133,10 @@ const CreatePage = () => {
 
 	return (
 		<PageWrapper metadata={metadata}>
-			<main className="min-h-content bg-brand-primary container flex justify-center">
+			<main className="min-h-content bg-brand-primary page-container flex justify-center">
 				<div className="flex w-full max-w-7xl items-center justify-center sm:px-1.5">
 					<form
-						className="bg-brand-secondary my-4 w-full rounded-lg px-4 py-8 shadow sm:px-10"
+						className="bg-brand-secondary my-4 w-full rounded-lg px-4 py-8 shadow-sm sm:px-10"
 						onSubmit={handleSubmit(onSubmit)}
 						autoComplete="off"
 					>
@@ -154,7 +154,7 @@ const CreatePage = () => {
 						<input
 							{...register("title")}
 							id="title"
-							className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-1 block w-full rounded-md border shadow-sm sm:text-sm"
+							className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border mt-1 block w-full rounded-md border shadow-xs sm:text-sm"
 							placeholder="Add a title here..."
 							type="text"
 							required
@@ -175,7 +175,7 @@ const CreatePage = () => {
 							<textarea
 								{...register("description")}
 								id="description"
-								className="placeholder-brand border-brand bg-brand-secondary text-brand-primary focus-brand-with-border mt-1 block w-full rounded-md border shadow-sm sm:text-sm"
+								className="placeholder-brand border-brand bg-brand-secondary text-brand-primary focus-brand-with-border mt-1 block w-full rounded-md border shadow-xs sm:text-sm"
 								placeholder="Add a description here..."
 								rows={3}
 								maxLength={2000}
@@ -191,14 +191,14 @@ const CreatePage = () => {
 								<input
 									{...register(`choices.${index}.choice`)}
 									type="text"
-									className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border block w-full rounded-md border shadow-sm sm:text-sm"
+									className="placeholder-brand bg-brand-secondary border-brand text-brand-primary focus-brand-with-border block w-full rounded-md border shadow-xs sm:text-sm"
 									placeholder="Add a choice here..."
 									required
 									aria-label={`Choice ${index + 1}`}
 									maxLength={500}
 								/>
 								<button
-									className="border-brand focus-brand-with-border ml-3 inline-flex items-center rounded-md border p-2 shadow-sm"
+									className="border-brand focus-brand-with-border ml-3 inline-flex items-center rounded-md border p-2 shadow-xs"
 									type="button"
 									onClick={() => choicesFieldArray.remove(index)}
 								>
@@ -209,7 +209,7 @@ const CreatePage = () => {
 						))}
 						<div className="flex w-full justify-end">
 							<button
-								className="border-brand focus-brand-with-border mt-3 inline-flex items-center rounded-md border p-2 shadow-sm"
+								className="border-brand focus-brand-with-border mt-3 inline-flex items-center rounded-md border p-2 shadow-xs"
 								type="button"
 								onClick={() => choicesFieldArray.append({ choice: "" })}
 							>
@@ -228,7 +228,7 @@ const CreatePage = () => {
 											id={item.slug}
 											{...register(`votingSystems.${index}.selected`)}
 											type="checkbox"
-											className="placeholder-brand bg-brand-secondary border-brand focus-brand-with-border h-4 w-4 rounded border"
+											className="placeholder-brand bg-brand-secondary border-brand focus-brand-with-border h-4 w-4 rounded-sm border"
 										/>
 									</div>
 									<label
@@ -252,7 +252,7 @@ const CreatePage = () => {
 									id="options.private"
 									{...register("options.private")}
 									type="checkbox"
-									className="placeholder-brand bg-brand-secondary border-brand focus-brand-with-border h-4 w-4 rounded border"
+									className="placeholder-brand bg-brand-secondary border-brand focus-brand-with-border h-4 w-4 rounded-sm border"
 								/>
 							</div>
 							<label
@@ -271,7 +271,7 @@ const CreatePage = () => {
 									id="options.protected"
 									{...register("options.protected")}
 									type="checkbox"
-									className="placeholder-brand bg-brand-secondary border-brand focus-brand-with-border h-4 w-4 rounded border"
+									className="placeholder-brand bg-brand-secondary border-brand focus-brand-with-border h-4 w-4 rounded-sm border"
 								/>
 							</div>
 							<label

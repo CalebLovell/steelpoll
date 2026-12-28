@@ -12,6 +12,7 @@ import {
 import { reportError } from "@utils/sentry";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { AppProps } from "next/app";
+import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 
 const queryClient = new QueryClient({
@@ -33,7 +34,13 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
 						<ToastProvider>
 							<Component {...pageProps} />
 							{process.env.NEXT_PUBLIC_VERCEL_ENV === "production" && (
-								<SpeedInsights />
+								<>
+									<Script
+										src="https://plausible.io/js/script.js"
+										data-domain="steelpoll.com"
+									/>
+									<SpeedInsights />
+								</>
 							)}
 						</ToastProvider>
 					</GlobalProvider>

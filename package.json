@@ -4,6 +4,9 @@
 	"author": "Caleb Lovell",
 	"private": true,
 	"license": "MIT",
+	"engines": {
+		"node": "24.x"
+	},
 	"scripts": {
 		"dev": "next dev",
 		"dev:sample": "scripts/with-emulators.sh \"yarn next dev\"",
@@ -20,46 +23,43 @@
 	"dependencies": {
 		"@headlessui/react": "^2.2.10",
 		"@hello-pangea/dnd": "^18.0.1",
-		"@heroicons/react": "^1.0.6",
+		"@heroicons/react": "^2.2.0",
 		"@sentry/nextjs": "^11.29.0",
 		"@tanstack/react-query": "^5.108.10",
 		"@vercel/speed-insights": "^2.1.1",
 		"botid": "^1.5.17",
 		"d3": "^7",
 		"dayjs": "^1.11.23",
-		"firebase": "12.19.0",
+		"firebase": "13.5.1",
 		"firebase-admin": "^14",
 		"next": "^16.5.3",
-		"next-plausible": "3.12.5",
 		"next-themes": "^0.4.6",
 		"react": "^19.3.1",
 		"react-copy-to-clipboard": "^5.1.1",
 		"react-dom": "^19.3.1",
 		"react-focus-lock": "^2.13.7",
 		"react-hook-form": "^7.94.0",
-		"superstruct": "^0.14.2"
+		"superstruct": "^2.0.2"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "2.6.12",
-		"@firebase/rules-unit-testing": "^5",
+		"@firebase/rules-unit-testing": "^6",
 		"@playwright/test": "^1.66.1",
 		"@tailwindcss/forms": "^0.5",
-		"@types/d3": "^6.3.0",
-		"@types/node": "22",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@types/d3": "^7.4.3",
+		"@types/node": "24",
 		"@types/react": "19",
 		"@types/react-copy-to-clipboard": "^5.0.7",
 		"@types/react-dom": "19",
-		"autoprefixer": "^10.7.1",
 		"postcss": "^8.5.35",
-		"tailwindcss": "^3.4",
-		"typescript": "~5.9.3",
-		"vitest": "^3"
+		"tailwindcss": "^4.3.5",
+		"typescript": "~7.1.2",
+		"vitest": "^4"
 	},
 	"resolutions": {
 		"**/@grpc/grpc-js": "^1.14.7",
-		"@firebase/database-compat": "2.1.7",
-		"@firebase/util": "1.15.3",
 		"@types/react": "^19.0.0",
 		"jose": "^5.10.0"
 	}

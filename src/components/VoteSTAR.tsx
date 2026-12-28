@@ -1,8 +1,8 @@
 import {
 	ChartPieIcon,
-	ClipboardCheckIcon,
-	ClipboardCopyIcon,
-} from "@heroicons/react/solid";
+	ClipboardDocumentCheckIcon,
+	ClipboardDocumentIcon,
+} from "@heroicons/react/20/solid";
 import type { Poll } from "@utils/pollTypes";
 import type { STARBallot } from "@utils/voteTypes";
 import Link from "next/link";
@@ -82,12 +82,12 @@ export const VoteSTAR = ({
 					>
 						<span className="block">Copy Link</span>
 						{copied ? (
-							<ClipboardCheckIcon
+							<ClipboardDocumentCheckIcon
 								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 								aria-hidden="true"
 							/>
 						) : (
-							<ClipboardCopyIcon
+							<ClipboardDocumentIcon
 								className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 								aria-hidden="true"
 							/>

@@ -11,7 +11,7 @@ export const ErrorMessage = ({
 	<PageWrapper
 		metadata={{ title: `${title} - SteelPoll`, description: message }}
 	>
-		<main className="bg-brand-primary min-h-content container flex flex-col items-center justify-center space-y-6 text-center">
+		<main className="bg-brand-primary min-h-content page-container flex flex-col items-center justify-center space-y-6 text-center">
 			<h1 className="text-brand-primary text-4xl">{title}</h1>
 			<p className="text-brand-primary text-xl">{message}</p>
 			<div className="flex space-x-3">

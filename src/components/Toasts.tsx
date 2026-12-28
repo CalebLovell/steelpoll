@@ -31,7 +31,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<ToastContext.Provider value={value}>
 			{children}
-			<div className="pointer-events-none fixed bottom-0 z-50 container flex max-h-full flex-col items-center overflow-hidden pb-2">
+			<div className="page-container pointer-events-none fixed bottom-0 z-50 flex max-h-full flex-col items-center overflow-hidden pb-2">
 				{toasts.map(({ id, message, appearance }) => (
 					<div key={id} className="pointer-events-auto">
 						<Toast appearance={appearance} onDismiss={() => removeToast(id)}>

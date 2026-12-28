@@ -1,10 +1,10 @@
 {
 	"compilerOptions": {
-		"baseUrl": "./src",
 		"paths": {
-			"@components/*": ["components/*"],
-			"@hooks/*": ["hooks/*"],
-			"@utils/*": ["utils/*"]
+			"@components/*": ["./src/components/*"],
+			"@hooks/*": ["./src/hooks/*"],
+			"@utils/*": ["./src/utils/*"],
+			"api/*": ["./src/api/*"]
 		},
 		"allowImportingTsExtensions": true,
 		"allowJs": true,

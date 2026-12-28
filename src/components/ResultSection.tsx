@@ -1,11 +1,11 @@
 import { ResultsTable } from "@components/ResultsTable";
 import { RunoffRounds } from "@components/RunoffRounds";
 import {
-	ArchiveIcon,
-	ClipboardCheckIcon,
-	ClipboardCopyIcon,
-	RefreshIcon,
-} from "@heroicons/react/solid";
+	ArchiveBoxIcon,
+	ArrowPathIcon,
+	ClipboardDocumentCheckIcon,
+	ClipboardDocumentIcon,
+} from "@heroicons/react/20/solid";
 import type { PollResults } from "@utils/calculateResults";
 import type { Poll } from "@utils/pollTypes";
 import dynamic from "next/dynamic";
@@ -95,7 +95,7 @@ export const ResultSection = ({
 						className="btn-primary flex items-center justify-center px-4 py-1 text-center text-sm font-normal sm:mr-6 md:mr-24"
 					>
 						Manually Refresh
-						<RefreshIcon
+						<ArrowPathIcon
 							className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 							aria-hidden="true"
 						/>
@@ -107,7 +107,7 @@ export const ResultSection = ({
 						className="btn-primary flex items-center justify-center px-4 py-1 text-center text-sm font-normal"
 					>
 						Back to Vote
-						<ArchiveIcon
+						<ArchiveBoxIcon
 							className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 							aria-hidden="true"
 						/>
@@ -120,12 +120,12 @@ export const ResultSection = ({
 						>
 							<span className="block">Copy Link</span>
 							{copied ? (
-								<ClipboardCheckIcon
+								<ClipboardDocumentCheckIcon
 									className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 									aria-hidden="true"
 								/>
 							) : (
-								<ClipboardCopyIcon
+								<ClipboardDocumentIcon
 									className="ml-2 h-5 w-5 text-white sm:h-4 sm:w-4"
 									aria-hidden="true"
 								/>
